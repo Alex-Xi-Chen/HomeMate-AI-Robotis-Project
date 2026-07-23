@@ -32,6 +32,7 @@ from ..world.apartment import Apartment
 from ..world.entities import Owner, Robot, place_in_room
 from ..world.iot import IoTNetwork
 from .criteria import Ctx
+from .judge import JudgeVerdict, LLMJudge
 from .scenarios import SCENARIOS, Scenario
 
 
@@ -60,6 +61,8 @@ class ScenarioResult:
     error: str | None = None     # set if the agent crashed mid-turn
     tool_calls: int = 0
     spoken_lines: int = 0
+    # Optional additive LLM-as-Judge score — never affects `ok` (see judge.py).
+    judge: JudgeVerdict | None = None
 
     @property
     def ok(self) -> bool:
@@ -76,6 +79,7 @@ class ScenarioResult:
             "spoken_lines": self.spoken_lines,
             "error": self.error,
             "criteria": [c.to_json() for c in self.criteria],
+            "judge": self.judge.to_json() if self.judge else None,
         }
 
 
@@ -111,11 +115,16 @@ class EvalRunner:
                  planner: bool = True,
                  memory: bool = True,
                  inject_emotion: bool = True,
-                 use_llm: bool = False) -> None:
+                 use_llm: bool = False,
+                 judge: bool = False,
+                 judge_model: str | None = None) -> None:
         self.planner = planner
         self.memory = memory
         self.inject_emotion = inject_emotion
         self.use_llm = use_llm
+        self.judge = judge
+        self.judge_model = judge_model
+        self._judge_client: LLMJudge | None = None
 
     def run_one(self, scenario: Scenario) -> ScenarioResult:
         skills = _build_world(scenario, inject_emotion=self.inject_emotion)
@@ -142,7 +151,7 @@ class EvalRunner:
             name, ok, note = criterion(ctx)
             criteria_results.append(CriterionResult(name=name, ok=ok, note=note))
         passed = sum(1 for c in criteria_results if c.ok)
-        return ScenarioResult(
+        result = ScenarioResult(
             scenario_id=scenario.id,
             description=scenario.description,
             passed=passed,
@@ -151,6 +160,15 @@ class EvalRunner:
             tool_calls=len(turn.tool_trace),
             spoken_lines=len(turn.spoken),
         )
+        if self.judge:
+            result.judge = self._judge_verdict(scenario, ctx, result)
+        return result
+
+    def _judge_verdict(self, scenario: Scenario, ctx: Ctx,
+                        result: ScenarioResult) -> JudgeVerdict:
+        if self._judge_client is None:
+            self._judge_client = LLMJudge(model=self.judge_model)
+        return self._judge_client.judge(scenario, ctx, result)
 
     def run_many(self, scenarios: list[Scenario]) -> list[ScenarioResult]:
         return [self.run_one(s) for s in scenarios]
@@ -179,7 +197,7 @@ def summarize(results: list[ScenarioResult]) -> dict[str, Any]:
     passed_scenarios = sum(1 for r in results if r.ok)
     total_criteria = sum(r.total for r in results)
     passed_criteria = sum(r.passed for r in results)
-    return {
+    summary: dict[str, Any] = {
         "scenarios": {
             "passed": passed_scenarios,
             "total": total_scenarios,
@@ -193,24 +211,49 @@ def summarize(results: list[ScenarioResult]) -> dict[str, Any]:
         "avg_tool_calls": round(
             sum(r.tool_calls for r in results) / max(1, total_scenarios), 2),
     }
+    judged = [r.judge for r in results if r.judge is not None and r.judge.error is None]
+    if judged:
+        n = len(judged)
+        summary["judge"] = {
+            "scored": n,
+            "avg_task_completion": round(sum(j.task_completion for j in judged) / n, 2),
+            "avg_empathy": round(sum(j.empathy for j in judged) / n, 2),
+            "avg_naturalness": round(sum(j.naturalness for j in judged) / n, 2),
+            "verdict_pass_pct": round(100.0 * sum(1 for j in judged if j.verdict) / n, 1),
+        }
+    return summary
 
 
 def format_table(results: list[ScenarioResult]) -> str:
     """Plain-text fixed-width table — copy/paste-able into the write-up."""
+    any_judged = any(r.judge is not None for r in results)
     rows: list[str] = []
-    rows.append(f"{'id':<32} {'pass':>6} {'tools':>6}  {'status':<6}  description")
-    rows.append("-" * 110)
+    header = f"{'id':<32} {'pass':>6} {'tools':>6}  {'status':<6}"
+    if any_judged:
+        header += f"  {'judge':<6}"
+    header += "  description"
+    rows.append(header)
+    rows.append("-" * (110 + (9 if any_judged else 0)))
     for r in results:
         status = "OK" if r.ok else ("ERR" if r.error else "FAIL")
-        rows.append(f"{r.scenario_id:<32} {r.passed}/{r.total:<3}  "
-                    f"{r.tool_calls:>5}  {status:<6}  {r.description}")
+        row = f"{r.scenario_id:<32} {r.passed}/{r.total:<3}  {r.tool_calls:>5}  {status:<6}"
+        if any_judged:
+            judge_str = f"{r.judge.overall}/5" if r.judge and r.judge.error is None else "-"
+            row += f"  {judge_str:<6}"
+        row += f"  {r.description}"
+        rows.append(row)
     s = summarize(results)
-    rows.append("-" * 110)
+    rows.append("-" * (110 + (9 if any_judged else 0)))
     rows.append(f"  Scenarios passed: {s['scenarios']['passed']}/{s['scenarios']['total']} "
                 f"({s['scenarios']['pct']}%)")
     rows.append(f"  Criteria passed:  {s['criteria']['passed']}/{s['criteria']['total']} "
                 f"({s['criteria']['pct']}%)")
     rows.append(f"  Avg tool calls:   {s['avg_tool_calls']}")
+    if "judge" in s:
+        j = s["judge"]
+        rows.append(f"  LLM judge ({j['scored']} scored): task_completion={j['avg_task_completion']}/5  "
+                    f"empathy={j['avg_empathy']}/5  naturalness={j['avg_naturalness']}/5  "
+                    f"verdict_pass={j['verdict_pass_pct']}%")
     return "\n".join(rows)
 
 

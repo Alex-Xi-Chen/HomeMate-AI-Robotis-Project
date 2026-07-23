@@ -13,6 +13,10 @@ Examples::
     # use real Claude (requires ANTHROPIC_API_KEY in .env)
     python -m homemate.eval --use-llm
 
+    # add the LLM-as-Judge qualitative layer on top of the rule-based
+    # criteria (additive only — never flips pass/fail; requires API key)
+    python -m homemate.eval --judge
+
     # dump per-scenario JSON for the write-up
     python -m homemate.eval --json out/eval_baseline.jsonl
 """
@@ -43,6 +47,10 @@ def main() -> int:
                    help="Ablation: do not inject the scenario emotion (read_emotion will fail).")
     p.add_argument("--use-llm", action="store_true",
                    help="Use real Claude (LLMAgent) instead of MockLLM. Requires API key.")
+    p.add_argument("--judge", action="store_true",
+                   help="Add the LLM-as-Judge qualitative scoring layer (task "
+                        "completion / empathy / naturalness) on top of the "
+                        "rule-based criteria. Additive only; requires API key.")
     p.add_argument("--only", default=None,
                    help="Comma-separated list of scenario ids to run (default: all 20).")
     p.add_argument("--tag", default=None,
@@ -69,6 +77,7 @@ def main() -> int:
         memory=not args.no_memory,
         inject_emotion=not args.no_emotion,
         use_llm=args.use_llm,
+        judge=args.judge,
     )
 
     label = "MockLLM" if not args.use_llm else "Claude"

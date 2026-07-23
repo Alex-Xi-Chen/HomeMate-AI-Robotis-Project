@@ -33,7 +33,8 @@ The full proposal lives one folder up at `../ECE1724_Home_Companion_Robot_Propos
 | Robot Action  | `homemate/action/skills.py`          | Primitive skills exposed as JSON tools                 |
 | Memory        | `homemate/memory/`                   | JSON-on-disk episodes + profile rollup; Chroma vector index (stdlib cosine-sim fallback) for semantic retrieval; brief injected into the system prompt |
 | World / UI    | `homemate/world/`, `homemate/main.py`| Pygame top-down apartment, mock IoT (REST-style), 11 devices across 4 rooms |
-| Evaluation    | `homemate/eval/`                     | 20-scenario suite + ablation runner + JSONL/table output |
+| Tool Server   | `homemate/mcp/server.py`             | Standard MCP server exposing the same 17 tools to any MCP-compatible client (opt-in, separate process) |
+| Evaluation    | `homemate/eval/`                     | 20-scenario suite + ablation runner + JSONL/table output; optional LLM-as-Judge layer (`judge.py`) on top of the rule-based criteria |
 
 ### Design decisions (don't re-litigate without reason)
 
@@ -180,8 +181,15 @@ python -m homemate.eval --no-emotion
 # Real-Claude eval (needs ANTHROPIC_API_KEY in .env)
 python -m homemate.eval --use-llm
 
+# Add the LLM-as-Judge qualitative layer (additive, needs API key)
+python -m homemate.eval --judge
+
 # Dump per-scenario JSONL for inclusion in the report
 python -m homemate.eval --json out/eval_baseline.jsonl
+
+# MCP tool server (any MCP-compatible client, e.g. Claude Code / Claude Desktop)
+python -m homemate.mcp.server
+# claude mcp add homemate -- python -m homemate.mcp.server
 ```
 
 Env flags:
@@ -210,7 +218,9 @@ Most changes hit one of three places:
 - **A new tool / skill** → add the schema to `cognition/tools.py::TOOL_SCHEMAS`,
   add the dispatch branch in `dispatch_tool`, implement the method on
   `action/skills.py::Skills`. Update the MockLLM if the tool should be part of
-  the scripted offline path.
+  the scripted offline path. Nothing else to touch: the MCP server
+  (`homemate/mcp/server.py`) reads `TOOL_SCHEMAS`/`dispatch_tool` directly, so
+  it — and any MCP client connected to it — gains the new tool automatically.
 - **A new IoT device** → subclass `IoTDevice` in `world/iot.py`, override
   `actions()` / `apply()`, and register it in `IoTNetwork.default()`. Add a
   rendering case in `main.py::App._draw_device` if you want a custom widget.
@@ -218,6 +228,11 @@ Most changes hit one of three places:
   `SCENARIOS` list in `homemate/eval/scenarios.py`. The `assert len == 20`
   at the bottom guards the count — bump it if you intentionally grow the
   suite. Compose `criteria` from the builders in `homemate/eval/criteria.py`.
+  These rule-based criteria are the pass/fail ground truth — free,
+  deterministic, run with `MockLLM`. The LLM-as-Judge layer (`eval/judge.py`,
+  opt-in via `EvalRunner(judge=True)` / `--judge`) is a second, additive
+  qualitative score (task completion / empathy / naturalness) and must never
+  be wired into `ScenarioResult.ok` — see the module docstring for why.
 - **A new planner step kind** → add a `PlanStep(kind=...)` branch in
   `ReActPlanner.plan` and a matching dispatch case in
   `PlanExecutor._step_to_call`. The planner is the single source of truth
@@ -238,8 +253,11 @@ Most changes hit one of three places:
 
 ## Things to avoid
 
-- Don't import `pygame`, `anthropic`, `cv2`, or `deepface` at module top
-  level outside `main.py` — it breaks the headless smoke tests.
+- Don't import `pygame`, `anthropic`, `cv2`, `deepface`, `chromadb`,
+  `langgraph`, or `mcp` at module top level outside `main.py` — it breaks
+  the headless smoke tests. All are optional dependencies with lazy
+  imports; `homemate/mcp/__init__.py` in particular must stay importable
+  with `mcp` absent (only `mcp/server.py::build_server()`/`main()` touch it).
 - Don't rename `MockLLM` / `MockEmotionDetector` — `tests/test_smoke.py`
   depends on them.
 - Don't bake the Anthropic API key into source. It only ever comes from
