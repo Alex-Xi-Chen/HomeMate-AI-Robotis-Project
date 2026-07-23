@@ -131,6 +131,10 @@ class App:
         self.last_tool_trace: list[dict[str, Any]] = []
         self.sidebar_panel = "dialogue"
         self.dialogue_scroll = 0
+        # In-progress "robot" lines for the turn currently streaming in —
+        # see _on_agent_stream / _draw_dialogue_panel. Cleared once the
+        # turn's real dialogue entries land in self.skills.dialogue.
+        self.streaming_lines: list[str] = []
         self._auto_run_message: str | None = self.opts.auto_message
         self._auto_run_frames = 0
         self._anim_start_pos: tuple[int, int] = (0, 0)
@@ -200,10 +204,21 @@ class App:
         if self.opts.mock_llm:
             return MockLLM(self.skills, memory=self.memory)
         try:
-            return make_agent(self.skills, memory=self.memory)
+            return make_agent(self.skills, memory=self.memory, on_stream=self._on_agent_stream)
         except Exception as e:
             print(f"[warning] LLM init failed ({e}); falling back to MockLLM.")
             return MockLLM(self.skills, memory=self.memory)
+
+    def _on_agent_stream(self, utterance_idx: int, text_so_far: str) -> None:
+        """Called from the agent's background worker thread as Claude's
+        response streams in — see LLMAgent._stream_response. Mutating a
+        list slot is the same no-lock pattern already used for
+        status_msg/last_tool_trace elsewhere: the render loop just reads
+        whatever's there each frame, and a torn read is at worst one stale
+        frame at 30fps, never a crash."""
+        while len(self.streaming_lines) <= utterance_idx:
+            self.streaming_lines.append("")
+        self.streaming_lines[utterance_idx] = text_so_far
 
     def _build_emotion_detector(self) -> EmotionDetector:
         if self.opts.mock_emotion or config.USE_MOCK_EMOTION:
@@ -683,10 +698,15 @@ class App:
         if not skip_dialogue:
             self.skills.dialogue.append(("you", message))
         self.dialogue_scroll = 0  # scroll to bottom when user sends
+        self.streaming_lines = []  # clear any leftover preview from the previous turn
 
         def worker() -> None:
             try:
                 res: TurnResult = self.agent.run_turn(message)
+                # Real dialogue entries now exist in skills.dialogue (appended
+                # by dispatch_tool during run_turn) — drop the live preview
+                # before it can be shown alongside its own committed copy.
+                self.streaming_lines = []
                 self.last_tool_trace = list(res.tool_trace)
                 self.last_agent_summary = res.final_text or "(no summary)"
                 n_ok = sum(1 for s in res.tool_trace
@@ -708,6 +728,7 @@ class App:
                 self._prepare_path_animation()
                 self._record_turn(message, world_before, res)
             except Exception as e:
+                self.streaming_lines = []
                 self.last_tool_trace = []
                 self.skills.dialogue.append(("system", f"[error] {e}"))
                 self.status_msg = f"Agent error: {e}"
@@ -1062,7 +1083,17 @@ class App:
 
     def _draw_dialogue_panel(self, x0: int, y0: int, w: int, y_max: int) -> None:
         entries = self.skills.dialogue
-        if not entries:
+        # In-progress lines for the turn currently streaming in (see
+        # _on_agent_stream) — rendered as extra "robot" bubbles after the
+        # committed history, with a cursor on the last one while still
+        # generating. Cleared (by _run_agent_async's worker) the moment the
+        # real entries land, so there's never a frame with both.
+        streaming = [("robot", line) for line in self.streaming_lines if line]
+        if streaming and self.agent_busy:
+            speaker, text = streaming[-1]
+            streaming[-1] = (speaker, text + " _")
+
+        if not entries and not streaming:
             hint = "Press Enter to type a request, or S to speak."
             self.screen.blit(self.font_sm.render(hint, True, config.PALETTE.text_dim),
                              (x0 + 12, y0 + 12))
@@ -1073,6 +1104,8 @@ class App:
         self.dialogue_scroll = min(self.dialogue_scroll, max_scroll)
         end = len(entries) - self.dialogue_scroll
         visible = entries[max(0, end - page_size):end]
+        if streaming and self.dialogue_scroll == 0:
+            visible = visible + streaming
         y = y0 + 8
         for speaker, text in visible:
             if y > y_max - 10:

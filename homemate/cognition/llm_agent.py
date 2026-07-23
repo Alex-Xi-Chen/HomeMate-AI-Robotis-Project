@@ -80,6 +80,13 @@ class TurnResult:
         return {"spoken": self.spoken, "tool_trace": self.tool_trace, "final_text": self.final_text}
 
 
+# Fired while a turn is streaming in: (utterance_index, text_so_far). A new
+# index starts a new utterance (a `speak` tool call or a plain closing text
+# block); the same index repeats with a longer `text_so_far` as more of it
+# arrives — never a raw delta, so the UI can just replace, not accumulate.
+StreamCallback = Callable[[int, str], None]
+
+
 # ---------------------------------------------------------------------------
 # Real Claude agent
 # ---------------------------------------------------------------------------
@@ -93,7 +100,8 @@ class LLMAgent:
 
     def __init__(self, skills: Skills, *, model: str, api_key: str,
                  max_iters: int = 12,
-                 memory: MemoryStore | None = None) -> None:
+                 memory: MemoryStore | None = None,
+                 on_stream: StreamCallback | None = None) -> None:
         try:
             from anthropic import Anthropic
         except ImportError as exc:  # pragma: no cover
@@ -107,16 +115,18 @@ class LLMAgent:
         self.skills = skills
         self.max_iters = max_iters
         self.memory = memory
+        self.on_stream = on_stream
         self.history: list[dict[str, Any]] = []
 
     # --- constructors ---
 
     @classmethod
     def from_env(cls, skills: Skills,
-                 memory: MemoryStore | None = None) -> "LLMAgent":
+                 memory: MemoryStore | None = None,
+                 on_stream: StreamCallback | None = None) -> "LLMAgent":
         return cls(skills, model=LLM_MODEL,
                    api_key=os.environ.get("ANTHROPIC_API_KEY", ""),
-                   memory=memory)
+                   memory=memory, on_stream=on_stream)
 
     # --- run a turn ---
 
@@ -168,16 +178,52 @@ class LLMAgent:
         )
         self.memory.record_episode(ep)
 
+    def _stream_response(self, utterance_idx: int) -> tuple[Any, int]:
+        """Stream one assistant message, pushing incremental text to
+        ``on_stream`` as it arrives, and return the completed message (same
+        shape ``messages.create()`` would have returned) plus the updated
+        ``utterance_idx``.
+
+        Two kinds of content stream token-by-token in a way we can show
+        live: plain text blocks (Claude's own words) and the `speak` tool's
+        `text` argument — the SDK reconstructs a best-effort partial dict
+        from the streaming tool-input JSON (see ``InputJsonEvent.snapshot``),
+        so no fragile manual JSON parsing is needed here. Other tool calls
+        (navigate, set_device, ...) aren't dialogue, so they don't stream to
+        the UI — only dispatched once complete, as before.
+        """
+        current_kind: str | None = None
+        with self.client.messages.stream(
+            model=self.model,
+            max_tokens=1024,
+            system=self.build_system(),
+            tools=TOOL_SCHEMAS,
+            messages=self.history,
+        ) as stream:
+            for event in stream:
+                if event.type == "content_block_start":
+                    cb = event.content_block
+                    if cb.type == "tool_use" and cb.name == "speak":
+                        current_kind = "speak"
+                        utterance_idx += 1
+                    elif cb.type == "text":
+                        current_kind = "text"
+                        utterance_idx += 1
+                    else:
+                        current_kind = None
+                elif self.on_stream and event.type == "text" and current_kind == "text":
+                    self.on_stream(utterance_idx, event.snapshot)
+                elif self.on_stream and event.type == "input_json" and current_kind == "speak":
+                    text = (event.snapshot or {}).get("text")
+                    if isinstance(text, str):
+                        self.on_stream(utterance_idx, text)
+            return stream.get_final_message(), utterance_idx
+
     def _run_loop(self) -> TurnResult:
         result = TurnResult()
+        utterance_idx = -1
         for _ in range(self.max_iters):
-            resp = self.client.messages.create(
-                model=self.model,
-                max_tokens=1024,
-                system=self.build_system(),
-                tools=TOOL_SCHEMAS,
-                messages=self.history,
-            )
+            resp, utterance_idx = self._stream_response(utterance_idx)
             assistant_blocks: list[dict[str, Any]] = []
             tool_uses: list[tuple[str, str, dict[str, Any]]] = []
 
@@ -356,7 +402,8 @@ class MockLLM:
 
 
 def make_agent(skills: Skills,
-               memory: MemoryStore | None = None) -> "LLMAgent | MockLLM":
+               memory: MemoryStore | None = None,
+               on_stream: StreamCallback | None = None) -> "LLMAgent | MockLLM":
     if USE_MOCK_LLM:
         return MockLLM(skills, memory=memory)
     from ..config import ANTHROPIC_API_KEY, OPENAI_API_KEY, USE_LANGGRAPH
@@ -367,4 +414,4 @@ def make_agent(skills: Skills,
         from .openai_agent import OpenAIAgent
         model = os.environ.get("HOMEMATE_OPENAI_MODEL", "gpt-4o-mini")
         return OpenAIAgent(skills, model=model, api_key=OPENAI_API_KEY, memory=memory)
-    return LLMAgent.from_env(skills, memory=memory)
+    return LLMAgent.from_env(skills, memory=memory, on_stream=on_stream)

@@ -48,6 +48,19 @@ The full proposal lives one folder up at `../ECE1724_Home_Companion_Robot_Propos
   immediately and stash the A* path in `Skills.pending_path`; the Pygame loop
   animates that path one tile per `ROBOT_STEP_FRAMES` frames. This keeps the
   agent logic simple and the rendering smooth.
+- **`LLMAgent` streams, not polls.** `_run_loop` calls `client.messages.stream()`
+  and pushes text as it arrives via `on_stream(utterance_idx, text_so_far)` —
+  `main.py::App._on_agent_stream` writes into `self.streaming_lines`, and
+  `_draw_dialogue_panel` renders it as a growing "robot" bubble (typewriter
+  effect) each frame, same no-lock cross-thread pattern as `status_msg`. A
+  new `utterance_idx` means a new bubble; the same index repeats with a
+  longer string, never a raw delta — the UI always just replaces, never
+  appends. Only the `speak` tool's `text` field and plain closing text
+  blocks stream (the SDK gives a best-effort partial-JSON `snapshot` for the
+  former, no manual JSON parsing needed); other tool calls (navigate,
+  set_device, ...) still dispatch only once fully received, unchanged. Only
+  `LLMAgent` streams today — `OpenAIAgent`/`GraphAgent`/`MockLLM` still
+  return the full turn at once.
 - **Tool dispatch is a single function** (`cognition/tools.py::dispatch_tool`)
   so MockLLM and Claude share the same execution path — anything that works
   in tests works live.
