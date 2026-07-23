@@ -33,6 +33,10 @@ OPENAI_TOOLS = _anthropic_to_openai_tools(TOOL_SCHEMAS)
 
 
 class OpenAIAgent:
+    # Current turn's user message, used to drive semantic memory retrieval
+    # in _build_system().
+    _current_query: str | None = None
+
     def __init__(self, skills: Skills, *, model: str = "gpt-4o-mini",
                  api_key: str, max_iters: int = 12,
                  memory: MemoryStore | None = None) -> None:
@@ -48,6 +52,7 @@ class OpenAIAgent:
 
     def run_turn(self, user_message: str) -> TurnResult:
         room_start = self.skills.robot_room()
+        self._current_query = user_message
         self.history.append({"role": "user", "content": user_message})
         result = self._run_loop()
         self._record(user_message, room_start, result)
@@ -67,7 +72,7 @@ class OpenAIAgent:
     def _build_system(self) -> str:
         parts = [SYSTEM_PROMPT, "\n\nCurrent world snapshot:\n", self._world_brief()]
         if self.memory:
-            brief = self.memory.memory_brief()
+            brief = self.memory.memory_brief(self._current_query)
             if brief:
                 parts.append("\n\nWhat you remember about this owner:\n")
                 parts.append(brief)

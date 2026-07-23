@@ -1,13 +1,23 @@
-"""JSON-backed memory store.
+"""JSON-backed memory store with semantic retrieval.
 
 Two files under the memory directory:
 
 - ``episodes.jsonl`` — one JSON object per line, one line per user turn
 - ``profile.json``   — a small rollup updated after every episode
 
-The store is deliberately dependency-free (stdlib only) and deterministic
-for tests: the only non-deterministic input is the timestamp, which can be
-overridden via the ``now`` callable on ``MemoryStore``.
+plus a vector index (``retrieval.EpisodeIndex``, Chroma-backed when
+available) that embeds each episode so ``memory_brief()`` can retrieve the
+episodes most relevant to the *current* request by similarity search
+instead of always taking the last N — this is what keeps the prompt small
+as ``episodes.jsonl`` grows unbounded over a long-running session.
+
+The store's on-disk shape and the raw episode/profile machinery stay
+dependency-free (stdlib only) and deterministic for tests: the only
+non-deterministic input is the timestamp, which can be overridden via the
+``now`` callable on ``MemoryStore``. The vector index itself lazily uses
+``chromadb`` when installed and falls back to a stdlib cosine-similarity
+index otherwise (see ``retrieval.py``), so this stays true even though
+retrieval is now embedding-based.
 """
 
 from __future__ import annotations
@@ -18,6 +28,8 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable
+
+from .retrieval import EpisodeIndex
 
 
 # ---------------------------------------------------------------------------
@@ -130,6 +142,17 @@ def _utcnow_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _episode_text(ep: Episode) -> str:
+    """Flatten an episode into the text blob that gets embedded for retrieval."""
+    parts = [ep.user_message, ep.final_text]
+    if ep.detected_emotion:
+        parts.append(f"emotion: {ep.detected_emotion}")
+    parts.extend(ep.tools_used)
+    for change in ep.iot_changes:
+        parts.append(f"{change.get('device_id')} {change.get('action')}")
+    return " ".join(p for p in parts if p)
+
+
 class MemoryStore:
     """File-backed memory.
 
@@ -146,6 +169,22 @@ class MemoryStore:
         self.now = now
         self.root.mkdir(parents=True, exist_ok=True)
         self._profile = self._load_profile()
+        self._index = EpisodeIndex(self.root)
+        self._backfill_index()
+
+    def _backfill_index(self) -> None:
+        """(Re-)populate the vector index from ``episodes.jsonl``.
+
+        Needed on every startup for the stdlib fallback backend (it's
+        in-memory only, so it forgets between processes) and once for the
+        Chroma backend when opening a store that predates the vector index.
+        """
+        episodes = self.all_episodes()
+        self._episode_count = len(episodes)
+        if self._index.count() >= self._episode_count:
+            return
+        for i, ep in enumerate(episodes):
+            self._index.add(f"ep-{i}", _episode_text(ep), {"timestamp": ep.timestamp})
 
     # --- paths ---
 
@@ -183,6 +222,9 @@ class MemoryStore:
             ep.timestamp = self.now()
         with self.episodes_path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(ep.to_json(), ensure_ascii=False) + "\n")
+        self._index.add(f"ep-{self._episode_count}", _episode_text(ep),
+                         {"timestamp": ep.timestamp})
+        self._episode_count += 1
         self._profile.update_from_episode(ep)
         self._save_profile()
 
@@ -204,6 +246,27 @@ class MemoryStore:
     def recent_episodes(self, n: int) -> list[Episode]:
         return self.all_episodes()[-n:]
 
+    def retrieve_relevant(self, query: str, k: int = 3) -> list[Episode]:
+        """Semantic search: the ``k`` past episodes most similar to ``query``.
+
+        Ranked by embedding similarity (Chroma if installed, else the
+        stdlib hashed bag-of-words fallback — see ``retrieval.py``), not
+        recency. Returns ``[]`` for an empty query or an empty store.
+        """
+        ids = self._index.query(query, k)
+        if not ids:
+            return []
+        episodes = self.all_episodes()
+        out: list[Episode] = []
+        for episode_id in ids:
+            try:
+                idx = int(episode_id.rsplit("-", 1)[1])
+            except (IndexError, ValueError):
+                continue
+            if 0 <= idx < len(episodes):
+                out.append(episodes[idx])
+        return out
+
     # --- reset ---
 
     def reset(self) -> None:
@@ -213,10 +276,20 @@ class MemoryStore:
             except FileNotFoundError:
                 pass
         self._profile = Profile()
+        self._index.reset()
+        self._episode_count = 0
 
     # --- brief for the LLM system prompt ---
 
-    def memory_brief(self, max_episodes: int = 3) -> str:
+    def memory_brief(self, query: str | None = None, max_episodes: int = 3) -> str:
+        """Build the short memory summary injected into the system prompt.
+
+        With ``query`` (typically the owner's current request), the episode
+        list is chosen by semantic retrieval so it stays relevant to what's
+        being asked right now instead of just whatever happened most
+        recently. Without it (e.g. the UI memory panel, which has no single
+        "current request"), falls back to the most recent episodes.
+        """
         prof = self._profile
         if prof.total_episodes == 0:
             return ""
@@ -233,10 +306,15 @@ class MemoryStore:
                               key=lambda kv: -kv[1])[:3]
             parts = [f"{k} x{v}" for k, v in top_devs]
             lines.append(f"- Frequent device actions: {', '.join(parts)}.")
-        recent = self.recent_episodes(max_episodes)
-        if recent:
-            lines.append("- Recent requests:")
-            for ep in recent:
+        if query:
+            relevant = self.retrieve_relevant(query, max_episodes)
+            label = "Relevant past requests"
+        else:
+            relevant = self.recent_episodes(max_episodes)
+            label = "Recent requests"
+        if relevant:
+            lines.append(f"- {label}:")
+            for ep in relevant:
                 msg = (ep.user_message or "").strip().replace("\n", " ")
                 if len(msg) > 80:
                     msg = msg[:77] + "..."

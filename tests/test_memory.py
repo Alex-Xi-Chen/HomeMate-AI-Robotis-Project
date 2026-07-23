@@ -117,6 +117,56 @@ def test_memory_brief_includes_counts_and_recent() -> None:
         assert "request 2" in brief  # most recent included
 
 
+def test_retrieve_relevant_picks_topical_match_over_recency() -> None:
+    """The oldest episode should win if it's the topical match — this is
+    what distinguishes semantic retrieval from a plain "last N" slice."""
+    with TemporaryDirectory() as tmp:
+        store = MemoryStore(Path(tmp))
+        for i, msg in enumerate(
+            ["brew coffee please", "turn on the tv", "open bedroom curtains"]
+        ):
+            store.record_episode(Episode(
+                timestamp=f"t{i}", user_message=msg, detected_emotion=None,
+                robot_room_start=None, robot_room_end=None, owner_room=None,
+            ))
+        relevant = store.retrieve_relevant("can you make me some coffee", k=1)
+        assert len(relevant) == 1
+        assert relevant[0].user_message == "brew coffee please"
+
+
+def test_memory_brief_with_query_uses_relevant_label_and_episode() -> None:
+    with TemporaryDirectory() as tmp:
+        store = MemoryStore(Path(tmp))
+        for i, msg in enumerate(
+            ["brew coffee please", "turn on the tv", "open bedroom curtains"]
+        ):
+            store.record_episode(Episode(
+                timestamp=f"t{i}", user_message=msg, detected_emotion=None,
+                robot_room_start=None, robot_room_end=None, owner_room=None,
+            ))
+        brief = store.memory_brief("watch television", max_episodes=1)
+        assert "Relevant past requests" in brief
+        assert "turn on the tv" in brief
+        assert "brew coffee please" not in brief
+
+
+def test_memory_store_reindexes_existing_episodes_on_reopen() -> None:
+    """A fresh MemoryStore over an existing episodes.jsonl (e.g. the stdlib
+    fallback backend, which doesn't persist its vectors between processes)
+    must rebuild retrieval from disk, not just start empty."""
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        s1 = MemoryStore(root)
+        s1.record_episode(Episode(
+            timestamp="t0", user_message="brew coffee please", detected_emotion=None,
+            robot_room_start=None, robot_room_end=None, owner_room=None,
+        ))
+        s2 = MemoryStore(root)
+        relevant = s2.retrieve_relevant("make some coffee", k=1)
+        assert len(relevant) == 1
+        assert relevant[0].user_message == "brew coffee please"
+
+
 def test_memory_store_reset() -> None:
     with TemporaryDirectory() as tmp:
         store = MemoryStore(Path(tmp))
@@ -127,6 +177,7 @@ def test_memory_store_reset() -> None:
         assert store.profile().total_episodes == 1
         store.reset()
         assert store.profile().total_episodes == 0
+        assert store.retrieve_relevant("x", k=5) == []
         assert store.all_episodes() == []
 
 
@@ -208,3 +259,33 @@ def test_llm_agent_build_system_includes_memory_brief() -> None:
         assert "What you remember about this owner" in sys_text
         assert "1 prior turn" in sys_text
         assert "happy (1)" in sys_text
+
+
+def test_llm_agent_build_system_retrieves_by_current_query() -> None:
+    """run_turn() should feed the live user message into memory_brief() so
+    build_system() ranks by relevance to *this* request, not recency: the
+    older-but-on-topic episode should be listed before the newer one."""
+    from homemate.cognition.llm_agent import LLMAgent
+
+    with TemporaryDirectory() as tmp:
+        store = MemoryStore(Path(tmp))
+        store.record_episode(Episode(
+            timestamp="t0", user_message="brew coffee please", detected_emotion=None,
+            robot_room_start=None, robot_room_end=None, owner_room=None,
+        ))
+        store.record_episode(Episode(
+            timestamp="t1", user_message="open bedroom curtains", detected_emotion=None,
+            robot_room_start=None, robot_room_end=None, owner_room=None,
+        ))
+        skills = _make_skills()
+
+        agent = LLMAgent.__new__(LLMAgent)
+        agent.skills = skills
+        agent.memory = store
+        agent.model = "claude-sonnet-4-6"
+        agent.max_iters = 1
+        agent.history = []
+        agent._current_query = "can you make me some coffee"
+
+        sys_text = agent.build_system()
+        assert sys_text.index("brew coffee please") < sys_text.index("open bedroom curtains")

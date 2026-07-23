@@ -16,5 +16,9 @@ opencv-python>=4.8.0
 deepface>=0.0.90
 tf-keras>=2.15.0   # required by deepface on recent TF versions
 
+# Memory (optional): semantic episode retrieval falls back to a stdlib
+# cosine-similarity index if this isn't installed — see homemate/memory/retrieval.py
+chromadb>=0.5.0
+
 # Testing
 pytest>=8.0.0

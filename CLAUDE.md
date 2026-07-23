@@ -31,7 +31,7 @@ The full proposal lives one folder up at `../ECE1724_Home_Companion_Robot_Propos
 | Vision        | `homemate/perception/emotion.py`     | Real webcam (OpenCV) + DeepFace; `MockEmotion` fallback |
 | Planning      | `homemate/planning/`                 | A* on grid + room-sweep policy + ReAct goal decomposer (`react.py`) |
 | Robot Action  | `homemate/action/skills.py`          | Primitive skills exposed as JSON tools                 |
-| Memory        | `homemate/memory/`                   | JSON-on-disk episodes + profile rollup; brief injected into the system prompt |
+| Memory        | `homemate/memory/`                   | JSON-on-disk episodes + profile rollup; Chroma vector index (stdlib cosine-sim fallback) for semantic retrieval; brief injected into the system prompt |
 | World / UI    | `homemate/world/`, `homemate/main.py`| Pygame top-down apartment, mock IoT (REST-style), 11 devices across 4 rooms |
 | Evaluation    | `homemate/eval/`                     | 20-scenario suite + ablation runner + JSONL/table output |
 
@@ -216,9 +216,16 @@ Most changes hit one of three places:
   in `MockLLM`.
 - **Memory shape changes** → edit `Episode` / `Profile` in
   `homemate/memory/store.py`. If you add a field, update `from_json` so old
-  on-disk records still load. The brief consumed by the LLM is built in
-  `MemoryStore.memory_brief()` — keep it short (< ~300 chars) so it doesn't
-  bloat every prompt.
+  on-disk records still load, and `_episode_text()` if the field should be
+  searchable. The brief consumed by the LLM is built in
+  `MemoryStore.memory_brief(query, max_episodes)` — with a query it retrieves
+  by embedding similarity (`retrieve_relevant`), not recency; keep it short
+  (< ~300 chars) so it doesn't bloat every prompt.
+- **Memory retrieval backend** → `homemate/memory/retrieval.py::EpisodeIndex`.
+  Uses Chroma (`chromadb`, persisted under `<memory_dir>/chroma/`) when
+  installed, else a stdlib hashed-bag-of-words cosine index kept in memory
+  and rebuilt from `episodes.jsonl` on each start. `chromadb` is an optional
+  dependency (lazy-imported) — don't move that import to module top level.
 
 ## Things to avoid
 
