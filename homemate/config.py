@@ -67,6 +67,7 @@ def env_flag(name: str, default: bool = False) -> bool:
 
 USE_MOCK_LLM     = env_flag("HOMEMATE_USE_MOCK_LLM",     False)
 USE_MOCK_EMOTION = env_flag("HOMEMATE_USE_MOCK_EMOTION", False)
+USE_LANGGRAPH    = env_flag("HOMEMATE_USE_LANGGRAPH",    False)
 LLM_MODEL        = os.environ.get("HOMEMATE_MODEL", "claude-sonnet-4-6")
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 OPENAI_API_KEY   = os.environ.get("OPENAI_API_KEY", "")

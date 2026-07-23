@@ -27,7 +27,7 @@ The full proposal lives one folder up at `../ECE1724_Home_Companion_Robot_Propos
 
 | Module        | Where                                | Tech                                                   |
 | ------------- | ------------------------------------ | ------------------------------------------------------ |
-| Cognition     | `homemate/cognition/`                | Anthropic Claude tool-calling loop; `MockLLM` fallback (planner-backed by default) |
+| Cognition     | `homemate/cognition/`                | Anthropic Claude tool-calling loop (`llm_agent.py`); GPT-4o-mini variant (`openai_agent.py`); LangGraph explicit graph-loop variant (`graph_agent.py`, opt-in); `MockLLM` fallback (planner-backed by default) |
 | Vision        | `homemate/perception/emotion.py`     | Real webcam (OpenCV) + DeepFace; `MockEmotion` fallback |
 | Planning      | `homemate/planning/`                 | A* on grid + room-sweep policy + ReAct goal decomposer (`react.py`) |
 | Robot Action  | `homemate/action/skills.py`          | Primitive skills exposed as JSON tools                 |
@@ -52,6 +52,14 @@ The full proposal lives one folder up at `../ECE1724_Home_Companion_Robot_Propos
   in tests works live.
 - **Mocks everywhere**: `MockLLM`, `MockEmotionDetector`. Anything that costs
   money, needs hardware, or needs network has a deterministic stand-in.
+- **`ReActPlanner` (`planning/react.py`) stays deterministic and keyword-based
+  on purpose** — it's the free/offline path `MockLLM` and the 20-scenario eval
+  baseline depend on for reproducible tests without an API key. Don't fold
+  live LLM calls into it. `GraphAgent` (`cognition/graph_agent.py`) is where
+  genuinely dynamic, LLM-decided control flow lives instead — an explicit
+  LangGraph state machine, opt-in via `HOMEMATE_USE_LANGGRAPH=1`, that's a
+  drop-in alternative to `LLMAgent`'s tool-calling loop (same tools/prompt/
+  `TurnResult`, just the loop is a graph instead of a `while`).
 
 ## Current status
 
@@ -185,6 +193,7 @@ Env flags:
 | `HOMEMATE_USE_MOCK_LLM=1`  | Use the deterministic `MockLLM` (no API calls)             |
 | `HOMEMATE_USE_MOCK_EMOTION=1` | Skip webcam/DeepFace, use keyboard-injected mock emotion |
 | `HOMEMATE_MEMORY_DIR`      | Memory store dir (default: `<project>/data/memory/`)       |
+| `HOMEMATE_USE_LANGGRAPH=1` | Use `GraphAgent` (LangGraph explicit graph loop) instead of `LLMAgent`; requires `ANTHROPIC_API_KEY` + `langgraph` installed |
 
 ## Key bindings in the Pygame UI
 

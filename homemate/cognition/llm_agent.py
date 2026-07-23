@@ -359,7 +359,10 @@ def make_agent(skills: Skills,
                memory: MemoryStore | None = None) -> "LLMAgent | MockLLM":
     if USE_MOCK_LLM:
         return MockLLM(skills, memory=memory)
-    from ..config import ANTHROPIC_API_KEY, OPENAI_API_KEY
+    from ..config import ANTHROPIC_API_KEY, OPENAI_API_KEY, USE_LANGGRAPH
+    if USE_LANGGRAPH and ANTHROPIC_API_KEY:
+        from .graph_agent import GraphAgent
+        return GraphAgent.from_env(skills, memory=memory)
     if OPENAI_API_KEY and not ANTHROPIC_API_KEY:
         from .openai_agent import OpenAIAgent
         model = os.environ.get("HOMEMATE_OPENAI_MODEL", "gpt-4o-mini")
