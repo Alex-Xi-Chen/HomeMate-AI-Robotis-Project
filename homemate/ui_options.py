@@ -19,6 +19,8 @@ class MainOptions:
     emotion: str | None = None
     mock_llm: bool = False
     mock_emotion: bool = False
+    speech_emotion: bool = False
+    camera_index: int = 0
     freeze_owner: bool = False
     script: str | None = None
     auto_run: bool = False
@@ -62,6 +64,19 @@ def parse_main_args(argv: list[str] | None = None) -> MainOptions:
     p.add_argument(
         "--mock-emotion", action="store_true",
         help="Force keyboard-injectable mock emotions (skip webcam).",
+    )
+    p.add_argument(
+        "--speech-emotion", action="store_true",
+        help="Start with speech emotion recognition (analyzes recorded voice "
+             "input) instead of the webcam. Press 'w' at runtime to cycle "
+             "camera/speech/mock.",
+    )
+    p.add_argument(
+        "--camera-index", type=int, default=0,
+        help="cv2.VideoCapture index for the webcam emotion path. On macOS, "
+             "Continuity Camera can register an iPhone at index 0 ahead of "
+             "the built-in camera — use this to pick the right device (run "
+             "`homemate.scripts.list_cameras` to enumerate indices).",
     )
     p.add_argument(
         "--freeze-owner", action="store_true",
@@ -157,6 +172,8 @@ def parse_main_args(argv: list[str] | None = None) -> MainOptions:
         emotion=args.emotion,
         mock_llm=args.mock_llm or offline or bool(args.script),
         mock_emotion=args.mock_emotion or offline or bool(args.script),
+        speech_emotion=args.speech_emotion,
+        camera_index=args.camera_index,
         freeze_owner=args.freeze_owner or offline or bool(args.script),
         auto_run=args.auto_run,
         load_snapshot=args.load_snapshot,

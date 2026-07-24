@@ -7,14 +7,19 @@ anthropic>=0.39.0
 openai>=1.40.0
 python-dotenv>=1.0.0
 
-# Voice (optional): STT needs mic packages; TTS works with openai + pygame
-sounddevice>=0.4.6
-soundfile>=0.12.1
-
-# Vision
-opencv-python>=4.8.0
+# Vision (camera-based facial emotion recognition)
+# <5: opencv-python 5.0.0 shipped without cv2/data/haarcascade_*.xml, which
+# breaks DeepFace's default face detector (fails silently in emotion.py's
+# poll(), so emotion just never updates) — pin below the 5.x line.
+opencv-python>=4.8.0,<5
 deepface>=0.0.90
 tf-keras>=2.15.0   # required by deepface on recent TF versions
+
+# Speech (voice input via Whisper, optional speech-emotion recognition)
+sounddevice>=0.4.6
+soundfile>=0.12.1
+transformers>=4.40.0   # only needed for --speech-emotion
+torch>=2.2.0            # only needed for --speech-emotion
 
 # Memory (optional): semantic episode retrieval falls back to a stdlib
 # cosine-similarity index if this isn't installed — see homemate/memory/retrieval.py

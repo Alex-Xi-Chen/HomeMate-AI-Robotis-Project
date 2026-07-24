@@ -95,12 +95,20 @@ class DeepFaceEmotionDetector:
     of the project keeps working in environments where they are not installed.
     """
 
-    def __init__(self, camera_index: int = 0, sample_every_n_frames: int = 6) -> None:
+    def __init__(self, camera_index: int = 0, sample_every_n_frames: int = 6,
+                 smoothing: float = 0.25) -> None:
         self.camera_index = camera_index
         self.sample_every = sample_every_n_frames
+        # EMA weight for each new reading (0..1). Raw per-frame DeepFace
+        # scores are noisy enough that the displayed label flickers between
+        # near-tied classes (e.g. neutral/tired) several times a second
+        # without this — low weight keeps the display legible on a
+        # projector at the cost of a bit of lag on genuine emotion changes.
+        self.smoothing = smoothing
         self._cap = None
         self._frame_count = 0
         self._latest: Optional[EmotionReading] = None
+        self._smoothed: Optional[dict[str, float]] = None
         self._running = False
 
     def start(self) -> None:
@@ -165,8 +173,17 @@ class DeepFaceEmotionDetector:
             # renormalize
             tot = sum(mapped.values()) or 1.0
             mapped = {k: v / tot for k, v in mapped.items()}
-            label = max(mapped, key=mapped.get)
-            self._latest = EmotionReading(label=label, confidence=mapped[label], raw=mapped)
+            # exponential moving average so the displayed label doesn't
+            # flicker on every noisy per-frame prediction
+            if self._smoothed is None:
+                self._smoothed = mapped
+            else:
+                a = self.smoothing
+                self._smoothed = {k: a * mapped[k] + (1 - a) * self._smoothed[k]
+                                   for k in mapped}
+            label = max(self._smoothed, key=self._smoothed.get)
+            self._latest = EmotionReading(label=label, confidence=self._smoothed[label],
+                                           raw=dict(self._smoothed))
         except Exception:
             # transient DeepFace error — keep previous reading
             pass

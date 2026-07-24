@@ -18,7 +18,7 @@ Key bindings:
     p       toggle session replay mode (step through recorded turns)
     [/]     previous / next replay turn (when replay mode is on)
     v       open Replay sidebar panel
-    w       toggle real webcam emotion detection on/off
+    w       cycle emotion input: keyboard mock -> camera -> speech -> mock
     r       reset scenario (re-randomise owner position)
     c       clear long-term memory store
     Esc     quit
@@ -48,6 +48,7 @@ from .memory import MemoryStore  # noqa: E402
 from .perception.emotion import (  # noqa: E402
     DeepFaceEmotionDetector, EmotionDetector, MockEmotionDetector,
 )
+from .perception.speech_emotion import SpeechEmotionDetector  # noqa: E402
 from .session import ReplayController, SessionStore, TurnRecord  # noqa: E402
 from .ui_options import MainOptions, parse_main_args  # noqa: E402
 from .ui_devices import format_device_summary, group_devices_by_room  # noqa: E402
@@ -107,7 +108,13 @@ class App:
         self.iot = IoTNetwork.default()
 
         self.emotion: EmotionDetector = self._build_emotion_detector()
-        self.emotion.start()
+        try:
+            self.emotion.start()
+        except Exception as e:
+            print(f"[warning] Emotion detector start failed ({e}); falling back to "
+                  "MockEmotionDetector. Press 1..6 to inject emotions, or 'w' to retry.")
+            self.emotion = MockEmotionDetector()
+            self.emotion.start()
         if self.opts.emotion and isinstance(self.emotion, MockEmotionDetector):
             self.emotion.inject(self.opts.emotion)
 
@@ -223,10 +230,18 @@ class App:
     def _build_emotion_detector(self) -> EmotionDetector:
         if self.opts.mock_emotion or config.USE_MOCK_EMOTION:
             return MockEmotionDetector()
+        if self.opts.speech_emotion:
+            try:
+                from transformers import pipeline  # noqa: F401
+                return SpeechEmotionDetector()
+            except Exception:
+                print("[info] transformers/torch unavailable — using MockEmotionDetector. "
+                      "Press 1..6 to inject emotions.")
+                return MockEmotionDetector()
         try:
             import cv2  # noqa: F401
             from deepface import DeepFace  # noqa: F401
-            return DeepFaceEmotionDetector()
+            return DeepFaceEmotionDetector(camera_index=self.opts.camera_index)
         except Exception:
             print("[info] DeepFace/OpenCV unavailable — using MockEmotionDetector. "
                   "Press 1..6 to inject emotions.")
@@ -336,7 +351,7 @@ class App:
             self.status_msg = "Scenario reset."
             return True
         if ev.key == pygame.K_w:
-            self._toggle_webcam()
+            self._cycle_emotion_mode()
             return True
         if ev.key == pygame.K_TAB:
             idx = SIDEBAR_PANELS.index(self.sidebar_panel)
@@ -407,6 +422,10 @@ class App:
 
             def transcribe() -> None:
                 text = self.stt.stop_and_transcribe()
+                if isinstance(self.emotion, SpeechEmotionDetector):
+                    last_audio = self.stt.get_last_audio()
+                    if last_audio is not None:
+                        self.emotion.analyze(*last_audio)
                 if text:
                     # Add [voice] entry directly; pass skip_dialogue=True so
                     # _run_agent_async does not add a second entry.
@@ -417,23 +436,34 @@ class App:
                     self.status_msg = "Voice input: nothing heard."
             threading.Thread(target=transcribe, daemon=True).start()
 
-    def _toggle_webcam(self) -> None:
-        if isinstance(self.emotion, DeepFaceEmotionDetector):
-            self.emotion.stop()
-            self.emotion = MockEmotionDetector()
-            self.emotion.start()
-            self.skills.emotion = self.emotion
-            self.status_msg = "Webcam OFF (using mock emotions; press 1..6)."
-        else:
+    def _cycle_emotion_mode(self) -> None:
+        """Cycle emotion input: keyboard mock -> camera -> speech -> mock."""
+        if isinstance(self.emotion, MockEmotionDetector):
             try:
-                new = DeepFaceEmotionDetector()
+                new = DeepFaceEmotionDetector(camera_index=self.opts.camera_index)
                 new.start()
                 self.emotion.stop()
                 self.emotion = new
                 self.skills.emotion = self.emotion
-                self.status_msg = "Webcam ON (DeepFace)."
+                self.status_msg = "Emotion input: Camera (DeepFace)."
             except Exception as e:
-                self.status_msg = f"Webcam failed: {e}"
+                self.status_msg = f"Camera failed ({e}); still on mock emotions (1..6)."
+        elif isinstance(self.emotion, DeepFaceEmotionDetector):
+            try:
+                new = SpeechEmotionDetector()
+                new.start()
+                self.emotion.stop()
+                self.emotion = new
+                self.skills.emotion = self.emotion
+                self.status_msg = "Emotion input: Speech (analyzed after each 'S' voice input)."
+            except Exception as e:
+                self.status_msg = f"Speech emotion failed ({e}); still on camera."
+        else:
+            self.emotion.stop()
+            self.emotion = MockEmotionDetector()
+            self.emotion.start()
+            self.skills.emotion = self.emotion
+            self.status_msg = "Emotion input: Mock (press 1..6)."
 
     # ---- per-frame update ----
 

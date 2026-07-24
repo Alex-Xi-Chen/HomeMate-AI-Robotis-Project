@@ -220,7 +220,7 @@ Env flags:
 
 - `Enter` open input box; type a request, `Enter` again to send
 - `1`..`6` inject mock emotion (happy/sad/angry/surprised/neutral/tired)
-- `w` toggle real webcam emotion detection on/off
+- `w` cycle emotion input: keyboard mock -> camera (DeepFace) -> speech (SER) -> mock
 - `r` reset scenario (new random owner location)
 - `Esc` quit
 

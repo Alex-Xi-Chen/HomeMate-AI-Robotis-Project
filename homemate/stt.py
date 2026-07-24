@@ -21,6 +21,7 @@ class STTEngine:
         self._frames: list = []
         self._stream = None
         self._lock = threading.Lock()
+        self._last_audio = None  # set by stop_and_transcribe(); reused for SER
 
     @property
     def available(self) -> bool:
@@ -65,9 +66,11 @@ class STTEngine:
             frames = list(self._frames)
 
         if not frames:
+            self._last_audio = None
             return ""
 
         audio = np.concatenate(frames, axis=0)
+        self._last_audio = audio
         buf = io.BytesIO()
         sf.write(buf, audio, self._sr, format="wav")
         buf.seek(0)
@@ -78,3 +81,11 @@ class STTEngine:
             file=("audio.wav", buf, "audio/wav"),
         )
         return result.text.strip()
+
+    def get_last_audio(self):
+        """Return (audio_array, samplerate) from the most recent recording,
+        or None. Lets callers reuse the same audio for speech-emotion
+        analysis without recording twice."""
+        if self._last_audio is None:
+            return None
+        return self._last_audio, self._sr

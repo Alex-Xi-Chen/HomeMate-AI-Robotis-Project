@@ -126,7 +126,7 @@ Pygame key bindings:
 |----------|----------------------------------------------------------|
 | `Enter`  | Open input field; press again to send                    |
 | `1`-`6`  | Inject a mock emotion (`happy`, `sad`, `angry`, `surprised`, `neutral`, `tired`) |
-| `w`      | Toggle the real webcam emotion detector                  |
+| `w`      | Cycle emotion input: keyboard mock -> camera -> speech -> mock |
 | `r`      | Reset the scenario (re-randomise the owner location)     |
 | `Esc`    | Quit                                                     |
 
