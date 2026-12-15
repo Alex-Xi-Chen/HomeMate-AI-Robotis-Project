@@ -1,0 +1,6 @@
+PASS 64 transitions, unchanged samples, all four channels
+channel 1: 104540 counts, no invalid transitions
+channel 2: -104540 counts, no invalid transitions
+channel 3: 66260 counts, no invalid transitions
+channel 4: -66260 counts, no invalid transitions
+PASS 1,000,000 simulated samples, simultaneous fault and resync

@@ -1,0 +1,15 @@
+{
+  "contacts": 54,
+  "connectors": 10,
+  "application_gpio": 25,
+  "swd_gpio": 2,
+  "assumed_timer_hz": 64000000,
+  "pwm_period_counts": 3200,
+  "uart_brr": 556,
+  "baud_actual": 115107.91366906474,
+  "baud_divider_error_percent": -0.07993605115907965,
+  "max_encoder_counts_per_5ms": [
+    52.26666666666667,
+    33.1276
+  ]
+}

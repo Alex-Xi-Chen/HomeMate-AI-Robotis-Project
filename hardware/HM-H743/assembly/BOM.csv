@@ -1,0 +1,19 @@
+﻿位号,数量,标称值,候选订货号,封装,备注
+J1,1,ENC4,Wurth 61202021621,HomeMate:WE_61202021621_2x10_1.10mm,2×10 IDC 防呆插座，1.10 mm 成品孔，红边对 1
+J2,1,5V IN,Samtec TSW-102-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,外部限流稳压 5 V 输入，单排 2.54 mm
+J3,1,ROS UART,Samtec TSW-103-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,3.3 V TTL，单排 2.54 mm
+J4,1,PERMIT,Samtec TSW-103-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,许可与驱动器状态输入，3.3 V 推挽，单排 2.54 mm
+J5,1,SWD,Samtec TSW-105-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,SWD 调试，单排 2.54 mm
+J6 J7 J8 J9,4,PWM / DIR / EN,Samtec TSW-104-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,外部驱动器信号，单排 2.54 mm
+J10,1,LIMITS,Samtec TSW-105-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,常闭限位，单排 2.54 mm
+U1,1,STM32H743VIT6,STM32H743VIT6,Package_QFP:LQFP-100_14x14mm_P0.5mm,ST LQFP100，内部 LDO，SWD 下载，HSI 64 MHz
+U2,1,LDL1117S33R,LDL1117S33R,Package_TO_SOT_SMD:SOT-223-3_TabPin2,ST 3.3 V 稳压器，焊片与引脚 2 同为输出，检查温升
+U3,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,Package_TO_SOT_SMD:SOT-23-6,TI 三输入与门，2 脚为 GND，5 脚为电源
+C1 C2,2,10uF 16V,GRM31CR71C106KA12L,Capacitor_SMD:C_1206_3216Metric,X7R，稳压器输入输出，核对直流偏置、温度和容差后的有效容量
+C3 C4 C7 C9 C10 C11 C12 C13 C14 C15 C16 C17,12,100nF 16V,GRM188R71C104KA01D,Capacitor_SMD:C_0603_1608Metric,X7R，高频去耦和复位
+C5 C6,2,2.2uF 10V,GRM21BR71A225KA01L,Capacitor_SMD:C_0805_2012Metric,X7R，两路 VCAP 各一只，偏压下有效容量须在 ±20% 内，ESR < 100 mΩ
+C8,1,4.7uF 10V,GRM21BR71A475KA73L,Capacitor_SMD:C_0805_2012Metric,X7R，MCU 电源储能
+C18 C19,2,1uF 10V,GRM188R71A105KA61D,Capacitor_SMD:C_0603_1608Metric,X7R，VDDA 与 VREF+
+R1 R2 R3 R4 R5 R6 R13 R16 R19 R22 R24,11,10k,RC0603FR-0710KL,Resistor_SMD:R_0603_1608Metric,1%，启动、复位、串口偏置和驱动默认关闭
+R7 R8 R9 R10,4,4.7k,RC0603FR-074K7L,Resistor_SMD:R_0603_1608Metric,1%，行程开关上拉
+R11 R12 R14 R15 R17 R18 R20 R21 R23,9,47,RC0603FR-0747RL,Resistor_SMD:R_0603_1608Metric,47 Ω，1%，方向、PWM 与 TX 源端串联

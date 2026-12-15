@@ -1,0 +1,41 @@
+{
+  "normal": {
+    "home_edge_steps": [
+      19,
+      46
+    ],
+    "speed_rms_mm_s": 16.15820227875899,
+    "yaw_rms_rad_s": 0.014442137945746272,
+    "peak_skew_mm": 0.026987007720286726,
+    "gap_at_5_9_mm": 108.00234912944796,
+    "gap_at_8_5_mm": 117.96637822868578,
+    "speed_at_6_5_mm_s": 0.009244934521380664
+  },
+  "reverse": {
+    "home_edge_steps": [
+      19,
+      46
+    ],
+    "speed_rms_mm_s": 16.15820227875899,
+    "yaw_rms_rad_s": 0.014442137945746272,
+    "peak_skew_mm": 0.026987007720286726,
+    "gap_at_5_9_mm": 108.00234912944796,
+    "gap_at_8_5_mm": 117.96637822868578,
+    "speed_at_6_5_mm_s": -140.27197639064826
+  },
+  "drop": {
+    "fault_mask": 1,
+    "first_zero_output_s": 2.125,
+    "held_off": true
+  },
+  "jam": {
+    "fault_mask": 16,
+    "first_zero_output_s": 2.365,
+    "held_off": true
+  },
+  "inhibit": {
+    "fault_mask": 2,
+    "first_zero_output_s": 2.0,
+    "held_off": true
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "feedforward": {
+    "straight_mm_s_rms": 39.54657112139457,
+    "yaw_rad_s_rms": 0.1597601952846863,
+    "max_skew_mm": 0.02695293801965093,
+    "width_at_5_9": 108.0023738349472,
+    "final_width_mm": 117.96633430315109,
+    "fault": "none",
+    "inhibit_s": null
+  },
+  "independent": {
+    "straight_mm_s_rms": 16.15822291596191,
+    "yaw_rad_s_rms": 0.014442188357196383,
+    "max_skew_mm": 0.04403797501647766,
+    "width_at_5_9": 108.00223860041314,
+    "final_width_mm": 117.96443416647818,
+    "fault": "none",
+    "inhibit_s": null
+  },
+  "coupled": {
+    "straight_mm_s_rms": 16.15822291596191,
+    "yaw_rad_s_rms": 0.014442188357196383,
+    "max_skew_mm": 0.02695293801965093,
+    "width_at_5_9": 108.0023738349472,
+    "final_width_mm": 117.96633430315109,
+    "fault": "none",
+    "inhibit_s": null
+  },
+  "jam": {
+    "straight_mm_s_rms": 138.42274087084638,
+    "yaw_rad_s_rms": 0.5999278056988941,
+    "max_skew_mm": 0.6264548543278239,
+    "width_at_5_9": 119.30054104899747,
+    "final_width_mm": 119.30054104899747,
+    "fault": "stall",
+    "inhibit_s": 2.365
+  },
+  "silence": {
+    "straight_mm_s_rms": 171.39355819748667,
+    "yaw_rad_s_rms": 0.5999826595653208,
+    "max_skew_mm": 0.059145882145544615,
+    "width_at_5_9": 119.0648352332042,
+    "final_width_mm": 119.0648352332042,
+    "fault": "timeout",
+    "inhibit_s": 2.13
+  },
+  "reverse": {
+    "straight_mm_s_rms": 16.15822291596191,
+    "yaw_rad_s_rms": 0.014442188357196383,
+    "max_skew_mm": 0.02695293801965093,
+    "width_at_5_9": 108.0023738349472,
+    "final_width_mm": 117.96633430315109,
+    "fault": "none",
+    "inhibit_s": null
+  }
+}

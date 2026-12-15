@@ -109,6 +109,18 @@ python -m homemate.control --rosbridge ws://127.0.0.1:9090
 
 默认话题为 `/odom`、`/scan`、`/cmd_vel`。只有 Python 显式允许 `allow_motion=True` 才发布速度。适配器假定雷达位于底盘中心并向前对齐，消息时间戳和本地时钟相差不超过 350 ms，不执行 TF 变换。实际硬件接入前需验证坐标、足迹、独立急停、驱动端超时与实际制动距离。通信中断时最后一条停车命令可能无法抵达。
 
+### STM32H743 双板控制接口
+
+[HM-H743 与 HM-ENC4](../hardware/README.md) 面向 Rev B 的左右轮和双指夹爪。主机端 [rclpy 节点](../hardware/HM-H743/ros2/bridge.py) 使用相对话题名，建议运行在独立的 `/homemate_hw` 命名空间。通过 USART3 和自定义二进制帧以 50 Hz 通信。主控端以 200 Hz 读取四路正交计数，向外部驱动器输出 PWM、方向及共用使能。
+
+| 主机接口 | 与配送仿真的衔接 |
+| --- | --- |
+| `cmd_vel`、`odom` | 消息类型与底盘仿真一致。里程计由轮编码器积分，未融合测距、IMU 或外部定位 |
+| `gripper/gap_mm`、`gripper/measured_mm` | 使用毫米表示两指总开口。仿真的关节轨迹需要另作转换 |
+| `h743/status`、`h743/arm`、`h743/home`、`h743/stop`、`h743/reset` | 状态上报与显式操作分开。服务应答仅确认请求已安排，最终状态以反馈帧为准 |
+
+现有演示不会自动连接硬件。主控没有发布 `scan` 或图像，也没有提供六轴轨迹接口。已完成的[虚拟串口联调](../hardware/HM-H743/validation/README.md)验证了 ROS 消息、帧收发与控制状态机。接入真实底盘前仍需独立验证驱动器、传感器、急停和制动距离。
+
 ## 机械版与物理仿真如何对应
 
 | 属性 | MuJoCo 配送实验 | CAD Rev B |

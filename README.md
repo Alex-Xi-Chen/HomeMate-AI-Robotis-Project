@@ -2,7 +2,7 @@
 
 HomeMate 从客厅驶向厨房，用车载相机确认台面上有杯子，夹起杯子并带回客厅，再把它放到桌面的圆标上。
 
-[观看 36 秒配送回放](docs/media/HomeMate-arm.mp4?raw=true) · [查看逐步截图与实验数据](docs/results/README.md) · [下载机械设计包](docs/cad/revb/HomeMate-RevB.zip?raw=true) · [有限元分析](#有限元分析) · [肩座优化](#肩座优化) · [六轴控制仿真](#六轴控制仿真) · [快速运行](#快速运行)
+[观看 36 秒配送回放](docs/media/HomeMate-arm.mp4?raw=true) · [查看逐步截图与实验数据](docs/results/README.md) · [下载机械设计包](docs/cad/revb/HomeMate-RevB.zip?raw=true) · [双板控制系统](#双板控制系统) · [有限元分析](#有限元分析) · [肩座优化](#肩座优化) · [六轴控制仿真](#六轴控制仿真) · [快速运行](#快速运行)
 
 ![HomeMate Rev B 的两种姿态，左侧为空爪收纳，右侧为伸臂持杯](docs/images/revb-studio.jpg)
 
@@ -45,6 +45,8 @@ HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二�
 | 机械臂规划 | ROS 2 Jazzy、MoveIt 2、KDL、OMPL RRTConnect | 求六关节逆解、检查碰撞、规划带时间戳的关节轨迹 |
 | 操作与验收 | MuJoCo 2 ms 物理步长、位置电机、双指接触 | 模拟关节跟踪、夹持、搬运与松爪，检查杯子姿态和支撑力 |
 | 六轴控制 | MATLAB R2025b、Simulink、ROS Toolbox、GNU Octave、MuJoCo | 计算空间与载荷，比较 PID、LQR 和受约束 MPC，核对经 ROS 2 返回的逐步状态 |
+| 机器人主控 | STM32H743VIT6、四路定时器正交计数、20 kHz PWM、C、ROS 2 Jazzy | 以 200 Hz 闭环控制左右轮和双指，向上位机回传里程计、开口与故障 |
+| 编码器接口 | KiCad 9、TPD2E2U06、74LVC2G17、IDC20 | 接收四组 5 V 霍尔编码器 A/B 信号，滤波、施密特整形并输出 3.3 V 逻辑 |
 | 机械设计 | CadQuery、Open CASCADE、ezdxf、LibreDWG、FreeCAD | 生成 STEP 装配、DWG/DXF 接口图、载荷计算和公差检验表 |
 | 有限元分析 | Gmsh、scikit-fem、CHOLMOD、CalculiX、VTK | 用三维二次四面体计算 7 个承力件的位移与等效应力，比较不同网格和安装约束 |
 | 肩座优化 | 静力凝聚、牛顿迭代、库仑摩擦、Goodman 修正与 Miner 累积损伤 | 对比两版肩座的刚度、18 颗螺栓轴力、法兰压力与疲劳应力幅 |
@@ -94,6 +96,30 @@ HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二�
 **制造前需要复核肩轴负载和腕部活动范围。** 近水平伸臂的肩轴需求约 36.69 N·m，高于简化仿真设置的 32 N·m。腕部向内折叠时存在自碰，Rev B 建模暂限 J5 在 −1.90 至 +0.20 rad。现有 MoveIt 和 MuJoCo 配置仍对应简化模型。原厂接插件、线束、散热、制动及动态稳定性尚待实物验证。
 
 [完整设计说明](docs/cad/revb/README.md) · [9 页计算书](docs/cad/revb/HM-B-Design.pdf) · [6 张工程图](docs/cad/revb/HM-B-Drawings.pdf) · [Excel 选型与公差表](docs/cad/revb/HM-B-Spec.xlsx?raw=true) · [持杯 STEP](docs/cad/revb/HM-B-Lift.step?raw=true) · [早期 Rev A 方案](docs/cad/README.md)
+
+## 双板控制系统
+
+[下载两块 PCB 的完整工程与固件 ZIP](hardware/HomeMate-PCB-A0.zip?raw=true) · [接线和技术选型](hardware/README.md) · [通信协议](hardware/HM-H743/PROTOCOL.md) · [验证报告与原始数据](hardware/HM-H743/validation/README.md)
+
+| STM32H743 机器人主控板 | 四路编码器接口板 |
+| --- | --- |
+| [![主控板 KiCad 三维装配](hardware/HM-H743/views/side.png)](hardware/HM-H743/README.md) | [![编码器板 KiCad 三维装配](hardware/HM-ENC4/views/side.png)](hardware/HM-ENC4/README.md) |
+| **HM-H743** · 四层，100 × 80 mm，56 个元件 | **HM-ENC4** · 双层，78 × 80 mm，60 个元件 |
+| [中文手册](hardware/HM-H743/HM-H743-Guide.pdf) · [原理图](hardware/HM-H743/HM-H743.pdf) · [STEP](hardware/HM-H743/assembly/HM-H743.step) · [BOM](hardware/HM-H743/assembly/BOM.csv) | [中文手册](hardware/HM-ENC4/HM-ENC4-Guide.pdf) · [原理图](hardware/HM-ENC4/HM-ENC4.pdf) · [STEP](hardware/HM-ENC4/assembly/HM-ENC4.step) · [BOM](hardware/HM-ENC4/assembly/BOM.csv) |
+
+HM-ENC4 把左右轮和两根夹指的八路 A/B 信号通过 IDC20 排线送到主控。STM32 每 5 ms 计算轮速和夹指位移，底盘使用速度前馈与 PI 反馈，夹爪先分别归零，再用双指行程差修正两侧速度。Linux 主机上的 ROS 2 Jazzy 节点通过串口下发速度与开口，并接收里程计、开口和故障状态。
+
+![C 控制器在等效电机模型上的速度、角速度、开口与双指行程差](hardware/HM-H743/views/control.png)
+
+| 标称工况 | 对照模型 | 编译后的 C 控制器接入虚拟电机 |
+| --- | ---: | ---: |
+| 直行速度误差 RMS | 仅前馈 39.55 mm/s | 16.16 mm/s |
+| 转向角速度误差 RMS | 仅前馈 0.15976 rad/s | 0.01444 rad/s |
+| 双指行程差峰值 | 两侧独立 0.0440 mm | 同步控制 0.0270 mm |
+
+两板均通过 KiCad 电气与布线规则检查，20 针排线逐脚匹配。[主控固件](hardware/HM-H743/firmware/)已交叉编译。用虚拟串口将[真实 ROS 2 节点](hardware/HM-H743/ros2/bridge.py)与主机端 C 控制器联调，验证了四项服务、话题超时、错误帧处理和断联锁存。另做的 60 组参数对照中，双指偏差全部降低，直行和转向误差分别在 55 组和 45 组降低。
+
+**两板尚未打样或通电。** 图像为 KiCad 渲染，运动指标来自模型。四路输出需外接功率驱动器和独立急停。六轴机械臂仍走 MoveIt 2 仿真链路。
 
 ## 有限元分析
 

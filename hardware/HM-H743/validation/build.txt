@@ -1,0 +1,24 @@
+arm-none-eabi-gcc (Arm GNU Toolchain 13.3.Rel1 (Build arm-13.24)) 13.3.1 20240614
+   text	   data	    bss	    dec	    hex	filename
+   4104	      4	    232	   4340	   10f4	release/hm.elf
+  Machine:                           ARM
+  Entry point address:               0x8000f29
+  Flags:                             0x5000400, Version5 EABI, hard-float ABI
+CMSIS Core 5.9.0  |  ST CMSIS Device H7 1.10.5
+hm.bin: OK
+hm.elf: OK
+Rebuild with clean CMSIS inputs
+hm.bin matches
+hm.elf matches
+Host build
+cc (Debian 14.2.0-19) 14.2.0
+OK: sequence and tick wrap, stale data, reverse, drive fault, encoder, limits, homing timeout, skew latch
+OK: wire format, corrupted frames, homing, watchdog, interlock, stall
+test_bytes (__main__.TestProtocol.test_bytes) ... ok
+test_damage (__main__.TestProtocol.test_damage) ... ok
+test_fragmentation (__main__.TestProtocol.test_fragmentation) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
