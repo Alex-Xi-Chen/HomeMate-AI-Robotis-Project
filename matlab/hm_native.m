@@ -7,6 +7,7 @@ diary(fullfile(folder,'native.log'));
 cleanup=onCleanup(@() diary('off'));
 disp(version); disp(ver('simulink')); disp(ver('ros'));
 [p,t,ref,expected]=hm_study(folder);
+hm_matched(folder);
 failures={};
 try
     [~,result]=hm_build(folder,p,t,ref);

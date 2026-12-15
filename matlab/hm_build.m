@@ -15,7 +15,7 @@ set_param(model,'SolverType','Fixed-step','Solver','FixedStepDiscrete', ...
     'FixedStep',num2str(p.dt),'StopTime',num2str(time(end)), ...
     'ReturnWorkspaceOutputs','on','SaveTime','off','SaveOutput','off');
 add_block('simulink/Sources/From Workspace',[model '/Trajectory'], ...
-    'VariableName','source','SampleTime',num2str(p.dt),'Interpolate','off', ...
+    'VariableName','source','SampleTime',num2str(p.dt),'Interpolate','on', ...
     'Position',[35 185 145 235]);
 functions={'Position and speed','Current PI and RL','Six axis dynamics'};
 for k=1:3
@@ -56,6 +56,11 @@ for k=1:numel(names)
 end
 set_param(model,'ZoomFactor','FitSystem');
 save_system(model,fullfile(folder,[model '.slx']));
+try
+    print(['-s' model],'-dpng','-r144',fullfile(folder,'Simulink.png'));
+catch err
+    warning('Diagram export failed: %s',err.message);
+end
 out=sim(model,'ReturnWorkspaceOutputs','on');
 trace=[out.jointLog out.torqueLog out.electricalLog out.speedLog out.activeLog];
 end
