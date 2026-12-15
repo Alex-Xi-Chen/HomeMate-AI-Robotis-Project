@@ -2,7 +2,7 @@
 
 HomeMate 从客厅驶向厨房，用车载相机确认台面上有杯子，夹起杯子并带回客厅，再把它放到桌面的圆标上。
 
-[观看 36 秒配送回放](docs/media/HomeMate-arm.mp4?raw=true) · [查看逐步截图与实验数据](docs/results/README.md) · [下载机械设计包](docs/cad/revb/HomeMate-RevB.zip?raw=true) · [双板控制系统](#双板控制系统) · [有限元分析](#有限元分析) · [肩座优化](#肩座优化) · [六轴控制仿真](#六轴控制仿真) · [快速运行](#快速运行)
+[观看 36 秒配送回放](docs/media/HomeMate-arm.mp4?raw=true) · [查看逐步截图与实验数据](docs/results/README.md) · [下载机械设计包](docs/cad/revb/HomeMate-RevB.zip?raw=true) · [三板控制系统](#三板控制系统) · [有限元分析](#有限元分析) · [肩座优化](#肩座优化) · [六轴控制仿真](#六轴控制仿真) · [快速运行](#快速运行)
 
 ![HomeMate Rev B 的两种姿态，左侧为空爪收纳，右侧为伸臂持杯](docs/images/revb-studio.jpg)
 
@@ -97,9 +97,30 @@ HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二�
 
 [完整设计说明](docs/cad/revb/README.md) · [9 页计算书](docs/cad/revb/HM-B-Design.pdf) · [6 张工程图](docs/cad/revb/HM-B-Drawings.pdf) · [Excel 选型与公差表](docs/cad/revb/HM-B-Spec.xlsx?raw=true) · [持杯 STEP](docs/cad/revb/HM-B-Lift.step?raw=true) · [早期 Rev A 方案](docs/cad/README.md)
 
-## 双板控制系统
+## 三板控制系统
 
-[下载两块 PCB 的完整工程与固件 ZIP](hardware/HomeMate-PCB-A0.zip?raw=true) · [接线和技术选型](hardware/README.md) · [通信协议](hardware/HM-H743/PROTOCOL.md) · [验证报告与原始数据](hardware/HM-H743/validation/README.md)
+[下载三块 PCB 的完整工程、固件和验证数据](hardware/HomeMate-Drive-A0.zip?raw=true) · [接线总览](hardware/README.md) · [ROS 2 通信协议](hardware/HM-H743/PROTOCOL.md) · [原双板工程归档](hardware/HomeMate-PCB-A0.zip?raw=true)
+
+### 四路电机驱动板 HM-DRV4
+
+[中文接线手册](hardware/HM-DRV4/HM-DRV4-Guide.pdf) · [技术选型与电路说明](hardware/HM-DRV4/README.md) · [原理图](hardware/HM-DRV4/HM-DRV4.pdf) · [四层 PCB](hardware/HM-DRV4/HM-DRV4.kicad_pcb) · [STEP](hardware/HM-DRV4/assembly/HM-DRV4.step) · [BOM](hardware/HM-DRV4/assembly/BOM.csv) · [制板文件](hardware/HM-DRV4/fabrication/)
+
+[![HM-DRV4 四路电机驱动板 KiCad 三维效果图](hardware/HM-DRV4/views/side.png)](hardware/HM-DRV4/README.md)
+
+驱动板为 170 × 120 mm 四层板，含 122 个元件。四颗 DRV8874 接收主控的 20 kHz PWM、方向和使能信号。每轴独立斩波限流。电流经缓冲引出到 J10，任一通道持续过载或全桥报错，硬件锁存会关闭四路输出。主控接收汇总状态，读取各轴电流需外接高阻采集设备。
+
+| 负载 | 供电与端口 | 每轴标称斩波限流 | 持续过载比较点 | ngspice 理想阶跃过阈时间 |
+|---|---|---:|---:|---:|
+| 左右轮 · Pololu 4694 | 24 V，J11 / J12 | 2.037 A | 1.273 A | 持续 1.80 A 时约 60 ms |
+| 双指 · Pololu 5218 | 12 V，J13 / J14 | 0.447 A | 0.279 A | 持续 0.40 A 时约 66 ms |
+
+**独立急停**使用外接常闭按钮直接断开两只继电器的线圈供电，分别切断 24 V 与 12 V 电机母线。解除急停后需手动恢复供电和运行许可，再由主控使能。独立断电不依赖 ROS 2 或 MCU。普通继电器和单通道急停回路没有安全等级，急停后仍有母线余压和机械惯性。
+
+[![驱动板电流检测、过载与急停等效仿真](hardware/HM-DRV4/views/protection.png)](hardware/HM-DRV4/validation/README.md)
+
+[驱动板验证报告](hardware/HM-DRV4/validation/README.md)记录了 19 个主控连接针脚的网表比对、12 种故障注入和四组 ngspice 仿真。仿真中的 20 ms 起动脉冲均未越过比较门限。24 V 母线在单纯电阻泄放模型中约 1.05 s 降到 5 V。电机回馈、TVS 峰值钳位、实际停机距离和温升仍需台架验证。
+
+### 主控与编码器采集
 
 | STM32H743 机器人主控板 | 四路编码器接口板 |
 | --- | --- |
@@ -117,9 +138,9 @@ HM-ENC4 把左右轮和两根夹指的八路 A/B 信号通过 IDC20 排线送到
 | 转向角速度误差 RMS | 仅前馈 0.15976 rad/s | 0.01444 rad/s |
 | 双指行程差峰值 | 两侧独立 0.0440 mm | 同步控制 0.0270 mm |
 
-两板均通过 KiCad 电气与布线规则检查，20 针排线逐脚匹配。[主控固件](hardware/HM-H743/firmware/)已交叉编译。用虚拟串口将[真实 ROS 2 节点](hardware/HM-H743/ros2/bridge.py)与主机端 C 控制器联调，验证了四项服务、话题超时、错误帧处理和断联锁存。另做的 60 组参数对照中，双指偏差全部降低，直行和转向误差分别在 55 组和 45 组降低。
+三板均通过 KiCad 电气与布线规则检查，主控与编码器板的 20 针排线逐脚匹配。[主控固件](hardware/HM-H743/firmware/)已交叉编译。用虚拟串口将[真实 ROS 2 节点](hardware/HM-H743/ros2/bridge.py)与主机端 C 控制器联调，验证了四项服务、话题超时、错误帧处理和断联锁存。另做的 60 组参数对照中，双指偏差全部降低，直行和转向误差分别在 55 组和 45 组降低。
 
-**两板尚未打样或通电。** 图像为 KiCad 渲染，运动指标来自模型。四路输出需外接功率驱动器和独立急停。六轴机械臂仍走 MoveIt 2 仿真链路。
+**三块板均未打样或通电。** 图片来自 KiCad 三维渲染，运动指标来自[控制器与模型联测](hardware/HM-H743/validation/README.md)。四路功率级仅用于轮与夹指，六轴机械臂仍使用 MoveIt 2 仿真链路。
 
 ## 有限元分析
 

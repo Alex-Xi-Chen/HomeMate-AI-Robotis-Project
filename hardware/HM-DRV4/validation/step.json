@@ -1,0 +1,15 @@
+{
+  "checker": "CadQuery 2.8.0",
+  "substrate_size_mm": [
+    170.0,
+    120.0,
+    1.51
+  ],
+  "assembly_envelope_mm": [
+    170.0,
+    120.0,
+    19.209
+  ],
+  "positive_valid_solids": 295,
+  "bom_components": 122
+}

@@ -1,0 +1,24 @@
+HomeMate DRV4 A0 | physical NC opens with low-side Q1 stuck ON
+* 24 V source, 2x 1440 ohm coil, demonstration L only. Current decay and
+* magnetic/mechanical contact release are NOT equivalent. No contact model.
+Vbus raw 0 24
+Vcontrol ctl 0 PWL(0 3.3 10m 3.3 10.001m 0 100m 0)
+Snc raw stop24 ctl 0 extNC
+.model extNC SW(Ron=0.1 Roff=100meg Vt=1.65 Vh=0.05)
+Rk1 stop24 l1 1440
+Rk2 stop24 l2 1440
+Lk1 l1 0 2
+Lk2 l2 0 2
+D3 0 stop24 fly
+.model fly D(Is=10n N=1.5 Rs=0.5)
+R11 stop24 sense 47k
+R12 sense 0 1k
+.tran 5u 35m 0 5u
+.control
+run
+set wr_singlescale
+set wr_vecnames
+wrdata stop.dat v(ctl) v(stop24) v(sense) i(Lk1) i(Lk2)
+quit
+.endc
+.end

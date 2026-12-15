@@ -1,0 +1,16 @@
+HomeMate DRV4 A0 | after both contacts open, bleeder-only case
+* Per bus 2 x (100 uF + 1 uF + 100 nF). Excludes motors, supervisors,
+* driver leakage, tolerance, wire capacitance and regenerative current.
+Cwheel vw 0 202.2u IC=24
+Cgrip vg 0 202.2u IC=12
+R1 vw 0 3.3k
+R2 vg 0 1k
+.tran 1m 3 0 1m uic
+.control
+run
+set wr_singlescale
+set wr_vecnames
+wrdata discharge.dat v(vw) v(vg)
+quit
+.endc
+.end

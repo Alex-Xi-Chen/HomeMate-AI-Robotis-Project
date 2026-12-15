@@ -109,9 +109,11 @@ python -m homemate.control --rosbridge ws://127.0.0.1:9090
 
 默认话题为 `/odom`、`/scan`、`/cmd_vel`。只有 Python 显式允许 `allow_motion=True` 才发布速度。适配器假定雷达位于底盘中心并向前对齐，消息时间戳和本地时钟相差不超过 350 ms，不执行 TF 变换。实际硬件接入前需验证坐标、足迹、独立急停、驱动端超时与实际制动距离。通信中断时最后一条停车命令可能无法抵达。
 
-### STM32H743 双板控制接口
+### STM32H743 三板控制接口
 
-[HM-H743 与 HM-ENC4](../hardware/README.md) 面向 Rev B 的左右轮和双指夹爪。主机端 [rclpy 节点](../hardware/HM-H743/ros2/bridge.py) 使用相对话题名，建议运行在独立的 `/homemate_hw` 命名空间。通过 USART3 和自定义二进制帧以 50 Hz 通信。主控端以 200 Hz 读取四路正交计数，向外部驱动器输出 PWM、方向及共用使能。
+[HM-H743、HM-ENC4 与 HM-DRV4](../hardware/README.md) 面向 Rev B 的左右轮和双指夹爪。主机端 [rclpy 节点](../hardware/HM-H743/ros2/bridge.py) 使用相对话题名，建议运行在独立的 `/homemate_hw` 命名空间。通过 USART3 和自定义二进制帧以 50 Hz 通信。主控端以 200 Hz 读取四路正交计数，向 HM-DRV4 输出 PWM、方向及共用使能。
+
+[HM-DRV4](../hardware/HM-DRV4/README.md) 将左右轮和两根夹指分别接到 24 V、12 V 母线。主控通过 J4 读取供电与运行许可，两路都有效时才允许使能。任一驱动器报错或过载比较器动作，板上逻辑撤销运行许可。外接常闭急停回路物理切断两只继电器线圈的电源。恢复供电和运行许可需人工操作，ROS 服务只能复位主控状态。驱动板 J10 引出滤波电流信号，现有 UART 协议不发送逐轴电流。
 
 | 主机接口 | 与配送仿真的衔接 |
 | --- | --- |

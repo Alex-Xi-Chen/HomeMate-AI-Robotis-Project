@@ -1,0 +1,41 @@
+﻿Connector,Pin,Signal,Destination,Note
+J1,1,RAW24,24 V 稳压源,电源输入
+J1,2,GND,24 V 稳压源,电源输入
+J2,1,RAW12,12 V 稳压源,电源输入
+J2,2,GND,12 V 稳压源,电源输入
+J3,1,STOP_SRC,急停 NC 干接点,24 V 回路
+J3,2,STOP24,急停 NC 干接点,24 V 回路
+J4,1,GND,主控 J4,逻辑 3.3 V
+J4,2,DRIVE_OK,主控 J4,逻辑 3.3 V
+J4,3,DRIVER_FAULT_N,主控 J4,逻辑 3.3 V
+J5,1,+3V3,复位 NO 干接点,逻辑 3.3 V
+J5,2,RESET_BTN,复位 NO 干接点,逻辑 3.3 V
+J6,1,GND,主控 J6,逻辑 3.3 V
+J6,2,WL_PWM,主控 J6,逻辑 3.3 V
+J6,3,WL_DIR,主控 J6,逻辑 3.3 V
+J6,4,WL_EN,主控 J6,逻辑 3.3 V
+J7,1,GND,主控 J7,逻辑 3.3 V
+J7,2,WR_PWM,主控 J7,逻辑 3.3 V
+J7,3,WR_DIR,主控 J7,逻辑 3.3 V
+J7,4,WR_EN,主控 J7,逻辑 3.3 V
+J8,1,GND,主控 J8,逻辑 3.3 V
+J8,2,GL_PWM,主控 J8,逻辑 3.3 V
+J8,3,GL_DIR,主控 J8,逻辑 3.3 V
+J8,4,GL_EN,主控 J8,逻辑 3.3 V
+J9,1,GND,主控 J9,逻辑 3.3 V
+J9,2,GR_PWM,主控 J9,逻辑 3.3 V
+J9,3,GR_DIR,主控 J9,逻辑 3.3 V
+J9,4,GR_EN,主控 J9,逻辑 3.3 V
+J10,1,GND,高阻监测设备,模拟，需高阻
+J10,2,WL_MON,高阻监测设备,模拟，需高阻
+J10,3,WR_MON,高阻监测设备,模拟，需高阻
+J10,4,GL_MON,高阻监测设备,模拟，需高阻
+J10,5,GR_MON,高阻监测设备,模拟，需高阻
+J11,1,WL_OUT1,左轮,正向 OUT2 高
+J11,2,WL_OUT2,左轮,正向 OUT2 高
+J12,1,WR_OUT1,右轮,正向 OUT2 高
+J12,2,WR_OUT2,右轮,正向 OUT2 高
+J13,1,GL_OUT1,左指,正向 OUT2 高
+J13,2,GL_OUT2,左指,正向 OUT2 高
+J14,1,GR_OUT1,右指,正向 OUT2 高
+J14,2,GR_OUT2,右指,正向 OUT2 高

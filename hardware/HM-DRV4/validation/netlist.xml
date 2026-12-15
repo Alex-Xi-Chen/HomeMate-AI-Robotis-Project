@@ -1,0 +1,3320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>HM-DRV4.kicad_sch</source>
+    <date>2026-12-15T19:20:21+0000</date>
+    <tool>Eeschema 9.0.2+dfsg-1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>HomeMate   /   Four-axis motor drive</title>
+        <company>HomeMate   |   S4R   ·   HM-DRV4</company>
+        <rev>A0</rev>
+        <date/>
+        <source>HM-DRV4.kicad_sch</source>
+        <comment number="1" value="24 V wheels   /   12 V gripper   /   3.3 V logic"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>220n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71C224KA01D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71C224KA01D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d26241d7-c193-5c00-85d7-f1822b4294f9</tstamps>
+    </comp>
+    <comp ref="C2">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H104KA93D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H104KA93D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c7f74686-54b4-5828-bdda-21cac651dbfd</tstamps>
+    </comp>
+    <comp ref="C3">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H104KA93D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H104KA93D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>07f6dfad-46e0-5f46-a512-259c7c3dd352</tstamps>
+    </comp>
+    <comp ref="C4">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H104KA93D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H104KA93D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4c6b5622-e861-5944-aebe-46077b035e54</tstamps>
+    </comp>
+    <comp ref="C5">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H104KA93D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H104KA93D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9d4f4891-c781-5ee0-a316-c324b9ac68aa</tstamps>
+    </comp>
+    <comp ref="C6">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H104KA93D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H104KA93D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>775538a8-d54b-5acc-b853-c43e7281f29d</tstamps>
+    </comp>
+    <comp ref="C7">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H104KA93D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H104KA93D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>30c087d8-2974-5d2f-95ad-86b6d1c098db</tstamps>
+    </comp>
+    <comp ref="C8">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H104KA93D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H104KA93D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>76c72c6a-a27b-576d-b4e2-6d96eaa7b6db</tstamps>
+    </comp>
+    <comp ref="C9">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">GRM31CR71H105KA61L</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM31CR71H105KA61L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>19b85c0f-b48f-5016-9632-0e7e3cce0706</tstamps>
+    </comp>
+    <comp ref="C10">
+      <value>10u</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">GRM31CR71A106KA01L</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM31CR71A106KA01L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5350101a-6d1c-508b-a879-eba80a2816c7</tstamps>
+    </comp>
+    <comp ref="C11">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H104KA93D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H104KA93D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>96afd22e-5bef-58b8-bc67-89ce921b2cc6</tstamps>
+    </comp>
+    <comp ref="C12">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H104KA93D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H104KA93D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>38469d93-dd10-5c6d-a6f4-1e2618cf22e4</tstamps>
+    </comp>
+    <comp ref="C13">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H104KA93D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H104KA93D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a3b6bcf7-de78-58e0-93e5-b14df911c47e</tstamps>
+    </comp>
+    <comp ref="C14">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H104KA93D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H104KA93D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b82db86f-9848-51f4-aee8-c86416aa94a9</tstamps>
+    </comp>
+    <comp ref="C15">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN">GRM21BR71C105KA01L</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM21BR71C105KA01L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>80e3fa65-015f-516f-a57d-6dfd98c92d82</tstamps>
+    </comp>
+    <comp ref="C16">
+      <value>22n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H223KA01D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H223KA01D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9b0a4a33-26cb-512b-bd76-4715191cc265</tstamps>
+    </comp>
+    <comp ref="C17">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H104KA93D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H104KA93D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>70581ae0-a8ac-5d66-b214-fe480b92a52e</tstamps>
+    </comp>
+    <comp ref="C18">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H104KA93D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H104KA93D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>95402430-3acc-5dd0-b2b3-ed2c08c203f5</tstamps>
+    </comp>
+    <comp ref="C19">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">GRM31CR71H105KA61L</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM31CR71H105KA61L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>236d7183-21ca-5173-96e4-bf848191974f</tstamps>
+    </comp>
+    <comp ref="C20">
+      <value>100u 50V</value>
+      <footprint>Capacitor_THT:CP_Radial_D8.0mm_P5.00mm</footprint>
+      <fields>
+        <field name="MPN">EEU-FR1H101B</field>
+        <field name="Footprint">Capacitor_THT:CP_Radial_D8.0mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="MPN" value="EEU-FR1H101B"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>69e2fdd2-ea87-5130-9c6a-2e30eabcfa34</tstamps>
+    </comp>
+    <comp ref="C21">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H104KA93D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H104KA93D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eeb2e356-ac8c-5350-954c-fb54f9e8bdbf</tstamps>
+    </comp>
+    <comp ref="C22">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN">GRM21BR71C105KA01L</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM21BR71C105KA01L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3f32fbf8-b31f-509b-a4c7-d0618e4270c9</tstamps>
+    </comp>
+    <comp ref="C23">
+      <value>22n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H223KA01D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H223KA01D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7a8026c7-418d-5c99-832d-0c136eb1e722</tstamps>
+    </comp>
+    <comp ref="C24">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H104KA93D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H104KA93D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>001c0fde-02f6-52d9-9a33-ced1cc009e1c</tstamps>
+    </comp>
+    <comp ref="C25">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H104KA93D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H104KA93D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a0530dc3-2841-51d0-ae09-b739f6c6995b</tstamps>
+    </comp>
+    <comp ref="C26">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">GRM31CR71H105KA61L</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM31CR71H105KA61L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>202bceb5-2eb5-5173-bfd2-94ed1f7c9cd0</tstamps>
+    </comp>
+    <comp ref="C27">
+      <value>100u 50V</value>
+      <footprint>Capacitor_THT:CP_Radial_D8.0mm_P5.00mm</footprint>
+      <fields>
+        <field name="MPN">EEU-FR1H101B</field>
+        <field name="Footprint">Capacitor_THT:CP_Radial_D8.0mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="MPN" value="EEU-FR1H101B"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c898699e-3d7e-543d-81ea-1d1fd60f83f2</tstamps>
+    </comp>
+    <comp ref="C28">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H104KA93D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H104KA93D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>32337fe4-7bc6-55d0-9efc-02e673e880e2</tstamps>
+    </comp>
+    <comp ref="C29">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN">GRM21BR71C105KA01L</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM21BR71C105KA01L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c149e537-18d1-5472-b43e-9c732e41c199</tstamps>
+    </comp>
+    <comp ref="C30">
+      <value>22n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H223KA01D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H223KA01D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8687eeff-73f1-51f7-80e3-001a6afda168</tstamps>
+    </comp>
+    <comp ref="C31">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H104KA93D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H104KA93D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8dd35c2a-7054-595f-873b-024dfa05b37e</tstamps>
+    </comp>
+    <comp ref="C32">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H104KA93D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H104KA93D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>acd90806-c3d3-5be9-9274-e2ea1a0e956b</tstamps>
+    </comp>
+    <comp ref="C33">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">GRM31CR71H105KA61L</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM31CR71H105KA61L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bb998ccc-95c1-5085-9b92-f9f3b16f55eb</tstamps>
+    </comp>
+    <comp ref="C34">
+      <value>100u 50V</value>
+      <footprint>Capacitor_THT:CP_Radial_D8.0mm_P5.00mm</footprint>
+      <fields>
+        <field name="MPN">EEU-FR1H101B</field>
+        <field name="Footprint">Capacitor_THT:CP_Radial_D8.0mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="MPN" value="EEU-FR1H101B"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4df1366f-1595-5079-903a-2b2a6488d3a7</tstamps>
+    </comp>
+    <comp ref="C35">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H104KA93D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H104KA93D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8c10e62d-2e26-5007-b023-05bec90cb69a</tstamps>
+    </comp>
+    <comp ref="C36">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN">GRM21BR71C105KA01L</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM21BR71C105KA01L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>83a499c8-c29e-5d94-9204-305737926777</tstamps>
+    </comp>
+    <comp ref="C37">
+      <value>22n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H223KA01D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H223KA01D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9780cea6-0625-58e5-a42d-26cba29944d3</tstamps>
+    </comp>
+    <comp ref="C38">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H104KA93D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H104KA93D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>32bccb99-b4a6-5bf9-8bd7-bee54d3d81d1</tstamps>
+    </comp>
+    <comp ref="C39">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71H104KA93D</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM188R71H104KA93D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>53051ac4-86cd-5b6b-9f64-1e6627292395</tstamps>
+    </comp>
+    <comp ref="C40">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">GRM31CR71H105KA61L</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM31CR71H105KA61L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5b54ed1c-edc8-5731-8a5c-eb3a12bda63e</tstamps>
+    </comp>
+    <comp ref="C41">
+      <value>100u 50V</value>
+      <footprint>Capacitor_THT:CP_Radial_D8.0mm_P5.00mm</footprint>
+      <fields>
+        <field name="MPN">EEU-FR1H101B</field>
+        <field name="Footprint">Capacitor_THT:CP_Radial_D8.0mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="MPN" value="EEU-FR1H101B"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>87371fa4-b0a3-570d-9b48-bbc976d0a0ab</tstamps>
+    </comp>
+    <comp ref="D1">
+      <value>SMCJ24A</value>
+      <footprint>Diode_SMD:D_SMC</footprint>
+      <fields>
+        <field name="MPN">SMCJ24A</field>
+        <field name="Footprint">Diode_SMD:D_SMC</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D_Zener" description="Zener diode"/>
+      <property name="MPN" value="SMCJ24A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1ba942ed-63ed-5382-b4c4-8b6445ed713d</tstamps>
+    </comp>
+    <comp ref="D2">
+      <value>SMCJ13A</value>
+      <footprint>Diode_SMD:D_SMC</footprint>
+      <fields>
+        <field name="MPN">SMCJ13A</field>
+        <field name="Footprint">Diode_SMD:D_SMC</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D_Zener" description="Zener diode"/>
+      <property name="MPN" value="SMCJ13A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3e92a00b-a062-591e-8390-d2f3647ba902</tstamps>
+    </comp>
+    <comp ref="D3">
+      <value>ES1D</value>
+      <footprint>Diode_SMD:D_SMA</footprint>
+      <fields>
+        <field name="MPN">ES1D</field>
+        <field name="Footprint">Diode_SMD:D_SMA</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D" description="Diode"/>
+      <property name="MPN" value="ES1D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f9d5932f-20e7-5e31-b343-f470b45b45f7</tstamps>
+    </comp>
+    <comp ref="F1">
+      <value>5A</value>
+      <footprint>Fuse:Fuse_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">0467005.NR</field>
+        <field name="Footprint">Fuse:Fuse_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="Fuse" description="Fuse"/>
+      <property name="MPN" value="0467005.NR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fe9c9098-424e-5a6b-909d-397b5641bd95</tstamps>
+    </comp>
+    <comp ref="F2">
+      <value>2A</value>
+      <footprint>Fuse:Fuse_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">0467002.NR</field>
+        <field name="Footprint">Fuse:Fuse_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="Fuse" description="Fuse"/>
+      <property name="MPN" value="0467002.NR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>031ce370-88d0-5158-a258-af4f001fe70d</tstamps>
+    </comp>
+    <comp ref="F3">
+      <value>250mA</value>
+      <footprint>Fuse:Fuse_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">0467.250NR</field>
+        <field name="Footprint">Fuse:Fuse_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="Fuse" description="Fuse"/>
+      <property name="MPN" value="0467.250NR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e16428e1-127e-5776-b05a-5f63416b3c2a</tstamps>
+    </comp>
+    <comp ref="H1">
+      <value>M3</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="MPN">NPTH</field>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole" description="Mounting Hole without connection"/>
+      <property name="MPN" value="NPTH"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b973800b-3836-57b8-bb62-206fc24721ee</tstamps>
+    </comp>
+    <comp ref="H2">
+      <value>M3</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="MPN">NPTH</field>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole" description="Mounting Hole without connection"/>
+      <property name="MPN" value="NPTH"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>48bb57cf-c912-5a2f-ab4c-aeca67f2adc7</tstamps>
+    </comp>
+    <comp ref="H3">
+      <value>M3</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="MPN">NPTH</field>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole" description="Mounting Hole without connection"/>
+      <property name="MPN" value="NPTH"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a544b917-1d3d-5209-a349-7eac1eaf080f</tstamps>
+    </comp>
+    <comp ref="H4">
+      <value>M3</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="MPN">NPTH</field>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole" description="Mounting Hole without connection"/>
+      <property name="MPN" value="NPTH"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>295bda7a-2ec4-581e-8899-51485dc89995</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>MKDS 5.08</value>
+      <footprint>TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</footprint>
+      <fields>
+        <field name="MPN">1715721</field>
+        <field name="Footprint">TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="1715721"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b892df3c-9abf-54a6-a354-e8972def3320</tstamps>
+    </comp>
+    <comp ref="J2">
+      <value>MKDS 5.08</value>
+      <footprint>TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</footprint>
+      <fields>
+        <field name="MPN">1715721</field>
+        <field name="Footprint">TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="1715721"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ac13cc05-3328-5b0b-9bf5-3d7cbacf63a6</tstamps>
+    </comp>
+    <comp ref="J3">
+      <value>MKDS 5.08</value>
+      <footprint>TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</footprint>
+      <fields>
+        <field name="MPN">1715721</field>
+        <field name="Footprint">TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="1715721"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d48013c2-dcb2-5e12-b206-4d89677c737a</tstamps>
+    </comp>
+    <comp ref="J4">
+      <value>1x03 2.54</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN">TSW-103-07-G-S</field>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="TSW-103-07-G-S"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>36e29c4a-c6df-5428-a255-043150e3725a</tstamps>
+    </comp>
+    <comp ref="J5">
+      <value>MKDS 5.08</value>
+      <footprint>TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</footprint>
+      <fields>
+        <field name="MPN">1715721</field>
+        <field name="Footprint">TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="1715721"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>98c090fb-597c-536c-b40d-d5b9d6b56813</tstamps>
+    </comp>
+    <comp ref="J6">
+      <value>1x04 2.54</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN">TSW-104-07-G-S</field>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x04" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="TSW-104-07-G-S"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e226152a-f8be-5cc1-af58-d6c43627059b</tstamps>
+    </comp>
+    <comp ref="J7">
+      <value>1x04 2.54</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN">TSW-104-07-G-S</field>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x04" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="TSW-104-07-G-S"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6fd46499-a718-5f40-ac7e-57316c6e7556</tstamps>
+    </comp>
+    <comp ref="J8">
+      <value>1x04 2.54</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN">TSW-104-07-G-S</field>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x04" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="TSW-104-07-G-S"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>80922ed4-76e0-5e3a-8787-a264c739baf6</tstamps>
+    </comp>
+    <comp ref="J9">
+      <value>1x04 2.54</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN">TSW-104-07-G-S</field>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x04" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="TSW-104-07-G-S"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a453de80-0baa-5814-932c-45699804482e</tstamps>
+    </comp>
+    <comp ref="J10">
+      <value>1x05 2.54</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN">TSW-105-07-G-S</field>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x05" description="Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="TSW-105-07-G-S"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6dacfddd-affa-529b-a071-4333f79ee1f8</tstamps>
+    </comp>
+    <comp ref="J11">
+      <value>MKDS 5.08</value>
+      <footprint>TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</footprint>
+      <fields>
+        <field name="MPN">1715721</field>
+        <field name="Footprint">TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="1715721"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9a5e0291-a377-5d4b-bd06-4a543a49fb87</tstamps>
+    </comp>
+    <comp ref="J12">
+      <value>MKDS 5.08</value>
+      <footprint>TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</footprint>
+      <fields>
+        <field name="MPN">1715721</field>
+        <field name="Footprint">TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="1715721"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8efab250-293f-59ee-b695-852464af8e3d</tstamps>
+    </comp>
+    <comp ref="J13">
+      <value>MKDS 5.08</value>
+      <footprint>TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</footprint>
+      <fields>
+        <field name="MPN">1715721</field>
+        <field name="Footprint">TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="1715721"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d80627f6-ec4e-5bd1-8261-0d36180a00b0</tstamps>
+    </comp>
+    <comp ref="J14">
+      <value>MKDS 5.08</value>
+      <footprint>TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</footprint>
+      <fields>
+        <field name="MPN">1715721</field>
+        <field name="Footprint">TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="1715721"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e7b19fc5-b47f-54f7-a801-a63faf958b24</tstamps>
+    </comp>
+    <comp ref="K1">
+      <value>G2RL-1A-E</value>
+      <footprint>HomeMate:Omron_G2RL-1A-E</footprint>
+      <datasheet>https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2rl.pdf</datasheet>
+      <fields>
+        <field name="MPN">G2RL-1A-E DC24</field>
+        <field name="Footprint">HomeMate:Omron_G2RL-1A-E</field>
+        <field name="Datasheet">https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2rl.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="HomeMate" part="G2RL-1A-E" description="24 V DC coil, normally open power contact"/>
+      <property name="MPN" value="G2RL-1A-E DC24"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>52889723-d1a8-5296-aeab-c1ee87a0b12f</tstamps>
+    </comp>
+    <comp ref="K2">
+      <value>G2RL-1A-E</value>
+      <footprint>HomeMate:Omron_G2RL-1A-E</footprint>
+      <datasheet>https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2rl.pdf</datasheet>
+      <fields>
+        <field name="MPN">G2RL-1A-E DC24</field>
+        <field name="Footprint">HomeMate:Omron_G2RL-1A-E</field>
+        <field name="Datasheet">https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2rl.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="HomeMate" part="G2RL-1A-E" description="24 V DC coil, normally open power contact"/>
+      <property name="MPN" value="G2RL-1A-E DC24"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3725afa4-72f0-5794-943a-0852510d23eb</tstamps>
+    </comp>
+    <comp ref="Q1">
+      <value>MMBT2222A</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="MPN">MMBT2222A-7-F</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="HomeMate" part="MMBT2222A" description="NPN low-side relay switch"/>
+      <property name="MPN" value="MMBT2222A-7-F"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>93983908-43c4-561a-bfa2-61466428da82</tstamps>
+    </comp>
+    <comp ref="R1">
+      <value>3k3</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW25123301FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW25123301FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>269c6c1c-ca6f-59dd-b8eb-1235ba5ad265</tstamps>
+    </comp>
+    <comp ref="R2">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW25121001FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW25121001FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>85251fb0-bb1a-5f23-b80a-411b82d21b84</tstamps>
+    </comp>
+    <comp ref="R3">
+      <value>680</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06036800FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06036800FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2205042e-7364-5940-a47d-bf383870fdde</tstamps>
+    </comp>
+    <comp ref="R4">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06034702FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06034702FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e3e637d9-a0d9-5a7d-8c58-195f4f0b53ef</tstamps>
+    </comp>
+    <comp ref="R5">
+      <value>220</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06032200FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06032200FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6ea2ea35-a32d-5fcd-8d1c-6e37fe66f6b5</tstamps>
+    </comp>
+    <comp ref="R6">
+      <value>220</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06032200FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06032200FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b739349f-021e-5e32-b1fb-61c820d46ebe</tstamps>
+    </comp>
+    <comp ref="R7">
+      <value>470</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06034700FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06034700FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>682ec77b-203b-5971-ad62-18a3a1050e69</tstamps>
+    </comp>
+    <comp ref="R8">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06034702FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06034702FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ff8ef502-bb98-5bfc-aadb-8f44c897da08</tstamps>
+    </comp>
+    <comp ref="R9">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031002FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031002FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3620e052-ba3e-52c1-875b-0f7f48e15d61</tstamps>
+    </comp>
+    <comp ref="R10">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031002FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031002FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7fd1ecca-dfd1-52fc-928b-8c41d458474f</tstamps>
+    </comp>
+    <comp ref="R11">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06034702FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06034702FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c3d5b174-7cd2-5017-afbe-e4cf1ccfa156</tstamps>
+    </comp>
+    <comp ref="R12">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031001FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031001FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c5e1ea3a-1fcc-5bc4-84d4-7fee7761093a</tstamps>
+    </comp>
+    <comp ref="R13">
+      <value>22k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06032202FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06032202FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>43747aef-6439-5ec9-9ae7-41b108aa5f22</tstamps>
+    </comp>
+    <comp ref="R14">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031001FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031001FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ae3eb71a-e398-5055-9fc9-ae54bf6bf8be</tstamps>
+    </comp>
+    <comp ref="R15">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06034702FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06034702FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>58622c65-835c-5931-b0da-50380a410820</tstamps>
+    </comp>
+    <comp ref="R16">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031001FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031001FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1e89c6ed-a614-521c-85f4-29eea3cea3d8</tstamps>
+    </comp>
+    <comp ref="R17">
+      <value>22k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06032202FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06032202FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3fed4667-ebf9-56ff-a06c-da89ed88dd1a</tstamps>
+    </comp>
+    <comp ref="R18">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031001FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031001FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4a866a10-d004-515a-83df-f573dd51658c</tstamps>
+    </comp>
+    <comp ref="R19">
+      <value>22k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06032202FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06032202FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8c2a804f-0859-584d-9b87-21280c48efec</tstamps>
+    </comp>
+    <comp ref="R20">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031002FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031002FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>72ce02e0-96ac-5d42-8e40-b7ca73ccd481</tstamps>
+    </comp>
+    <comp ref="R21">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031002FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031002FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b8975832-3b97-5fb0-920b-8dd732554db5</tstamps>
+    </comp>
+    <comp ref="R22">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031002FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031002FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>249dbf0a-2efb-5f2a-a0c8-fe67907437c5</tstamps>
+    </comp>
+    <comp ref="R23">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031002FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031002FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>85b037eb-a41d-5094-92a2-822b48cab5fe</tstamps>
+    </comp>
+    <comp ref="R24">
+      <value>1k80</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">ERA-3AEB1801V</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="ERA-3AEB1801V"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8da564db-ed27-56a0-b5f7-19048dc5489c</tstamps>
+    </comp>
+    <comp ref="R25">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06034702FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06034702FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2b22e317-8ba5-5409-99fa-9a098b5a7c8b</tstamps>
+    </comp>
+    <comp ref="R26">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031001FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031001FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>276cbaac-5d80-53bd-b3cd-1640bba68925</tstamps>
+    </comp>
+    <comp ref="R27">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031002FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031002FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0fe38190-f7cc-5502-a750-be4c1c9c3bb3</tstamps>
+    </comp>
+    <comp ref="R28">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031002FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031002FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ec0b1e32-7b6d-5aef-9e12-a33f1eb62a78</tstamps>
+    </comp>
+    <comp ref="R29">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031002FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031002FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>811a9ca6-1e3a-5f12-a01e-8e12fd18050c</tstamps>
+    </comp>
+    <comp ref="R30">
+      <value>1k80</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">ERA-3AEB1801V</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="ERA-3AEB1801V"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0bd2c09e-0b5a-5483-a809-fdc7cb7be302</tstamps>
+    </comp>
+    <comp ref="R31">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06034702FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06034702FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>261b4f8b-9b59-57fc-af16-2698a31deee0</tstamps>
+    </comp>
+    <comp ref="R32">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031001FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031001FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>093a8a5a-6b5c-52f9-81f8-d32227a7365f</tstamps>
+    </comp>
+    <comp ref="R33">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031002FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031002FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>957f4bd9-9e0a-5563-994a-0c7f1db32988</tstamps>
+    </comp>
+    <comp ref="R34">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031002FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031002FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f15b8f24-ef8e-5175-b5fe-653010590ada</tstamps>
+    </comp>
+    <comp ref="R35">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031002FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031002FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5997f67d-3fd9-5ae6-9fe1-ba1be9a365f3</tstamps>
+    </comp>
+    <comp ref="R36">
+      <value>8k20</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">ERA-3AEB8201V</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="ERA-3AEB8201V"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5f60afee-f1b8-517a-9c44-6a956c469c35</tstamps>
+    </comp>
+    <comp ref="R37">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06034702FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06034702FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>12e3a988-c73f-5c9b-90a7-a99fce23595b</tstamps>
+    </comp>
+    <comp ref="R38">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031001FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031001FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0bd78587-364b-5a99-bf68-b1ff8160edee</tstamps>
+    </comp>
+    <comp ref="R39">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031002FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031002FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e925b225-5267-5a72-9357-d00b96857e0e</tstamps>
+    </comp>
+    <comp ref="R40">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031002FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031002FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>76d103fc-c3d8-5a11-af95-03a7285ca7f0</tstamps>
+    </comp>
+    <comp ref="R41">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031002FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031002FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2d4c3c47-5f44-5404-b3fe-fa08a18f0ea6</tstamps>
+    </comp>
+    <comp ref="R42">
+      <value>8k20</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">ERA-3AEB8201V</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="ERA-3AEB8201V"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b1fe1c2e-7427-55b5-aae1-773f6799e6d5</tstamps>
+    </comp>
+    <comp ref="R43">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06034702FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06034702FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b8b6fdbb-6826-5bc4-93b9-f06700b7786d</tstamps>
+    </comp>
+    <comp ref="R44">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW06031001FKEG</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW06031001FKEG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2ba874ee-5bd2-5135-937f-005d5d51cd84</tstamps>
+    </comp>
+    <comp ref="U1">
+      <value>DRV8874PWP</value>
+      <footprint>HomeMate:DRV8874_PWP0016J</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/drv8874.pdf</datasheet>
+      <fields>
+        <field name="MPN">DRV8874PWPR</field>
+        <field name="Footprint">HomeMate:DRV8874_PWP0016J</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/drv8874.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="HomeMate" part="DRV8874PWP" description="Brushed motor driver, PWP0016J"/>
+      <property name="MPN" value="DRV8874PWPR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e83d2e3b-da6a-5bf1-911c-1736e2977f1c</tstamps>
+    </comp>
+    <comp ref="U2">
+      <value>DRV8874PWP</value>
+      <footprint>HomeMate:DRV8874_PWP0016J</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/drv8874.pdf</datasheet>
+      <fields>
+        <field name="MPN">DRV8874PWPR</field>
+        <field name="Footprint">HomeMate:DRV8874_PWP0016J</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/drv8874.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="HomeMate" part="DRV8874PWP" description="Brushed motor driver, PWP0016J"/>
+      <property name="MPN" value="DRV8874PWPR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>09340917-376d-5fe5-b65f-4e2bb97b261e</tstamps>
+    </comp>
+    <comp ref="U3">
+      <value>DRV8874PWP</value>
+      <footprint>HomeMate:DRV8874_PWP0016J</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/drv8874.pdf</datasheet>
+      <fields>
+        <field name="MPN">DRV8874PWPR</field>
+        <field name="Footprint">HomeMate:DRV8874_PWP0016J</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/drv8874.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="HomeMate" part="DRV8874PWP" description="Brushed motor driver, PWP0016J"/>
+      <property name="MPN" value="DRV8874PWPR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>085d1327-c18c-59c1-9b85-487105f6d76d</tstamps>
+    </comp>
+    <comp ref="U4">
+      <value>DRV8874PWP</value>
+      <footprint>HomeMate:DRV8874_PWP0016J</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/drv8874.pdf</datasheet>
+      <fields>
+        <field name="MPN">DRV8874PWPR</field>
+        <field name="Footprint">HomeMate:DRV8874_PWP0016J</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/drv8874.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="HomeMate" part="DRV8874PWP" description="Brushed motor driver, PWP0016J"/>
+      <property name="MPN" value="DRV8874PWPR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bd62dc1f-b70a-5a0f-93f2-edee0e96367b</tstamps>
+    </comp>
+    <comp ref="U5">
+      <value>SN74LVC74A</value>
+      <footprint>Package_SO:TSSOP-14_4.4x5mm_P0.65mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/sn74lvc74a.pdf</datasheet>
+      <fields>
+        <field name="MPN">SN74LVC74APWR</field>
+        <field name="Footprint">Package_SO:TSSOP-14_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/sn74lvc74a.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="HomeMate" part="SN74LVC74A" description="Dual D latch, rising edge, asynchronous clear"/>
+      <property name="MPN" value="SN74LVC74APWR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2e014722-3613-57a6-9e21-a75d78f4b689</tstamps>
+    </comp>
+    <comp ref="U6">
+      <value>SN74LVC3G17</value>
+      <footprint>HomeMate:TI_DCU0008A</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/sn74lvc3g17.pdf</datasheet>
+      <fields>
+        <field name="MPN">SN74LVC3G17DCUR</field>
+        <field name="Footprint">HomeMate:TI_DCU0008A</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/sn74lvc3g17.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="HomeMate" part="SN74LVC3G17" description="Triple Schmitt buffer"/>
+      <property name="MPN" value="SN74LVC3G17DCUR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3d18d9ee-9a82-575c-9d1e-04d686519774</tstamps>
+    </comp>
+    <comp ref="U7">
+      <value>SN74LVC08A</value>
+      <footprint>Package_SO:TSSOP-14_4.4x5mm_P0.65mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/sn74lvc08a.pdf</datasheet>
+      <fields>
+        <field name="MPN">SN74LVC08APWR</field>
+        <field name="Footprint">Package_SO:TSSOP-14_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/sn74lvc08a.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="HomeMate" part="SN74LVC08A" description="Quad AND"/>
+      <property name="MPN" value="SN74LVC08APWR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>71cbb681-2f83-524f-a43e-de42233e435b</tstamps>
+    </comp>
+    <comp ref="U8">
+      <value>TPS3808G01</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-6</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tps3808.pdf</datasheet>
+      <fields>
+        <field name="MPN">TPS3808G01DBVR</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps3808.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="HomeMate" part="TPS3808G01" description="0.405 V supervisor"/>
+      <property name="MPN" value="TPS3808G01DBVR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7eb3cd4e-6843-54ea-9a77-70b000993196</tstamps>
+    </comp>
+    <comp ref="U9">
+      <value>TPS3808G01</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-6</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tps3808.pdf</datasheet>
+      <fields>
+        <field name="MPN">TPS3808G01DBVR</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps3808.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="HomeMate" part="TPS3808G01" description="0.405 V supervisor"/>
+      <property name="MPN" value="TPS3808G01DBVR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>21a077c9-156d-5d78-aaf4-a9e868c7974b</tstamps>
+    </comp>
+    <comp ref="U10">
+      <value>TPS3808G01</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-6</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tps3808.pdf</datasheet>
+      <fields>
+        <field name="MPN">TPS3808G01DBVR</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps3808.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="HomeMate" part="TPS3808G01" description="0.405 V supervisor"/>
+      <property name="MPN" value="TPS3808G01DBVR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eb9c229f-0e43-589f-8c41-14548973762e</tstamps>
+    </comp>
+    <comp ref="U11">
+      <value>TPS3808G01</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-6</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tps3808.pdf</datasheet>
+      <fields>
+        <field name="MPN">TPS3808G01DBVR</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps3808.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="HomeMate" part="TPS3808G01" description="0.405 V supervisor"/>
+      <property name="MPN" value="TPS3808G01DBVR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ea9e01d6-732b-5908-b9d5-d62d4257b890</tstamps>
+    </comp>
+    <comp ref="U12">
+      <value>TPS7B6933</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-5</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tps7b69-q1.pdf</datasheet>
+      <fields>
+        <field name="MPN">TPS7B6933QDBVRQ1</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-5</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps7b69-q1.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="HomeMate" part="TPS7B6933" description="3.3 V linear regulator"/>
+      <property name="MPN" value="TPS7B6933QDBVRQ1"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3eb6530e-591d-5460-b025-b3defb88d99d</tstamps>
+    </comp>
+    <comp ref="U13">
+      <value>TLV9004</value>
+      <footprint>Package_SO:TSSOP-14_4.4x5mm_P0.65mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tlv9004.pdf</datasheet>
+      <fields>
+        <field name="MPN">TLV9004IPWR</field>
+        <field name="Footprint">Package_SO:TSSOP-14_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tlv9004.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="HomeMate" part="TLV9004" description="Quad buffer"/>
+      <property name="MPN" value="TLV9004IPWR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5e0ccebd-a5ef-58af-a9f1-da221e9a552e</tstamps>
+    </comp>
+    <comp ref="U14">
+      <value>LMV339</value>
+      <footprint>Package_SO:TSSOP-14_4.4x5mm_P0.65mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/lmv339.pdf</datasheet>
+      <fields>
+        <field name="MPN">LMV339IPWR</field>
+        <field name="Footprint">Package_SO:TSSOP-14_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/lmv339.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="HomeMate" part="LMV339" description="Quad open collector comparator"/>
+      <property name="MPN" value="LMV339IPWR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="HM-DRV4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d152317f-8150-5952-b950-643ac5cb9c84</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Connector_Generic" part="Conn_01x02">
+      <description>Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x02</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x03">
+      <description>Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x03</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x04">
+      <description>Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x04</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x05">
+      <description>Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x05</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C_Polarized">
+      <description>Polarized capacitor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>CP_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C_Polarized</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Polarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="D">
+      <description>Diode</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Diode</field>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="D_Zener">
+      <description>Zener diode</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D_Zener</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Zener diode</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="Fuse">
+      <description>Fuse</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>*Fuse*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">F</field>
+        <field name="Value">Fuse</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Fuse</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="HomeMate" part="DRV8874PWP">
+      <description>Brushed motor driver, PWP0016J</description>
+      <docs>https://www.ti.com/lit/ds/symlink/drv8874.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">DRV8874PWP</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/drv8874.pdf</field>
+        <field name="Description">Brushed motor driver, PWP0016J</field>
+      </fields>
+      <pins>
+        <pin num="1" name="EN" type="input"/>
+        <pin num="2" name="PH" type="input"/>
+        <pin num="3" name="nSLEEP" type="input"/>
+        <pin num="4" name="nFAULT" type="open_collector"/>
+        <pin num="5" name="VREF" type="input"/>
+        <pin num="6" name="IPROPI" type="output"/>
+        <pin num="7" name="IMODE" type="passive"/>
+        <pin num="8" name="OUT1" type="output"/>
+        <pin num="9" name="PGND" type="power_in"/>
+        <pin num="10" name="OUT2" type="output"/>
+        <pin num="11" name="VM" type="power_in"/>
+        <pin num="12" name="VCP" type="passive"/>
+        <pin num="13" name="CPH" type="passive"/>
+        <pin num="14" name="CPL" type="passive"/>
+        <pin num="15" name="GND" type="power_in"/>
+        <pin num="16" name="PMODE" type="input"/>
+        <pin num="17" name="PAD" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="HomeMate" part="G2RL-1A-E">
+      <description>24 V DC coil, normally open power contact</description>
+      <docs>https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2rl.pdf</docs>
+      <fields>
+        <field name="Reference">K</field>
+        <field name="Value">G2RL-1A-E</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2rl.pdf</field>
+        <field name="Description">24 V DC coil, normally open power contact</field>
+      </fields>
+      <pins>
+        <pin num="13" name="COMMON" type="passive"/>
+        <pin num="14" name="NO" type="passive"/>
+        <pin num="A1" name="COIL+" type="passive"/>
+        <pin num="A2" name="COIL-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="HomeMate" part="LMV339">
+      <description>Quad open collector comparator</description>
+      <docs>https://www.ti.com/lit/ds/symlink/lmv339.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LMV339</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/lmv339.pdf</field>
+        <field name="Description">Quad open collector comparator</field>
+      </fields>
+      <pins>
+        <pin num="1" name="2OUT" type="open_collector"/>
+        <pin num="2" name="1OUT" type="open_collector"/>
+        <pin num="3" name="VCC" type="power_in"/>
+        <pin num="4" name="1IN-" type="input"/>
+        <pin num="5" name="1IN+" type="input"/>
+        <pin num="6" name="2IN-" type="input"/>
+        <pin num="7" name="2IN+" type="input"/>
+        <pin num="8" name="3IN-" type="input"/>
+        <pin num="9" name="3IN+" type="input"/>
+        <pin num="10" name="4IN-" type="input"/>
+        <pin num="11" name="4IN+" type="input"/>
+        <pin num="12" name="GND" type="power_in"/>
+        <pin num="13" name="4OUT" type="open_collector"/>
+        <pin num="14" name="3OUT" type="open_collector"/>
+      </pins>
+    </libpart>
+    <libpart lib="HomeMate" part="MMBT2222A">
+      <description>NPN low-side relay switch</description>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">MMBT2222A</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">NPN low-side relay switch</field>
+      </fields>
+      <pins>
+        <pin num="1" name="BASE" type="passive"/>
+        <pin num="2" name="EMITTER" type="passive"/>
+        <pin num="3" name="COLLECTOR" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="HomeMate" part="SN74LVC08A">
+      <description>Quad AND</description>
+      <docs>https://www.ti.com/lit/ds/symlink/sn74lvc08a.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SN74LVC08A</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/sn74lvc08a.pdf</field>
+        <field name="Description">Quad AND</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1A" type="input"/>
+        <pin num="2" name="1B" type="input"/>
+        <pin num="3" name="1Y" type="output"/>
+        <pin num="4" name="2A" type="input"/>
+        <pin num="5" name="2B" type="input"/>
+        <pin num="6" name="2Y" type="output"/>
+        <pin num="7" name="GND" type="power_in"/>
+        <pin num="8" name="3Y" type="output"/>
+        <pin num="9" name="3A" type="input"/>
+        <pin num="10" name="3B" type="input"/>
+        <pin num="11" name="4Y" type="output"/>
+        <pin num="12" name="4A" type="input"/>
+        <pin num="13" name="4B" type="input"/>
+        <pin num="14" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="HomeMate" part="SN74LVC3G17">
+      <description>Triple Schmitt buffer</description>
+      <docs>https://www.ti.com/lit/ds/symlink/sn74lvc3g17.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SN74LVC3G17</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/sn74lvc3g17.pdf</field>
+        <field name="Description">Triple Schmitt buffer</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1A" type="input"/>
+        <pin num="2" name="3Y" type="output"/>
+        <pin num="3" name="2A" type="input"/>
+        <pin num="4" name="GND" type="power_in"/>
+        <pin num="5" name="2Y" type="output"/>
+        <pin num="6" name="3A" type="input"/>
+        <pin num="7" name="1Y" type="output"/>
+        <pin num="8" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="HomeMate" part="SN74LVC74A">
+      <description>Dual D latch, rising edge, asynchronous clear</description>
+      <docs>https://www.ti.com/lit/ds/symlink/sn74lvc74a.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SN74LVC74A</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/sn74lvc74a.pdf</field>
+        <field name="Description">Dual D latch, rising edge, asynchronous clear</field>
+      </fields>
+      <pins>
+        <pin num="1" name="nCLR1" type="input"/>
+        <pin num="2" name="D1" type="input"/>
+        <pin num="3" name="CLK1" type="input"/>
+        <pin num="4" name="nPRE1" type="input"/>
+        <pin num="5" name="Q1" type="output"/>
+        <pin num="6" name="nQ1" type="output"/>
+        <pin num="7" name="GND" type="power_in"/>
+        <pin num="8" name="nQ2" type="output"/>
+        <pin num="9" name="Q2" type="output"/>
+        <pin num="10" name="nPRE2" type="input"/>
+        <pin num="11" name="CLK2" type="input"/>
+        <pin num="12" name="D2" type="input"/>
+        <pin num="13" name="nCLR2" type="input"/>
+        <pin num="14" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="HomeMate" part="TLV9004">
+      <description>Quad buffer</description>
+      <docs>https://www.ti.com/lit/ds/symlink/tlv9004.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TLV9004</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tlv9004.pdf</field>
+        <field name="Description">Quad buffer</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1OUT" type="output"/>
+        <pin num="2" name="1IN-" type="input"/>
+        <pin num="3" name="1IN+" type="input"/>
+        <pin num="4" name="VDD" type="power_in"/>
+        <pin num="5" name="2IN+" type="input"/>
+        <pin num="6" name="2IN-" type="input"/>
+        <pin num="7" name="2OUT" type="output"/>
+        <pin num="8" name="3OUT" type="output"/>
+        <pin num="9" name="3IN-" type="input"/>
+        <pin num="10" name="3IN+" type="input"/>
+        <pin num="11" name="VSS" type="power_in"/>
+        <pin num="12" name="4IN+" type="input"/>
+        <pin num="13" name="4IN-" type="input"/>
+        <pin num="14" name="4OUT" type="output"/>
+      </pins>
+    </libpart>
+    <libpart lib="HomeMate" part="TPS3808G01">
+      <description>0.405 V supervisor</description>
+      <docs>https://www.ti.com/lit/ds/symlink/tps3808.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS3808G01</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps3808.pdf</field>
+        <field name="Description">0.405 V supervisor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="nRESET" type="open_collector"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="nMR" type="input"/>
+        <pin num="4" name="CT" type="passive"/>
+        <pin num="5" name="SENSE" type="input"/>
+        <pin num="6" name="VDD" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="HomeMate" part="TPS7B6933">
+      <description>3.3 V linear regulator</description>
+      <docs>https://www.ti.com/lit/ds/symlink/tps7b69-q1.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS7B6933</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps7b69-q1.pdf</field>
+        <field name="Description">3.3 V linear regulator</field>
+      </fields>
+      <pins>
+        <pin num="1" name="IN" type="power_in"/>
+        <pin num="2" name="NC" type="passive"/>
+        <pin num="3" name="GND" type="power_in"/>
+        <pin num="4" name="GND" type="power_in"/>
+        <pin num="5" name="OUT" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="Mechanical" part="MountingHole">
+      <description>Mounting Hole without connection</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>MountingHole*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">MountingHole</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Mounting Hole without connection</field>
+      </fields>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Connector_Generic">
+      <uri>Connector_Generic.kicad_sym</uri>
+    </library>
+    <library logical="Device">
+      <uri>Device.kicad_sym</uri>
+    </library>
+    <library logical="HomeMate">
+      <uri>HomeMate.kicad_sym</uri>
+    </library>
+    <library logical="Mechanical">
+      <uri>Mechanical.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/+3V3" class="Default">
+      <node ref="C10" pin="1" pintype="passive"/>
+      <node ref="C11" pin="1" pintype="passive"/>
+      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="J5" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="R19" pin="1" pintype="passive"/>
+      <node ref="R22" pin="1" pintype="passive"/>
+      <node ref="R28" pin="1" pintype="passive"/>
+      <node ref="R34" pin="1" pintype="passive"/>
+      <node ref="R40" pin="1" pintype="passive"/>
+      <node ref="R9" pin="1" pintype="passive"/>
+      <node ref="U10" pin="6" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U11" pin="6" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U12" pin="5" pinfunction="OUT" pintype="power_out"/>
+      <node ref="U13" pin="4" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U14" pin="3" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U5" pin="10" pinfunction="nPRE2" pintype="input"/>
+      <node ref="U5" pin="12" pinfunction="D2" pintype="input"/>
+      <node ref="U5" pin="14" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U5" pin="2" pinfunction="D1" pintype="input"/>
+      <node ref="U5" pin="4" pinfunction="nPRE1" pintype="input"/>
+      <node ref="U6" pin="8" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U7" pin="14" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U8" pin="3" pinfunction="nMR" pintype="input"/>
+      <node ref="U8" pin="6" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U9" pin="3" pinfunction="nMR" pintype="input"/>
+      <node ref="U9" pin="6" pinfunction="VDD" pintype="power_in"/>
+    </net>
+    <net code="2" name="/ARM_PWR" class="Default">
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="U10" pin="3" pinfunction="nMR" pintype="input"/>
+      <node ref="U11" pin="3" pinfunction="nMR" pintype="input"/>
+      <node ref="U5" pin="5" pinfunction="Q1" pintype="output"/>
+    </net>
+    <net code="3" name="/ARM_RUN" class="Default">
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="U5" pin="9" pinfunction="Q2" pintype="output"/>
+      <node ref="U7" pin="12" pinfunction="4A" pintype="input"/>
+      <node ref="U7" pin="2" pinfunction="1B" pintype="input"/>
+      <node ref="U7" pin="5" pinfunction="2B" pintype="input"/>
+      <node ref="U7" pin="9" pinfunction="3A" pintype="input"/>
+    </net>
+    <net code="4" name="/BASE" class="Default">
+      <node ref="Q1" pin="1" pinfunction="BASE" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+    </net>
+    <net code="5" name="/CLOCK" class="Default">
+      <node ref="U5" pin="11" pinfunction="CLK2" pintype="input"/>
+      <node ref="U5" pin="3" pinfunction="CLK1" pintype="input"/>
+      <node ref="U6" pin="2" pinfunction="3Y" pintype="output"/>
+    </net>
+    <net code="6" name="/CLR_PWR_N" class="Default">
+      <node ref="R9" pin="2" pintype="passive"/>
+      <node ref="U6" pin="1" pinfunction="1A" pintype="input"/>
+      <node ref="U8" pin="1" pinfunction="nRESET" pintype="open_collector"/>
+      <node ref="U9" pin="1" pinfunction="nRESET" pintype="open_collector"/>
+    </net>
+    <net code="7" name="/CLR_RUN_N" class="Default">
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="nFAULT" pintype="open_collector"/>
+      <node ref="U10" pin="1" pinfunction="nRESET" pintype="open_collector"/>
+      <node ref="U11" pin="1" pinfunction="nRESET" pintype="open_collector"/>
+      <node ref="U14" pin="1" pinfunction="2OUT" pintype="open_collector"/>
+      <node ref="U14" pin="13" pinfunction="4OUT" pintype="open_collector"/>
+      <node ref="U14" pin="14" pinfunction="3OUT" pintype="open_collector"/>
+      <node ref="U14" pin="2" pinfunction="1OUT" pintype="open_collector"/>
+      <node ref="U2" pin="4" pinfunction="nFAULT" pintype="open_collector"/>
+      <node ref="U3" pin="4" pinfunction="nFAULT" pintype="open_collector"/>
+      <node ref="U4" pin="4" pinfunction="nFAULT" pintype="open_collector"/>
+      <node ref="U6" pin="3" pinfunction="2A" pintype="input"/>
+    </net>
+    <net code="8" name="/COIL_LO" class="Default">
+      <node ref="D3" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="K1" pin="A2" pinfunction="COIL-" pintype="passive"/>
+      <node ref="K2" pin="A2" pinfunction="COIL-" pintype="passive"/>
+      <node ref="Q1" pin="3" pinfunction="COLLECTOR" pintype="passive"/>
+    </net>
+    <net code="9" name="/DRIVER_FAULT_N" class="Default">
+      <node ref="J4" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+    </net>
+    <net code="10" name="/DRIVE_OK" class="Default">
+      <node ref="J4" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+    </net>
+    <net code="11" name="/F12" class="Default">
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="F2" pin="2" pintype="passive"/>
+      <node ref="K2" pin="13" pinfunction="COMMON" pintype="passive"/>
+      <node ref="R13" pin="1" pintype="passive"/>
+      <node ref="U12" pin="1" pinfunction="IN" pintype="power_in"/>
+    </net>
+    <net code="12" name="/F24" class="Default">
+      <node ref="F1" pin="2" pintype="passive"/>
+      <node ref="F3" pin="1" pintype="passive"/>
+      <node ref="K1" pin="13" pinfunction="COMMON" pintype="passive"/>
+    </net>
+    <net code="13" name="/GL_BUF" class="Default">
+      <node ref="R38" pin="1" pintype="passive"/>
+      <node ref="U13" pin="8" pinfunction="3OUT" pintype="output"/>
+      <node ref="U13" pin="9" pinfunction="3IN-" pintype="input"/>
+      <node ref="U14" pin="8" pinfunction="3IN-" pintype="input"/>
+    </net>
+    <net code="14" name="/GL_CPH" class="Default">
+      <node ref="C30" pin="2" pintype="passive"/>
+      <node ref="U3" pin="13" pinfunction="CPH" pintype="passive"/>
+    </net>
+    <net code="15" name="/GL_CPL" class="Default">
+      <node ref="C30" pin="1" pintype="passive"/>
+      <node ref="U3" pin="14" pinfunction="CPL" pintype="passive"/>
+    </net>
+    <net code="16" name="/GL_DIR" class="Default">
+      <node ref="J8" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="U3" pin="2" pinfunction="PH" pintype="input"/>
+    </net>
+    <net code="17" name="/GL_EN" class="Default">
+      <node ref="J8" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="R33" pin="1" pintype="passive"/>
+      <node ref="U7" pin="10" pinfunction="3B" pintype="input"/>
+    </net>
+    <net code="18" name="/GL_FILT" class="Default">
+      <node ref="C29" pin="1" pintype="passive"/>
+      <node ref="R37" pin="2" pintype="passive"/>
+      <node ref="U13" pin="10" pinfunction="3IN+" pintype="input"/>
+    </net>
+    <net code="19" name="/GL_IP" class="Default">
+      <node ref="R36" pin="1" pintype="passive"/>
+      <node ref="R37" pin="1" pintype="passive"/>
+      <node ref="U3" pin="6" pinfunction="IPROPI" pintype="output"/>
+    </net>
+    <net code="20" name="/GL_MON" class="Default">
+      <node ref="J10" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="R38" pin="2" pintype="passive"/>
+    </net>
+    <net code="21" name="/GL_OUT1" class="Default">
+      <node ref="J13" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="U3" pin="8" pinfunction="OUT1" pintype="output"/>
+    </net>
+    <net code="22" name="/GL_OUT2" class="Default">
+      <node ref="J13" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="U3" pin="10" pinfunction="OUT2" pintype="output"/>
+    </net>
+    <net code="23" name="/GL_PWM" class="Default">
+      <node ref="J8" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="EN" pintype="input"/>
+    </net>
+    <net code="24" name="/GL_VCP" class="Default">
+      <node ref="C31" pin="1" pintype="passive"/>
+      <node ref="U3" pin="12" pinfunction="VCP" pintype="passive"/>
+    </net>
+    <net code="25" name="/GL_VREF" class="Default">
+      <node ref="C28" pin="1" pintype="passive"/>
+      <node ref="R34" pin="2" pintype="passive"/>
+      <node ref="R35" pin="1" pintype="passive"/>
+      <node ref="U3" pin="5" pinfunction="VREF" pintype="input"/>
+    </net>
+    <net code="26" name="/GL_WAKE" class="Default">
+      <node ref="U3" pin="3" pinfunction="nSLEEP" pintype="input"/>
+      <node ref="U7" pin="8" pinfunction="3Y" pintype="output"/>
+    </net>
+    <net code="27" name="/GND" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C10" pin="2" pintype="passive"/>
+      <node ref="C11" pin="2" pintype="passive"/>
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="C13" pin="2" pintype="passive"/>
+      <node ref="C14" pin="2" pintype="passive"/>
+      <node ref="C15" pin="2" pintype="passive"/>
+      <node ref="C18" pin="2" pintype="passive"/>
+      <node ref="C19" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C20" pin="2" pintype="passive"/>
+      <node ref="C21" pin="2" pintype="passive"/>
+      <node ref="C22" pin="2" pintype="passive"/>
+      <node ref="C25" pin="2" pintype="passive"/>
+      <node ref="C26" pin="2" pintype="passive"/>
+      <node ref="C27" pin="2" pintype="passive"/>
+      <node ref="C28" pin="2" pintype="passive"/>
+      <node ref="C29" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C32" pin="2" pintype="passive"/>
+      <node ref="C33" pin="2" pintype="passive"/>
+      <node ref="C34" pin="2" pintype="passive"/>
+      <node ref="C35" pin="2" pintype="passive"/>
+      <node ref="C36" pin="2" pintype="passive"/>
+      <node ref="C39" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C40" pin="2" pintype="passive"/>
+      <node ref="C41" pin="2" pintype="passive"/>
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="D1" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="D2" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="J10" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="J4" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="J6" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="J7" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="J8" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="J9" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="Q1" pin="2" pinfunction="EMITTER" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="R14" pin="2" pintype="passive"/>
+      <node ref="R16" pin="2" pintype="passive"/>
+      <node ref="R18" pin="2" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R20" pin="2" pintype="passive"/>
+      <node ref="R21" pin="2" pintype="passive"/>
+      <node ref="R23" pin="2" pintype="passive"/>
+      <node ref="R24" pin="2" pintype="passive"/>
+      <node ref="R27" pin="2" pintype="passive"/>
+      <node ref="R29" pin="2" pintype="passive"/>
+      <node ref="R30" pin="2" pintype="passive"/>
+      <node ref="R33" pin="2" pintype="passive"/>
+      <node ref="R35" pin="2" pintype="passive"/>
+      <node ref="R36" pin="2" pintype="passive"/>
+      <node ref="R39" pin="2" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="R41" pin="2" pintype="passive"/>
+      <node ref="R42" pin="2" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+      <node ref="U1" pin="15" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="16" pinfunction="PMODE" pintype="input"/>
+      <node ref="U1" pin="17" pinfunction="PAD" pintype="power_in"/>
+      <node ref="U1" pin="9" pinfunction="PGND" pintype="power_in"/>
+      <node ref="U10" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U11" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U12" pin="3" pinfunction="GND" pintype="power_in"/>
+      <node ref="U12" pin="4" pinfunction="GND" pintype="power_in"/>
+      <node ref="U13" pin="11" pinfunction="VSS" pintype="power_in"/>
+      <node ref="U14" pin="12" pinfunction="GND" pintype="power_in"/>
+      <node ref="U2" pin="15" pinfunction="GND" pintype="power_in"/>
+      <node ref="U2" pin="16" pinfunction="PMODE" pintype="input"/>
+      <node ref="U2" pin="17" pinfunction="PAD" pintype="power_in"/>
+      <node ref="U2" pin="9" pinfunction="PGND" pintype="power_in"/>
+      <node ref="U3" pin="15" pinfunction="GND" pintype="power_in"/>
+      <node ref="U3" pin="16" pinfunction="PMODE" pintype="input"/>
+      <node ref="U3" pin="17" pinfunction="PAD" pintype="power_in"/>
+      <node ref="U3" pin="9" pinfunction="PGND" pintype="power_in"/>
+      <node ref="U4" pin="15" pinfunction="GND" pintype="power_in"/>
+      <node ref="U4" pin="16" pinfunction="PMODE" pintype="input"/>
+      <node ref="U4" pin="17" pinfunction="PAD" pintype="power_in"/>
+      <node ref="U4" pin="9" pinfunction="PGND" pintype="power_in"/>
+      <node ref="U5" pin="7" pinfunction="GND" pintype="power_in"/>
+      <node ref="U6" pin="4" pinfunction="GND" pintype="power_in"/>
+      <node ref="U7" pin="7" pinfunction="GND" pintype="power_in"/>
+      <node ref="U8" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U9" pin="2" pinfunction="GND" pintype="power_in"/>
+    </net>
+    <net code="28" name="/GR_BUF" class="Default">
+      <node ref="R44" pin="1" pintype="passive"/>
+      <node ref="U13" pin="13" pinfunction="4IN-" pintype="input"/>
+      <node ref="U13" pin="14" pinfunction="4OUT" pintype="output"/>
+      <node ref="U14" pin="10" pinfunction="4IN-" pintype="input"/>
+    </net>
+    <net code="29" name="/GR_CPH" class="Default">
+      <node ref="C37" pin="2" pintype="passive"/>
+      <node ref="U4" pin="13" pinfunction="CPH" pintype="passive"/>
+    </net>
+    <net code="30" name="/GR_CPL" class="Default">
+      <node ref="C37" pin="1" pintype="passive"/>
+      <node ref="U4" pin="14" pinfunction="CPL" pintype="passive"/>
+    </net>
+    <net code="31" name="/GR_DIR" class="Default">
+      <node ref="J9" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="U4" pin="2" pinfunction="PH" pintype="input"/>
+    </net>
+    <net code="32" name="/GR_EN" class="Default">
+      <node ref="J9" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="R39" pin="1" pintype="passive"/>
+      <node ref="U7" pin="13" pinfunction="4B" pintype="input"/>
+    </net>
+    <net code="33" name="/GR_FILT" class="Default">
+      <node ref="C36" pin="1" pintype="passive"/>
+      <node ref="R43" pin="2" pintype="passive"/>
+      <node ref="U13" pin="12" pinfunction="4IN+" pintype="input"/>
+    </net>
+    <net code="34" name="/GR_IP" class="Default">
+      <node ref="R42" pin="1" pintype="passive"/>
+      <node ref="R43" pin="1" pintype="passive"/>
+      <node ref="U4" pin="6" pinfunction="IPROPI" pintype="output"/>
+    </net>
+    <net code="35" name="/GR_MON" class="Default">
+      <node ref="J10" pin="5" pinfunction="Pin_5" pintype="passive"/>
+      <node ref="R44" pin="2" pintype="passive"/>
+    </net>
+    <net code="36" name="/GR_OUT1" class="Default">
+      <node ref="J14" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="U4" pin="8" pinfunction="OUT1" pintype="output"/>
+    </net>
+    <net code="37" name="/GR_OUT2" class="Default">
+      <node ref="J14" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="U4" pin="10" pinfunction="OUT2" pintype="output"/>
+    </net>
+    <net code="38" name="/GR_PWM" class="Default">
+      <node ref="J9" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="U4" pin="1" pinfunction="EN" pintype="input"/>
+    </net>
+    <net code="39" name="/GR_VCP" class="Default">
+      <node ref="C38" pin="1" pintype="passive"/>
+      <node ref="U4" pin="12" pinfunction="VCP" pintype="passive"/>
+    </net>
+    <net code="40" name="/GR_VREF" class="Default">
+      <node ref="C35" pin="1" pintype="passive"/>
+      <node ref="R40" pin="2" pintype="passive"/>
+      <node ref="R41" pin="1" pintype="passive"/>
+      <node ref="U4" pin="5" pinfunction="VREF" pintype="input"/>
+    </net>
+    <net code="41" name="/GR_WAKE" class="Default">
+      <node ref="U4" pin="3" pinfunction="nSLEEP" pintype="input"/>
+      <node ref="U7" pin="11" pinfunction="4Y" pintype="output"/>
+    </net>
+    <net code="42" name="/KEY_RC" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+      <node ref="U6" pin="6" pinfunction="3A" pintype="input"/>
+    </net>
+    <net code="43" name="/PWR_CLEAR_N" class="Default">
+      <node ref="U5" pin="1" pinfunction="nCLR1" pintype="input"/>
+      <node ref="U6" pin="7" pinfunction="1Y" pintype="output"/>
+    </net>
+    <net code="44" name="/RAW12" class="Default">
+      <node ref="F2" pin="1" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="Pin_1" pintype="passive"/>
+    </net>
+    <net code="45" name="/RAW24" class="Default">
+      <node ref="F1" pin="1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="Pin_1" pintype="passive"/>
+    </net>
+    <net code="46" name="/RESET_BTN" class="Default">
+      <node ref="J5" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+    </net>
+    <net code="47" name="/RUN_CLEAR_N" class="Default">
+      <node ref="U5" pin="13" pinfunction="nCLR2" pintype="input"/>
+      <node ref="U6" pin="5" pinfunction="2Y" pintype="output"/>
+    </net>
+    <net code="48" name="/S1" class="Default">
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="R12" pin="1" pintype="passive"/>
+      <node ref="U8" pin="5" pinfunction="SENSE" pintype="input"/>
+    </net>
+    <net code="49" name="/S2" class="Default">
+      <node ref="R13" pin="2" pintype="passive"/>
+      <node ref="R14" pin="1" pintype="passive"/>
+      <node ref="U9" pin="5" pinfunction="SENSE" pintype="input"/>
+    </net>
+    <net code="50" name="/S3" class="Default">
+      <node ref="R15" pin="2" pintype="passive"/>
+      <node ref="R16" pin="1" pintype="passive"/>
+      <node ref="U10" pin="5" pinfunction="SENSE" pintype="input"/>
+    </net>
+    <net code="51" name="/S4" class="Default">
+      <node ref="R17" pin="2" pintype="passive"/>
+      <node ref="R18" pin="1" pintype="passive"/>
+      <node ref="U11" pin="5" pinfunction="SENSE" pintype="input"/>
+    </net>
+    <net code="52" name="/STOP24" class="Default">
+      <node ref="D3" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="K1" pin="A1" pinfunction="COIL+" pintype="passive"/>
+      <node ref="K2" pin="A1" pinfunction="COIL+" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
+    </net>
+    <net code="53" name="/STOP_SRC" class="Default">
+      <node ref="F3" pin="2" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="Pin_1" pintype="passive"/>
+    </net>
+    <net code="54" name="/VM12" class="Default">
+      <node ref="C31" pin="2" pintype="passive"/>
+      <node ref="C32" pin="1" pintype="passive"/>
+      <node ref="C33" pin="1" pintype="passive"/>
+      <node ref="C34" pin="1" pintype="passive"/>
+      <node ref="C38" pin="2" pintype="passive"/>
+      <node ref="C39" pin="1" pintype="passive"/>
+      <node ref="C40" pin="1" pintype="passive"/>
+      <node ref="C41" pin="1" pintype="passive"/>
+      <node ref="D2" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="K2" pin="14" pinfunction="NO" pintype="passive"/>
+      <node ref="R17" pin="1" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="U3" pin="11" pinfunction="VM" pintype="power_in"/>
+      <node ref="U4" pin="11" pinfunction="VM" pintype="power_in"/>
+    </net>
+    <net code="55" name="/VM24" class="Default">
+      <node ref="C17" pin="2" pintype="passive"/>
+      <node ref="C18" pin="1" pintype="passive"/>
+      <node ref="C19" pin="1" pintype="passive"/>
+      <node ref="C20" pin="1" pintype="passive"/>
+      <node ref="C24" pin="2" pintype="passive"/>
+      <node ref="C25" pin="1" pintype="passive"/>
+      <node ref="C26" pin="1" pintype="passive"/>
+      <node ref="C27" pin="1" pintype="passive"/>
+      <node ref="D1" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="K1" pin="14" pinfunction="NO" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="R15" pin="1" pintype="passive"/>
+      <node ref="U1" pin="11" pinfunction="VM" pintype="power_in"/>
+      <node ref="U2" pin="11" pinfunction="VM" pintype="power_in"/>
+    </net>
+    <net code="56" name="/VTH" class="Default">
+      <node ref="C13" pin="1" pintype="passive"/>
+      <node ref="R19" pin="2" pintype="passive"/>
+      <node ref="R20" pin="1" pintype="passive"/>
+      <node ref="U14" pin="11" pinfunction="4IN+" pintype="input"/>
+      <node ref="U14" pin="5" pinfunction="1IN+" pintype="input"/>
+      <node ref="U14" pin="7" pinfunction="2IN+" pintype="input"/>
+      <node ref="U14" pin="9" pinfunction="3IN+" pintype="input"/>
+    </net>
+    <net code="57" name="/WL_BUF" class="Default">
+      <node ref="R26" pin="1" pintype="passive"/>
+      <node ref="U13" pin="1" pinfunction="1OUT" pintype="output"/>
+      <node ref="U13" pin="2" pinfunction="1IN-" pintype="input"/>
+      <node ref="U14" pin="4" pinfunction="1IN-" pintype="input"/>
+    </net>
+    <net code="58" name="/WL_CPH" class="Default">
+      <node ref="C16" pin="2" pintype="passive"/>
+      <node ref="U1" pin="13" pinfunction="CPH" pintype="passive"/>
+    </net>
+    <net code="59" name="/WL_CPL" class="Default">
+      <node ref="C16" pin="1" pintype="passive"/>
+      <node ref="U1" pin="14" pinfunction="CPL" pintype="passive"/>
+    </net>
+    <net code="60" name="/WL_DIR" class="Default">
+      <node ref="J6" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="PH" pintype="input"/>
+    </net>
+    <net code="61" name="/WL_EN" class="Default">
+      <node ref="J6" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="R21" pin="1" pintype="passive"/>
+      <node ref="U7" pin="1" pinfunction="1A" pintype="input"/>
+    </net>
+    <net code="62" name="/WL_FILT" class="Default">
+      <node ref="C15" pin="1" pintype="passive"/>
+      <node ref="R25" pin="2" pintype="passive"/>
+      <node ref="U13" pin="3" pinfunction="1IN+" pintype="input"/>
+    </net>
+    <net code="63" name="/WL_IP" class="Default">
+      <node ref="R24" pin="1" pintype="passive"/>
+      <node ref="R25" pin="1" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="IPROPI" pintype="output"/>
+    </net>
+    <net code="64" name="/WL_MON" class="Default">
+      <node ref="J10" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="R26" pin="2" pintype="passive"/>
+    </net>
+    <net code="65" name="/WL_OUT1" class="Default">
+      <node ref="J11" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="OUT1" pintype="output"/>
+    </net>
+    <net code="66" name="/WL_OUT2" class="Default">
+      <node ref="J11" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="U1" pin="10" pinfunction="OUT2" pintype="output"/>
+    </net>
+    <net code="67" name="/WL_PWM" class="Default">
+      <node ref="J6" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="EN" pintype="input"/>
+    </net>
+    <net code="68" name="/WL_VCP" class="Default">
+      <node ref="C17" pin="1" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="VCP" pintype="passive"/>
+    </net>
+    <net code="69" name="/WL_VREF" class="Default">
+      <node ref="C14" pin="1" pintype="passive"/>
+      <node ref="R22" pin="2" pintype="passive"/>
+      <node ref="R23" pin="1" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="VREF" pintype="input"/>
+    </net>
+    <net code="70" name="/WL_WAKE" class="Default">
+      <node ref="U1" pin="3" pinfunction="nSLEEP" pintype="input"/>
+      <node ref="U7" pin="3" pinfunction="1Y" pintype="output"/>
+    </net>
+    <net code="71" name="/WR_BUF" class="Default">
+      <node ref="R32" pin="1" pintype="passive"/>
+      <node ref="U13" pin="6" pinfunction="2IN-" pintype="input"/>
+      <node ref="U13" pin="7" pinfunction="2OUT" pintype="output"/>
+      <node ref="U14" pin="6" pinfunction="2IN-" pintype="input"/>
+    </net>
+    <net code="72" name="/WR_CPH" class="Default">
+      <node ref="C23" pin="2" pintype="passive"/>
+      <node ref="U2" pin="13" pinfunction="CPH" pintype="passive"/>
+    </net>
+    <net code="73" name="/WR_CPL" class="Default">
+      <node ref="C23" pin="1" pintype="passive"/>
+      <node ref="U2" pin="14" pinfunction="CPL" pintype="passive"/>
+    </net>
+    <net code="74" name="/WR_DIR" class="Default">
+      <node ref="J7" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="PH" pintype="input"/>
+    </net>
+    <net code="75" name="/WR_EN" class="Default">
+      <node ref="J7" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="R27" pin="1" pintype="passive"/>
+      <node ref="U7" pin="4" pinfunction="2A" pintype="input"/>
+    </net>
+    <net code="76" name="/WR_FILT" class="Default">
+      <node ref="C22" pin="1" pintype="passive"/>
+      <node ref="R31" pin="2" pintype="passive"/>
+      <node ref="U13" pin="5" pinfunction="2IN+" pintype="input"/>
+    </net>
+    <net code="77" name="/WR_IP" class="Default">
+      <node ref="R30" pin="1" pintype="passive"/>
+      <node ref="R31" pin="1" pintype="passive"/>
+      <node ref="U2" pin="6" pinfunction="IPROPI" pintype="output"/>
+    </net>
+    <net code="78" name="/WR_MON" class="Default">
+      <node ref="J10" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="R32" pin="2" pintype="passive"/>
+    </net>
+    <net code="79" name="/WR_OUT1" class="Default">
+      <node ref="J12" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="U2" pin="8" pinfunction="OUT1" pintype="output"/>
+    </net>
+    <net code="80" name="/WR_OUT2" class="Default">
+      <node ref="J12" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="U2" pin="10" pinfunction="OUT2" pintype="output"/>
+    </net>
+    <net code="81" name="/WR_PWM" class="Default">
+      <node ref="J7" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="EN" pintype="input"/>
+    </net>
+    <net code="82" name="/WR_VCP" class="Default">
+      <node ref="C24" pin="1" pintype="passive"/>
+      <node ref="U2" pin="12" pinfunction="VCP" pintype="passive"/>
+    </net>
+    <net code="83" name="/WR_VREF" class="Default">
+      <node ref="C21" pin="1" pintype="passive"/>
+      <node ref="R28" pin="2" pintype="passive"/>
+      <node ref="R29" pin="1" pintype="passive"/>
+      <node ref="U2" pin="5" pinfunction="VREF" pintype="input"/>
+    </net>
+    <net code="84" name="/WR_WAKE" class="Default">
+      <node ref="U2" pin="3" pinfunction="nSLEEP" pintype="input"/>
+      <node ref="U7" pin="6" pinfunction="2Y" pintype="output"/>
+    </net>
+    <net code="85" name="unconnected-(U1-IMODE-Pad7)" class="Default">
+      <node ref="U1" pin="7" pinfunction="IMODE" pintype="passive+no_connect"/>
+    </net>
+    <net code="86" name="unconnected-(U2-IMODE-Pad7)" class="Default">
+      <node ref="U2" pin="7" pinfunction="IMODE" pintype="passive+no_connect"/>
+    </net>
+    <net code="87" name="unconnected-(U3-IMODE-Pad7)" class="Default">
+      <node ref="U3" pin="7" pinfunction="IMODE" pintype="passive+no_connect"/>
+    </net>
+    <net code="88" name="unconnected-(U4-IMODE-Pad7)" class="Default">
+      <node ref="U4" pin="7" pinfunction="IMODE" pintype="passive+no_connect"/>
+    </net>
+    <net code="89" name="unconnected-(U5-nQ1-Pad6)" class="Default">
+      <node ref="U5" pin="6" pinfunction="nQ1" pintype="output+no_connect"/>
+    </net>
+    <net code="90" name="unconnected-(U5-nQ2-Pad8)" class="Default">
+      <node ref="U5" pin="8" pinfunction="nQ2" pintype="output+no_connect"/>
+    </net>
+    <net code="91" name="unconnected-(U8-CT-Pad4)" class="Default">
+      <node ref="U8" pin="4" pinfunction="CT" pintype="passive+no_connect"/>
+    </net>
+    <net code="92" name="unconnected-(U9-CT-Pad4)" class="Default">
+      <node ref="U9" pin="4" pinfunction="CT" pintype="passive+no_connect"/>
+    </net>
+    <net code="93" name="unconnected-(U10-CT-Pad4)" class="Default">
+      <node ref="U10" pin="4" pinfunction="CT" pintype="passive+no_connect"/>
+    </net>
+    <net code="94" name="unconnected-(U11-CT-Pad4)" class="Default">
+      <node ref="U11" pin="4" pinfunction="CT" pintype="passive+no_connect"/>
+    </net>
+    <net code="95" name="unconnected-(U12-NC-Pad2)" class="Default">
+      <node ref="U12" pin="2" pinfunction="NC" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

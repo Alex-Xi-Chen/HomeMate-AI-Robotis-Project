@@ -1,0 +1,27 @@
+HomeMate DRV4 A0 | illustrative 1 ms regenerative current, contacts open
+* Counterfactual cap+bleeder (bare) vs piecewise-linear SMCJ models (bus).
+* No ESR/ESL, wire inductance, temperature, motor dynamics or source sink.
+* Piecewise slope uses (max Vc - max Vbr)/Ipp. NOT a bound or vendor model.
+I1 0 bus24 PULSE(0 4 100u 1u 1u 1m 5m)
+I2 0 bare24 PULSE(0 4 100u 1u 1u 1m 5m)
+I3 0 bus12 PULSE(0 1 100u 1u 1u 1m 5m)
+I4 0 bare12 PULSE(0 1 100u 1u 1u 1m 5m)
+C1 bus24 0 202.2u IC=24
+C2 bare24 0 202.2u IC=24
+C3 bus12 0 202.2u IC=12
+C4 bare12 0 202.2u IC=12
+R1 bus24 0 3300
+R2 bare24 0 3300
+R3 bus12 0 1000
+R4 bare12 0 1000
+B1 bus24 0 I=max(0,(v(bus24)-29.5)*38.6/(38.9-29.5))
+B2 bus12 0 I=max(0,(v(bus12)-15.9)*69.8/(21.5-15.9))
+.tran 1u 2m 0 1u uic
+.control
+run
+set wr_singlescale
+set wr_vecnames
+wrdata regen.dat v(bus24) v(bare24) v(bus12) v(bare12)
+quit
+.endc
+.end

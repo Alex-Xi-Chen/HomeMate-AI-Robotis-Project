@@ -1,0 +1,43 @@
+HomeMate DRV4 A0 | IPROPI mirror, sense resistor, RC loading and threshold
+* One volt at a stimulus node represents one ampere of sensed low-side current.
+* Assumes continuous current visibility, ideal unity buffers and comparator.
+* Cases are independent. No bridge, blanking, chopping or latch feedback model.
+Vcc vcc 0 3.3
+R19 vcc th 22k
+R20 th 0 10k
+C13 th 0 100n
+R22 vcc vref 10k
+R23 vref 0 10k
+C14 vref 0 100n
+* 20 ms acceleration then nominal load, two independent overloads
+Vwl wl 0 PWL(0 0 10m 0 10.001m 2 30m 2 30.001m 0.48 250m 0.48)
+Vwr wr 0 PWL(0 0 10m 0 10.001m 1.80 250m 1.80)
+Vgl gl 0 PWL(0 0 10m 0 10.001m 0.44 30m 0.44 30.001m 0.12 250m 0.12)
+Vgr gr 0 PWL(0 0 10m 0 10.001m 0.40 250m 0.40)
+Bwl 0 ipwl I=450u*V(wl)
+Bwr 0 ipwr I=450u*V(wr)
+Bgl 0 ipgl I=450u*V(gl)
+Bgr 0 ipgr I=450u*V(gr)
+R24 ipwl 0 1.80k
+R30 ipwr 0 1.80k
+R36 ipgl 0 8.20k
+R42 ipgr 0 8.20k
+R25 ipwl fwl 47k
+R31 ipwr fwr 47k
+R37 ipgl fgl 47k
+R43 ipgr fgr 47k
+C15 fwl 0 1u
+C22 fwr 0 1u
+C29 fgl 0 1u
+C36 fgr 0 1u
+BtripW tw 0 V=(v(fwr)>v(th))?0:3.3
+BtripG tg 0 V=(v(fgr)>v(th))?0:3.3
+.tran 50u 250m 0 50u
+.control
+run
+set wr_singlescale
+set wr_vecnames
+wrdata current.dat v(fwl) v(fwr) v(fgl) v(fgr) v(th) v(tw) v(tg) v(vref) v(ipwl) v(ipgl)
+quit
+.endc
+.end

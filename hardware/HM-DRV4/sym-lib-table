@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "HomeMate")(type "KiCad")(uri "${KIPRJMOD}/HomeMate.kicad_sym")(options "")(descr "HomeMate local drive symbols"))
+)

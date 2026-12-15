@@ -1,0 +1,59 @@
+{
+  "vref_V": 1.65,
+  "vth_V": 1.03125,
+  "wheel": {
+    "gain_V_per_A": 0.81,
+    "chop_nominal_A": 2.037,
+    "chop_partial_corners_A": [
+      1.8436,
+      2.2566
+    ],
+    "chop_empty_filter_A": 2.1151,
+    "overload_nominal_A": 1.2731,
+    "tau_ms": 48.8,
+    "short_pulse_filter_peak_V": 0.54471,
+    "sustained_current_A": 1.8,
+    "spice_threshold_ms": 59.958,
+    "analytic_threshold_ms": 59.957,
+    "decay_to_5V_ms": 1046.67,
+    "initial_bleed_W": 0.1745,
+    "initial_bus_energy_J": 0.05823
+  },
+  "finger": {
+    "gain_V_per_A": 3.69,
+    "chop_nominal_A": 0.4472,
+    "chop_partial_corners_A": [
+      0.399,
+      0.5034
+    ],
+    "chop_empty_filter_A": 0.5252,
+    "overload_nominal_A": 0.2795,
+    "tau_ms": 55.2,
+    "short_pulse_filter_peak_V": 0.49348,
+    "sustained_current_A": 0.4,
+    "spice_threshold_ms": 66.208,
+    "analytic_threshold_ms": 66.217,
+    "decay_to_5V_ms": 177.02,
+    "initial_bleed_W": 0.144,
+    "initial_bus_energy_J": 0.01456
+  },
+  "regen": {
+    "wheel": {
+      "injected_current_A": 4,
+      "piecewise_tvs_peak_V": 30.472,
+      "bare_cap_peak_V": 43.748
+    },
+    "finger": {
+      "injected_current_A": 1,
+      "piecewise_tvs_peak_V": 15.979,
+      "bare_cap_peak_V": 16.873
+    }
+  },
+  "stop": {
+    "assumed_L_per_coil_H": 2,
+    "initial_pair_mA": 33.3286,
+    "one_coil_to_10pct_ms": 2.952,
+    "minimum_STOP24_V": -0.5997,
+    "minimum_supervisor_sense_V": -0.01249
+  }
+}
