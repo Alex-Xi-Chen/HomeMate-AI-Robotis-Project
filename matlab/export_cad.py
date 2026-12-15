@@ -105,4 +105,4 @@ def export(folder):
 
 
 if __name__ == "__main__":
-    export(Path(__file__).parent / "data")
+    export(Path(__file__).parent / "parameters")

@@ -1,6 +1,6 @@
 function p = hm_params()
 % All computations use SI, radians, column vectors and a floor-fixed base.
-root = fullfile(fileparts(mfilename('fullpath')),'data');
+root = fullfile(fileparts(mfilename('fullpath')),'parameters');
 a = dlmread(fullfile(root,'drives.csv'),',',1,0);
 b = dlmread(fullfile(root,'bodies.csv'),',',1,0);
 p.poses = dlmread(fullfile(root,'poses.csv'),',',1,0);
