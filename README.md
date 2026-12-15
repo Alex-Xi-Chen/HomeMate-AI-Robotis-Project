@@ -2,13 +2,13 @@
 
 HomeMate 从客厅驶向厨房，用车载相机确认台面上有杯子，夹起杯子并带回客厅，再把它放到桌面的圆标上。
 
-[观看 36 秒配送回放](docs/media/HomeMate-arm.mp4?raw=true) · [查看逐步截图与实验数据](docs/results/README.md) · [下载机械设计包](docs/cad/revb/HomeMate-RevB.zip?raw=true) · [有限元分析](#有限元分析) · [肩座优化](#肩座优化) · [快速运行](#快速运行)
+[观看 36 秒配送回放](docs/media/HomeMate-arm.mp4?raw=true) · [查看逐步截图与实验数据](docs/results/README.md) · [下载机械设计包](docs/cad/revb/HomeMate-RevB.zip?raw=true) · [有限元分析](#有限元分析) · [肩座优化](#肩座优化) · [六轴控制仿真](#六轴控制仿真) · [快速运行](#快速运行)
 
 ![HomeMate Rev B 的两种姿态，左侧为空爪收纳，右侧为伸臂持杯](docs/images/revb-studio.jpg)
 
-*同一台机器人的两种姿态。效果图由 Rev B CAD 装配体在 Blender 中渲染。下方的物理仿真使用简化几何和独立的质量参数。*
+*同一台机器人的两种姿态。效果图由 Rev B CAD 装配体在 Blender 中渲染。配送接触仿真使用简化几何与独立质量参数，六轴控制实验按 CAD 装配提取惯量。*
 
-HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二维家庭交互、三维具身智能仿真和移动机械臂的机械设计。**取杯、搬运和放置已经在 MuJoCo 中完成接触验证，硬件仍处于样机设计阶段。** 运行三维实验无需大模型 API 密钥。
+HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二维家庭交互、三维具身智能仿真、移动机械臂设计和 MATLAB 闭环控制实验。**取杯、搬运和放置已经在 MuJoCo 中完成接触验证，硬件仍处于样机设计阶段。** 运行三维实验无需大模型 API 密钥。
 
 ## 一次完整的配送
 
@@ -44,6 +44,7 @@ HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二�
 | 视觉确认 | CLIP ViT-B/32、量化 ONNX、ONNX Runtime | 车载 RGB 图像与杯子、苹果、空台面三类文本匹配，杯子须排名第一且相对得分至少 80% |
 | 机械臂规划 | ROS 2 Jazzy、MoveIt 2、KDL、OMPL RRTConnect | 求六关节逆解、检查碰撞、规划带时间戳的关节轨迹 |
 | 操作与验收 | MuJoCo 2 ms 物理步长、位置电机、双指接触 | 模拟关节跟踪、夹持、搬运与松爪，检查杯子姿态和支撑力 |
+| 六轴控制 | MATLAB R2025b、Simulink、ROS Toolbox、GNU Octave、MuJoCo | 计算空间与载荷，比较 PID、LQR 和受约束 MPC，核对经 ROS 2 返回的逐步状态 |
 | 机械设计 | CadQuery、Open CASCADE、ezdxf、LibreDWG、FreeCAD | 生成 STEP 装配、DWG/DXF 接口图、载荷计算和公差检验表 |
 | 有限元分析 | Gmsh、scikit-fem、CHOLMOD、CalculiX、VTK | 用三维二次四面体计算 7 个承力件的位移与等效应力，比较不同网格和安装约束 |
 | 肩座优化 | 静力凝聚、牛顿迭代、库仑摩擦、Goodman 修正与 Miner 累积损伤 | 对比两版肩座的刚度、18 颗螺栓轴力、法兰压力与疲劳应力幅 |
@@ -132,9 +133,33 @@ HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二�
 
 [结构尺寸与计算过程](docs/shoulder/README.md) · [五页中文对比图](docs/shoulder/L01-review.pdf) · [优化件 STEP](docs/shoulder/L01-S4R.step?raw=true) · [持杯总装 STEP](docs/shoulder/HM-S4R-Lift.step?raw=true) · [接触压力](docs/shoulder/contact.png) · [疲劳分布](docs/shoulder/fatigue.png) · [快速复算](docs/shoulder/README.md#快速复算)
 
+## 六轴控制仿真
+
+**六轴机械臂在 MATLAB R2025b 和 Simulink 中完成了运动学、工作空间与奇异性、逆动力学、三环伺服、控制器对比、负载敏感性和 ROS 2 联合仿真。** 本实验用 S4R 机械装配的质量、重心与惯量，固定底盘并把负载刚性连接到腕部。自由杯的夹持和释放见上方配送实验。
+
+[![机械臂带 400 g 负载跟踪轨迹，右侧同步显示肩轴角度、力矩和末端误差](docs/matlab/tracking.png)](docs/matlab/HomeMate-MPC.mp4?raw=true)
+
+[查看七项结果与复现步骤](docs/matlab/README.md) · [观看 10.8 秒回放](docs/matlab/HomeMate-MPC.mp4?raw=true) · [五页中文报告](docs/matlab/HomeMate-MATLAB.pdf) · [完整 Simulink 演示包](docs/matlab/HomeMate-demo.zip?raw=true) · [配套源码](matlab/) · [原始曲线](docs/matlab/traces.zip?raw=true)
+
+[独立解压验证](https://github.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/actions/runs/49611463713)已通过。解压演示包后，在 MATLAB R2025b 和 Simulink 中运行 `HomeMateDemo.m`，即可打开模型并复算 400 g MPC 轨迹。查看视频和报告无需安装 MATLAB。
+
+三种控制器沿同一条轨迹运动。在 4.45 s 至 4.70 s 之间，肩轴受到 −5.5 N·m 的外力矩。下表比较 400 g 实际负载下，当控制器采用不同负载估计时的末端误差。数值越小越好。
+
+| 控制器 | 按 200 g 前馈的 RMS | 按 200 g 前馈的峰值 | 按 400 g 前馈的 RMS | 按 400 g 前馈的峰值 |
+| --- | ---: | ---: | ---: | ---: |
+| PID | **1.157 mm** | 8.789 mm | 2.024 mm | 14.240 mm |
+| LQR | 1.351 mm | **6.712 mm** | **1.825 mm** | **13.139 mm** |
+| MPC | 1.513 mm | 7.140 mm | 1.915 mm | 13.637 mm |
+
+**负载估计会改变排名。** 本次 400 g 试验中，低估负载带来的补偿偏差与外扰方向相反，部分抵消了扰动。在扰动前，按实际负载计算前馈能让三种控制器的最大误差均降至 0.008 mm 以内。空载时，更新前馈使 PID 的全程 RMS 从 8.328 降至 2.353 mm。综合 0、160、400 g 三组匹配负载的结果，建议先标定负载，再用 LQR 做台架对照。
+
+![固定前馈与匹配前馈下三种控制器的末端位置均方根误差](docs/matlab/comparison.png)
+
+[原生运行](https://github.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/actions/runs/49610123807)逐点核对了 9 组 MATLAB 与 Simulink 曲线，每组 2,161 点、43 个通道。另有 9 组匹配负载试验。ROS Toolbox 双节点和独立的 ROS 2 Jazzy 与 MuJoCo 链路各完成 2,160 次命令与反馈交换。实验按仿真步同步，电机电气参数采用等效估算，实时性、定位精度和温升仍需实机验证。
+
 ## 快速运行
 
-推荐 Python 3.12。克隆仓库后，可先用标准库复核已发布的接触数据、底盘对照与有限元记录，无需安装仿真环境。
+推荐 Python 3.12。克隆仓库后，可先用标准库复核已发布的接触数据、底盘对照、有限元与六轴控制记录，无需安装仿真环境。
 
 ```bash
 git clone https://github.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project.git
@@ -142,6 +167,7 @@ cd HomeMate-AI-Robotis-Project
 python docs/results/verify.py
 python docs/fea/verify.py
 python docs/shoulder/verify.py
+python docs/matlab/verify.py
 ```
 
 [分环境测试记录](docs/results/README.md#二维交互与自动化测试)共覆盖 191 项测试，离线评测通过 20 个场景、109 条判据。下面三种方案可独立安装。使用相机识别的三维实验首次运行 `fetch` 时，需联网下载并校验约 156 MB 的量化 CLIP 模型与分词器。

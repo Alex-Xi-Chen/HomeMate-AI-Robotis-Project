@@ -41,6 +41,7 @@ flowchart TD
 | 机械臂 | 统一六轴顺序、关节轴向和连杆长度，生成 URDF、SRDF，降低规划和仿真之间的几何偏差 | [运动学模型](../homemate/manipulation/model.py) · [物理场景](../homemate/manipulation/scene.py) |
 | 轨迹 | KDL 解逆运动学，OMPL RRTConnect 在停稳的底盘坐标系中规划。MoveIt 校验起终点及轨迹并做时间参数化 | [规划器](../homemate/manipulation/planner.py) |
 | 接触验证 | 位置电机跟踪插值目标，读取双指法向力、杯子位姿和桌面支撑力。失败时停止任务 | [轨迹](../homemate/manipulation/trajectory.py) · [验收](../homemate/manipulation/servo.py) |
+| 六轴控制仿真 | 将 S4R 装配合成为关节刚体，逐步计算前馈、反馈和电机电流，检验带载误差与扰动恢复 | [建模与控制](../matlab/) · [MATLAB 与 Simulink 对照](matlab/README.md) |
 | 机械工程 | CadQuery 参数化实体与装配，Open CASCADE 消隐投影与布尔干涉检查，ReportLab 与 openpyxl 导出计算书及工作簿 | [Rev B 源码](../homemate/cad/revb/) · [选型依据](cad/revb/README.md) |
 
 ## 为什么分别使用 A*、PPO 和 CLIP
@@ -116,9 +117,15 @@ python -m homemate.control --rosbridge ws://127.0.0.1:9090
 | 共用几何 | 肩高 394 mm，大臂 340 mm，前臂 320 mm，工具偏移 152 mm | 沿用上述轴距与工具参数 |
 | 杯子 | 160 g 自由刚体，液面为显示效果 | 杯体 160 g 加 240 g 内容物，用于载荷计算 |
 | 抓取机构 | 双指直线位置执行器及简化碰撞体 | 两套微电机、丝杠与导杆，预计从 126 mm 合到 84 mm 需 6.31 s |
-| 承载与运动 | 仿真肩轴上限 32 N·m，使用重力补偿 | 近水平伸臂算例约 36.69 N·m，需重新建立质量、惯量和运动限制 |
+| 承载与运动 | 仿真肩轴上限 32 N·m，使用重力补偿 | 近水平伸臂选型约 36.69 N·m，质量与惯量按装配重新计算 |
 
-Rev B 中采购伺服按外形、轴承接口和法兰表达。机械设计中发现腕部内折自碰，评审窗口仅在 CAD 生成器中生效。见[样机限制及原厂目录](cad/revb/README.md#样机限制)。
+Rev B 中采购伺服按外形、轴承接口和法兰表达。机械设计中发现腕部内折自碰，CAD 生成器和 MATLAB 机械模型使用 J5 的评审范围，原配送实验保留各自的规划与执行限位。见[样机限制及原厂目录](cad/revb/README.md#样机限制)。
+
+## 六轴闭环仿真如何交换状态
+
+[MATLAB 参数导出](../matlab/export_cad.py)用 S4R 肩座替换基线件，分别合成六组运动件和一个负载。参考轨迹给出角度、速度和加速度。位置与速度反馈经逆动力学转换为六轴力矩指令，电流环再把指令转换成周期平均力矩。[Simulink](matlab/Simulink.png) 中，刚体、速度积分和电机状态由三组离散延迟保存。
+
+[ROS Toolbox](../matlab/hm_ros.m) 在本地域 72 用两条话题交换本步力矩指令和下一步状态。独立的 [Jazzy 复算](../matlab/jazzy.py)在域 73 把电流环放在控制器侧，发送的是电流环后的输出力矩。两边都以序号匹配响应。它们与配送程序的 MoveIt 规划、底盘速度话题和实机动作接口分开运行。5 ms 是仿真步长，消息往返可能超过这个时间。
 
 ## 结构分析如何复用 CAD 模型
 

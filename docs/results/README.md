@@ -1,8 +1,8 @@
 # 配送过程与验证结果
 
-[项目首页](../../README.md) · [系统架构](../architecture.md) · [复现机械臂实验](../manipulation/README.md) · [底盘对照](#底盘对照) · [机械设计](../cad/revb/README.md)
+[项目首页](../../README.md) · [系统架构](../architecture.md) · [复现机械臂实验](../manipulation/README.md) · [底盘对照](#底盘对照) · [机械设计](../cad/revb/README.md) · [六轴闭环控制](../matlab/README.md)
 
-下面的画面与数据来自软件仿真。希望先看抓取效果时，可以直接看动图或逐帧截图。三个 MP4 文件都采用 H.264 编码，分辨率为 1280 × 720。若 GitHub 只显示文件名，点击 **Download raw file** 保存后用本地播放器打开。
+下面的画面与数据来自软件仿真。希望先看抓取效果时，可以直接看动图或逐帧截图。配送部分的三个 MP4 文件都采用 H.264 编码，分辨率为 1280 × 720。若 GitHub 只显示文件名，点击 **Download raw file** 保存后用本地播放器打开。
 
 | 视频 | 时长 | 主要内容 |
 | --- | --- | --- |
@@ -92,6 +92,8 @@ python -m homemate.embodied.evaluate --trials 24 --seed 2026 --out runs/comparis
 | [机械装配与工程图](../cad/revb/validation.txt) | 65 个主模型，持杯装配 248 个实体，6 张图共 41 个标注尺寸回读一致 | [生成与检查](../cad/revb/README.md#从源码生成) |
 
 [结构有限元报告](../fea/README.md)另提供 23 套网格的 86 次基础求解、肩座约束对照和 7 个工况的 CalculiX 复算。[肩座优化与非线性接触对比](../shoulder/README.md)提供两版肩座的装配预紧、法兰压力和疲劳结果。
+
+[MATLAB 与 Simulink 控制实验](../matlab/README.md)单独比较了固定与匹配前馈下的 18 组结果，含[逐通道差异](../matlab/simulink.csv)、[五页曲线](../matlab/HomeMate-MATLAB.pdf)和[带载机械臂回放](../matlab/HomeMate-MPC.mp4?raw=true)。在仓库根目录执行 `python docs/matlab/verify.py` 即可离线复算末端误差并检查 ROS 2 序列。
 
 在三个独立环境中共通过 **191 项测试**。主环境的两项警告来自 Lark 使用已弃用的 Python 正则模块。主环境跳过两个 CAD 测试文件、两个有限元测试文件和一项训练测试，均已在相应依赖环境补跑。
 
