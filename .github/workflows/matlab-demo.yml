@@ -1,0 +1,33 @@
+name: HomeMate standalone Simulink replay
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "docs/matlab/HomeMate-demo.zip"
+      - "docs/matlab/HomeMateDemo.m"
+      - "docs/matlab/HomeMateServo.slx"
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Extract the demo away from the repository
+        run: |
+          unzip -q docs/matlab/HomeMate-demo.zip -d "$RUNNER_TEMP/kit"
+          cmp docs/matlab/HomeMateServo.slx "$RUNNER_TEMP/kit/HomeMateServo.slx"
+          cmp docs/matlab/HomeMateDemo.m "$RUNNER_TEMP/kit/HomeMateDemo.m"
+      - uses: matlab-actions/setup-matlab@v2
+        with:
+          release: R2025b
+          products: Simulink
+      - uses: matlab-actions/run-command@v2
+        with:
+          command: cd(fullfile(getenv('RUNNER_TEMP'),'kit')); HomeMateDemo
