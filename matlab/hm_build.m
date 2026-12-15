@@ -1,5 +1,5 @@
 function [model,trace] = hm_build(folder,p,time,ref)
-% Runnable six-axis Simulink model. The model workspace stores this experiment.
+% Runnable six-axis Simulink model. The saved model defaults to 400 g and MPC.
 model='HomeMateServo';
 if bdIsLoaded(model)
     error('Close the open HomeMateServo model before rebuilding it.');
@@ -57,12 +57,24 @@ end
 set_param(model,'ZoomFactor','FitSystem');
 save_system(model,fullfile(folder,[model '.slx']));
 try
+    open_system(model);
     print(['-s' model],'-dpng','-r144',fullfile(folder,'Simulink.png'));
 catch err
     warning('Diagram export failed: %s',err.message);
 end
-out=sim(model,'ReturnWorkspaceOutputs','on');
-trace=[out.jointLog out.torqueLog out.electricalLog out.speedLog out.activeLog];
+% The nominal reference, initial state and electrical parameters are shared.
+% Only the actual plant load and controller choice change across the sweep.
+trace=zeros(numel(time),43,9);
+for m=1:3
+    for j=1:3
+        p.actualLoad=p.payloads(m);
+        p.method=j;
+        assignin(ws,'cfg',p);
+        out=sim(model,'ReturnWorkspaceOutputs','on');
+        trace(:,:,(m-1)*3+j)=[out.jointLog out.torqueLog out.electricalLog ...
+            out.speedLog out.activeLog];
+    end
+end
 end
 
 function connect(model,src,dst)

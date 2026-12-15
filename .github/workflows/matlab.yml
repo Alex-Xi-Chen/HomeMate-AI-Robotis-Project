@@ -25,6 +25,10 @@ jobs:
         with:
           release: R2025b
           products: Simulink ROS_Toolbox
+      - name: Enable native Simulink diagram export
+        run: |
+          Xvfb :99 -screen 0 1920x1080x24 -nolisten tcp > "$RUNNER_TEMP/xvfb.log" 2>&1 &
+          echo "DISPLAY=:99" >> "$GITHUB_ENV"
       - uses: matlab-actions/run-command@v2
         with:
           command: addpath('matlab'); hm_native('runs/matlab')

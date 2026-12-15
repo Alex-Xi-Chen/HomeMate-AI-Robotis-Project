@@ -1,4 +1,4 @@
-function [p,time,ref,last] = hm_study(folder)
+function [p,time,ref,traces] = hm_study(folder)
 % Run the same numerical study in MATLAB or GNU Octave. SI unless labelled.
 if nargin==0, folder=fullfile('runs','matlab'); end
 if ~exist(folder,'dir'), mkdir(folder); end
@@ -10,7 +10,7 @@ n=numel(time); xyz=zeros(n,3);
 for k=1:n
     T=hm_fk(ref(k,1:6),p); xyz(k,:)=T(1:3,4)';
 end
-metrics=zeros(9,11); row=0;
+traces=zeros(n,43,9); metrics=zeros(9,11); row=0;
 for m=1:numel(p.payloads)
     p.actualLoad=p.payloads(m);
     torque=zeros(n,6);
@@ -32,7 +32,7 @@ for m=1:numel(p.payloads)
                [header ',mpc_active,x,y,z,err_mm'],[time last actual err]);
         assert(max(max(abs(last(:,7:12))))<=1.6);
         copper=trapz(time,last(:,25:30).^2*p.R);
-        row=row+1;
+        row=row+1; traces(:,:,row)=last;
         metrics(row,:)=[method p.actualLoad sqrt(mean(err.^2)) max(err) ...
             sqrt(mean(diffQ(:).^2))*180/pi max(abs(last(:,14))) ...
             max(max(abs(last(:,25:30))./p.peakA')) copper sum(last(:,43)) ...

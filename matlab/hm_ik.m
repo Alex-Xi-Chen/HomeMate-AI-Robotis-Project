@@ -20,7 +20,7 @@ for k=1:120
             break
         end
     end
-    if i==12 || k==120, return; end
+    if norm(error6(target,hm_fk(trial,p)))>=norm(e) || k==120, return; end
     q=trial;
 end
 end
