@@ -91,15 +91,15 @@ python -m homemate.embodied.evaluate --trials 24 --seed 2026 --out runs/comparis
 | [覆盖、路线与找人](robot.txt) | 四个房间的覆盖、路线与位置概率更新示例，起始位置随机 | `python -m homemate.robot` |
 | [机械装配与工程图](../cad/revb/validation.txt) | 65 个主模型，持杯装配 248 个实体，6 张图共 41 个标注尺寸回读一致 | [生成与检查](../cad/revb/README.md#从源码生成) |
 
-[结构有限元报告](../fea/README.md)另提供 23 套网格的 86 次基础求解、肩座约束对照和 7 个工况的 CalculiX 复算。
+[结构有限元报告](../fea/README.md)另提供 23 套网格的 86 次基础求解、肩座约束对照和 7 个工况的 CalculiX 复算。[肩座优化与非线性接触对比](../shoulder/README.md)提供两版肩座的装配预紧、法兰压力和疲劳结果。
 
-在三个独立环境中共通过 **185 项测试**。主环境的两项警告来自 Lark 使用已弃用的 Python 正则模块。主环境跳过两个 CAD 测试文件、一个有限元测试文件和一项训练测试，均已在相应依赖环境补跑。
+在三个独立环境中共通过 **191 项测试**。主环境的两项警告来自 Lark 使用已弃用的 Python 正则模块。主环境跳过两个 CAD 测试文件、两个有限元测试文件和一项训练测试，均已在相应依赖环境补跑。
 
 | 环境 | 通过 | 在该环境中执行的命令 |
 | --- | --- | --- |
 | [ROS 2 与 MoveIt](../manipulation/README.md#运行)，另安装二维依赖和测试依赖 | 165 | `python -m pytest -q -rs` |
 | [CadQuery](../cad/revb/README.md#从源码生成) | 12 | `python -m pytest -q tests/test_cad.py tests/test_cad_revb.py` |
-| [结构有限元环境](../fea/README.md#打开结果与复现计算)，使用 CAD 环境加装有限元依赖 | 7 | `python -m pytest -q tests/test_fea.py` |
+| [结构有限元环境](../fea/README.md#打开结果与复现计算)，使用 CAD 环境加装有限元依赖 | 13 | `python -m pytest -q tests/test_fea.py tests/test_shoulder.py` |
 | [PyTorch 与 Stable-Baselines3](../embodied/README.md#训练和评测) | 1 | `python -m pytest -q tests/test_embodied.py::test_training_environment_and_export` |
 
 离线评测使用 MockLLM。测试结果不衡量在线模型、面部情绪分类或实机工作可靠性。缺少可选依赖、CLIP 权重或 ROS 2 时，部分集成测试会跳过。运行时请检查跳过原因。

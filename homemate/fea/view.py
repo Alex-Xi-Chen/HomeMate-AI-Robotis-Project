@@ -93,8 +93,8 @@ def outline(poly):
     return actor
 
 
-def render(grid, code, scale, limit):
-    """Cell-centre stress on the mesh or nodal displacement on an amplified shape."""
+def render(grid, code, scale, limit, *, cell_field="VM_centroid_MPa"):
+    """A cell scalar on the mesh or nodal displacement on an amplified shape."""
     renderer = vtk.vtkRenderer()
     renderer.SetBackground(243 / 255, 247 / 255, 250 / 255)
     window = vtk.vtkEGLRenderWindow() if hasattr(vtk, "vtkEGLRenderWindow") else vtk.vtkRenderWindow()
@@ -117,7 +117,7 @@ def render(grid, code, scale, limit):
     else:
         skin = surface(grid)
         mapper.SetScalarModeToUseCellFieldData()
-        mapper.SelectColorArray("VM_centroid_MPa")
+        mapper.SelectColorArray(cell_field)
     mapper.SetInputData(skin)
     lut = vtk.vtkLookupTable()
     lut.SetNumberOfTableValues(256)

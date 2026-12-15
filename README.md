@@ -2,7 +2,7 @@
 
 HomeMate 从客厅驶向厨房，用车载相机确认台面上有杯子，夹起杯子并带回客厅，再把它放到桌面的圆标上。
 
-[观看 36 秒配送回放](docs/media/HomeMate-arm.mp4?raw=true) · [查看逐步截图与实验数据](docs/results/README.md) · [下载机械设计包](docs/cad/revb/HomeMate-RevB.zip?raw=true) · [有限元分析](#有限元分析) · [快速运行](#快速运行)
+[观看 36 秒配送回放](docs/media/HomeMate-arm.mp4?raw=true) · [查看逐步截图与实验数据](docs/results/README.md) · [下载机械设计包](docs/cad/revb/HomeMate-RevB.zip?raw=true) · [有限元分析](#有限元分析) · [肩座优化](#肩座优化) · [快速运行](#快速运行)
 
 ![HomeMate Rev B 的两种姿态，左侧为空爪收纳，右侧为伸臂持杯](docs/images/revb-studio.jpg)
 
@@ -46,6 +46,7 @@ HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二�
 | 操作与验收 | MuJoCo 2 ms 物理步长、位置电机、双指接触 | 模拟关节跟踪、夹持、搬运与松爪，检查杯子姿态和支撑力 |
 | 机械设计 | CadQuery、Open CASCADE、ezdxf、LibreDWG、FreeCAD | 生成 STEP 装配、DWG/DXF 接口图、载荷计算和公差检验表 |
 | 有限元分析 | Gmsh、scikit-fem、CHOLMOD、CalculiX、VTK | 用三维二次四面体计算 7 个承力件的位移与等效应力，比较不同网格和安装约束 |
+| 肩座优化 | 静力凝聚、牛顿迭代、库仑摩擦、Goodman 修正与 Miner 累积损伤 | 对比两版肩座的刚度、18 颗螺栓轴力、法兰压力与疲劳应力幅 |
 
 三维配送由 Python 编排任务顺序，PPO 负责局部行驶，CLIP 负责类别确认，MoveIt 2 负责机械臂轨迹。二维对话代理与三维实验共用技能接口。各模块的输入、输出和设计取舍见[系统架构与控制接口](docs/architecture.md)。
 
@@ -97,7 +98,7 @@ HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二�
 
 按 Rev B 的实际零件几何，对回转支筒、肩座、大臂、前臂、滚转桥、俯仰桥和右夹指做了线弹性静力分析。支筒与臂件按装配质量和重心加载，重力乘 1.30，载杯时含 0.40 kg 负载。夹指单独施加 12 N 单侧夹紧反力及分担的竖向载荷。
 
-**近水平伸臂时，肩座的最大节点位移为 0.448 mm。** 变形集中在远离支承的上端，底脚和立板过渡处值得优先复核。下图左侧为 von Mises 应力，右侧几何变形放大 30 倍，灰线为原形。
+**原 Rev B 按孔壁固定计算时，近水平伸臂的肩座最大节点位移为 0.448 mm。** 变形集中在远离支承的上端，底脚和立板过渡处值得优先复核。下图左侧为 von Mises 应力，右侧几何变形放大 30 倍，灰线为原形。
 
 ![肩座近水平伸臂工况下的等效应力与变形云图](docs/fea/L01.png)
 
@@ -108,9 +109,28 @@ HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二�
 | [滚转桥 · 倾斜](docs/fea/L04.png) | 0.284 mm | 11.37 MPa | 31.09 MPa |
 | [夹指 · 上提](docs/fea/G11.png) | 0.046 mm | 3.60 MPa | 19.77 MPa |
 
-26 组工况共用 23 套网格，另做肩座安装约束对照。CalculiX 复算了 7 个代表工况。最后两档网格间，最大位移的变化不超过 1.67%，局部应力峰值的变化最高仍有 18.72%。这些位移相对各自支承计算。实际加工圆角、螺栓预紧、装配接触与实机强度尚待验证。
+26 组工况共用 23 套网格，另做肩座安装约束对照。CalculiX 复算了 7 个代表工况。最后两档网格间，最大位移的变化不超过 1.67%，局部应力峰值的变化最高仍有 18.72%。这些位移相对各自支承计算。下面单独复算肩座的圆角、预紧与接触，实机强度仍待验证。
 
 [完整分析与 7 组云图](docs/fea/README.md) · [10 页中文报告](docs/fea/HomeMate-FEA.pdf) · [ParaView 三维结果](docs/fea/HomeMate-VTU.zip?raw=true) · [CalculiX 输入文件](docs/fea/HomeMate-CalculiX.zip?raw=true) · [86 次基础求解记录](docs/fea/cases.csv)
+
+## 肩座优化
+
+**S4R 在原肩座两侧各增加一片 4 mm 厚的加强筋，保留轴高和 18 个安装孔，单件增重 18.40 g。** 两版均先预紧底部 6 颗 M5 和肩轴侧 12 颗 M3，再计算法兰分离、摩擦滑移及工作载荷下的变形。下表采用相同的接触模型，与上节孔壁固定的线性结果分开比较。
+
+![原肩座与圆角双筋肩座在同一色标下的位移，变形放大 30 倍](docs/shoulder/motion.png)
+
+| 近水平伸臂，持杯 0.40 kg | 原 Rev B | 圆角双筋 S4R | 变化 |
+| --- | ---: | ---: | ---: |
+| 肩座质量 | 393.55 g | 411.96 g | 增加 4.68% |
+| 肩轴中心相对预紧状态的位移 | 0.21504 mm | 0.02205 mm | 降低 89.7% |
+| 肩座最大节点位移 | 0.40397 mm | 0.04345 mm | 降低 89.2% |
+| 工作载荷引起的应力增量 P99 | 27.40 MPa | 11.53 MPa | 降低 57.9% |
+| 含预紧的总应力峰值 | 152.41 MPa | 151.85 MPa | 降低 0.4% |
+| 收纳至伸臂往返的最大 Goodman 修正幅 | 30.82 MPa | 18.83 MPa | 降低 38.9% |
+
+**仍需验证肩轴法兰接触。** 在 144 个接触分区下，J2 最大开口从 0.951 降至 0.495 μm，分离面积占比却从 29.68% 增至 32.36%。用 3.50 mm 实体网格复核，把接触分区从 144 加密至 576 后，分离率的高低顺序反转。两版分离率的差异仍需实测，螺钉头下的局部应力也仍然较高。疲劳分析假设 100 万次往返，使用相近铝材的拟合曲线并做了外推。结果用于选样，实际寿命还需台架试验确认。
+
+[结构尺寸与计算过程](docs/shoulder/README.md) · [五页中文对比图](docs/shoulder/L01-review.pdf) · [优化件 STEP](docs/shoulder/L01-S4R.step?raw=true) · [持杯总装 STEP](docs/shoulder/HM-S4R-Lift.step?raw=true) · [接触压力](docs/shoulder/contact.png) · [疲劳分布](docs/shoulder/fatigue.png) · [快速复算](docs/shoulder/README.md#快速复算)
 
 ## 快速运行
 
@@ -121,9 +141,10 @@ git clone https://github.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project.git
 cd HomeMate-AI-Robotis-Project
 python docs/results/verify.py
 python docs/fea/verify.py
+python docs/shoulder/verify.py
 ```
 
-[分环境测试记录](docs/results/README.md#二维交互与自动化测试)共覆盖 185 项测试，离线评测通过 20 个场景、109 条判据。下面三种方案可独立安装。使用相机识别的三维实验首次运行 `fetch` 时，需联网下载并校验约 156 MB 的量化 CLIP 模型与分词器。
+[分环境测试记录](docs/results/README.md#二维交互与自动化测试)共覆盖 191 项测试，离线评测通过 20 个场景、109 条判据。下面三种方案可独立安装。使用相机识别的三维实验首次运行 `fetch` 时，需联网下载并校验约 156 MB 的量化 CLIP 模型与分词器。
 
 ### 方案一 · 六轴抓取与放置
 

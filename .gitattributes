@@ -1,3 +1,5 @@
 # Preserve exported CAD geometry byte-for-byte without treating it as source code.
 docs/cad/**/*.step binary linguist-generated=true
 docs/fea/*.pdf binary linguist-generated=true
+docs/shoulder/*.step binary linguist-generated=true
+docs/shoulder/*.pdf binary linguist-generated=true
