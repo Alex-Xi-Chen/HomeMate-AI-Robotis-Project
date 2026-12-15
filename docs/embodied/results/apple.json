@@ -1,0 +1,108 @@
+{
+  "ok": false,
+  "tile": [
+    14,
+    4
+  ],
+  "events": [
+    {
+      "tool": "navigate_to_device",
+      "output": {
+        "ok": true,
+        "path_cost": 13,
+        "tile_steps": 10,
+        "turn_count": 1,
+        "planner": "costmap_astar",
+        "goal": [
+          14,
+          4
+        ],
+        "drive": {
+          "status": "arrived",
+          "last": {
+            "time_s": 18.85,
+            "x": 8.400613225441608,
+            "y": -2.3955582686522114,
+            "yaw": -1.61656742933322,
+            "front_m": 0.8856078386306763
+          },
+          "steps": 369,
+          "elapsed_s": 18.650000000000002,
+          "travelled_m": 5.993637370195214,
+          "error_m": 0.004483862487650811
+        },
+        "tiles_traveled": 10,
+        "device_id": "coffee.kitchen",
+        "dock_tile": [
+          14,
+          4
+        ],
+        "device_tile": [
+          14,
+          6
+        ],
+        "in_interaction_range": true
+      }
+    },
+    {
+      "tool": "set_device",
+      "output": {
+        "ok": true,
+        "state": {
+          "brewing": true,
+          "cups": 0,
+          "progress": 0.0
+        }
+      }
+    },
+    {
+      "tool": "inspect_cup",
+      "output": {
+        "ok": false,
+        "label": "apple",
+        "scores": {
+          "mug": 0.0001232560898642987,
+          "apple": 0.9976274371147156,
+          "empty": 0.0022493726573884487
+        },
+        "threshold": 0.8
+      }
+    }
+  ],
+  "last_drive": {
+    "status": "arrived",
+    "last": {
+      "time_s": 18.85,
+      "x": 8.400613225441608,
+      "y": -2.3955582686522114,
+      "yaw": -1.61656742933322,
+      "front_m": 0.8856078386306763
+    },
+    "steps": 369,
+    "elapsed_s": 18.650000000000002,
+    "travelled_m": 5.993637370195214,
+    "error_m": 0.004483862487650811
+  },
+  "ros2_messages": {
+    "cmd_vel": 498,
+    "odom": 499,
+    "scan": 499,
+    "camera/image_raw": 1
+  },
+  "scene": "apple",
+  "controller": "ppo",
+  "transport": "ros2",
+  "inspection": {
+    "ok": false,
+    "label": "apple",
+    "scores": {
+      "mug": 0.0001232560898642987,
+      "apple": 0.9976274371147156,
+      "empty": 0.0022493726573884487
+    },
+    "threshold": 0.8
+  },
+  "inventory": [],
+  "elapsed_s": 25.099999999,
+  "status": "visual_rejection"
+}

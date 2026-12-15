@@ -1,0 +1,6 @@
+# Local CPU inference and MuJoCo. ROS 2 Jazzy is optional and installed separately.
+-r requirements-control.txt
+numpy>=1.26,<3
+pillow>=10,<14
+onnxruntime>=1.19,<2
+tokenizers>=0.20,<1

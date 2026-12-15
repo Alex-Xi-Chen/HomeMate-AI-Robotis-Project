@@ -1,0 +1,13 @@
+name: homemate-ros2
+channels:
+  - robostack-jazzy
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pip
+  - ros-jazzy-rclpy
+  - ros-jazzy-geometry-msgs
+  - ros-jazzy-nav-msgs
+  - ros-jazzy-sensor-msgs
+  - ros-jazzy-rmw-fastrtps-cpp

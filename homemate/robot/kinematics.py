@@ -10,7 +10,7 @@ from ..world.iot import IoTDevice
 # Manhattan distance within which the robot can actuate a device.
 INTERACTION_RANGE = 2
 
-# Relative tile offsets inside a room — mirrors the Pygame renderer slots.
+# Relative tile offsets inside a room — shared with the Pygame renderer.
 DEVICE_SLOTS: dict[str, tuple[int, int]] = {
     "curtain":      (1, 1),
     "lamp":         (-1, 1),
@@ -20,7 +20,7 @@ DEVICE_SLOTS: dict[str, tuple[int, int]] = {
     "coffee_maker": (1, -1),
     "speaker":      (-1, -2),
     "fan":          (1, -2),
-    "door_lock":    (-1, 1),
+    "door_lock":    (-4, 1),
 }
 
 

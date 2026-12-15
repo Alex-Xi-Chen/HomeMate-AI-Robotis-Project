@@ -1,0 +1,5 @@
+# Optional. Install a CPU build of torch first on CPU-only machines.
+-r requirements-embodied.txt
+gymnasium>=1.0,<1.3
+stable-baselines3==2.7.1
+torch>=2.3,<3

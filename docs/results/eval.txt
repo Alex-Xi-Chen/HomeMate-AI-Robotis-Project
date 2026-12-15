@@ -1,0 +1,28 @@
+Config: agent=MockLLM  flags=baseline  scenarios=20
+
+id                                 pass  tools  status  description
+--------------------------------------------------------------------------------------------------------------
+s01_curtain_open_sad             6/6        5  OK      Sad owner asks to open bedroom curtains
+s02_coffee_tired                 6/6        6  OK      Tired owner asks for coffee
+s03_lamp_on_happy                5/5        5  OK      Happy owner asks for living-room lamp on
+s04_toaster_start_neutral        4/4        6  OK      Owner asks to start the toaster
+s05_lamp_dim_angry               6/6        5  OK      Angry owner asks to dim the bedroom lamp
+s06_speaker_calm_sad             6/6        5  OK      Sad owner asks for calm music
+s07_tv_on_tired                  4/4        5  OK      Tired owner asks to turn on the TV
+s08_thermostat_heat              4/4        5  OK      Happy owner asks to heat the apartment
+s09_fan_on                       4/4        5  OK      Neutral owner asks for the bedroom fan
+s10_door_unlock_surprised        5/5        5  OK      Surprised owner asks to unlock the front door
+s11_coffee_and_curtain           5/5        8  OK      Tired owner asks for coffee AND curtains open
+s12_sad_ambient                  7/7        7  OK      Sad owner asks to dim the lamp and play rain
+s13_happy_morning                5/5        7  OK      Happy owner wants news on TV and fan on high
+s14_angry_lockdown               6/6        7  OK      Angry owner asks to close curtains and lock the door
+s15_breakfast_combo              5/5        8  OK      Owner asks for toast and coffee for breakfast
+s16_three_actions_sad            7/7       10  OK      Sad owner: thermostat warmer + brew coffee + dim lamp
+s17_emotional_checkin_sad        5/5        3  OK      Sad owner just wants to talk
+s18_emotional_checkin_happy      5/5        3  OK      Happy owner just wants a chat
+s19_curtain_specifies_living_room 5/5        5  OK      Owner specifies the living-room curtain, not the bedroom one
+s20_comfort_routine_tired        9/9        9  OK      Tired owner asks for a full wind-down routine
+--------------------------------------------------------------------------------------------------------------
+  Scenarios passed: 20/20 (100.0%)
+  Criteria passed:  109/109 (100.0%)
+  Avg tool calls:   5.95

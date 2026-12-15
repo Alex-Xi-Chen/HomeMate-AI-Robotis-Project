@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import random
+
+import pytest
+
 from homemate.action.skills import Skills
 from homemate.cognition.tools import dispatch_tool
 from homemate.perception.emotion import MockEmotionDetector
@@ -14,12 +18,13 @@ from homemate.world.entities import Owner, Robot, place_in_room
 from homemate.world.iot import IoTNetwork
 
 
-def _setup(owner_room: str = "bedroom") -> Skills:
+def _setup(owner_room: str = "bedroom", seed: int = 0) -> Skills:
+    rng = random.Random(seed)
     apt = Apartment()
     robot = Robot(0, 0)
     owner = Owner(0, 0)
-    place_in_room(robot, apt, "living_room", None)
-    place_in_room(owner, apt, owner_room, None)
+    place_in_room(robot, apt, "living_room", rng)
+    place_in_room(owner, apt, owner_room, rng)
     emo = MockEmotionDetector()
     emo.start()
     return Skills(apt, robot, owner, IoTNetwork.default(), emo)
@@ -41,6 +46,12 @@ def test_coverage_waypoints_cover_room() -> None:
     room = apt.room("kitchen")
     for x, y in wps:
         assert room.contains(x, y)
+
+
+def test_default_devices_have_distinct_map_positions() -> None:
+    apt = Apartment()
+    tiles = [device_tile(apt, device) for device in IoTNetwork.default().list()]
+    assert len(tiles) == len(set(tiles))
 
 
 def test_navigate_to_device_reaches_interaction_range() -> None:
@@ -65,14 +76,16 @@ def test_set_device_auto_navigates_when_out_of_range() -> None:
     assert can_interact(skills.robot.pos, tile)
 
 
-def test_find_owner_uses_belief_metadata() -> None:
-    skills = _setup(owner_room="bedroom")
+@pytest.mark.parametrize(("seed", "method"), [(0, "belief_sweep"), (32, "frontier_explore")])
+def test_find_owner_uses_belief_metadata(seed: int, method: str) -> None:
+    skills = _setup(owner_room="bedroom", seed=seed)
     skills.emotion.inject("sad")
     out = dispatch_tool(skills, "find_owner", {})
     assert out["ok"]
     assert out["owner_room"] == "bedroom"
-    assert "belief" in out
-    assert out.get("method") in ("already_here", "belief_sweep", "coverage_scan")
+    assert out["belief"]["last_seen_room"] == "bedroom"
+    assert out["method"] == method
+    assert can_interact(skills.robot.pos, skills.owner.pos)
 
 
 def test_scan_room_and_robot_state_tools() -> None:

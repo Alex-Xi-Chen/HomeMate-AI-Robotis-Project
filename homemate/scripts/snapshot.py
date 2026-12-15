@@ -8,7 +8,7 @@ Run with::
     python -m homemate.scripts.snapshot
 
 The script forces SDL's dummy video driver so no window pops up; it then
-constructs a realistic-looking demo scene (robot next to the owner in the
+constructs a realistic-looking demo scene (robot near the owner in the
 bedroom, bedroom curtains open, living-room lamp on, toaster cooking, plus
 a sample dialogue exchange) and saves the rendered surface as PNG.
 """
@@ -40,9 +40,8 @@ def main(out_path: Path | None = None) -> int:
     # Seed a realistic, visually interesting scene.
     rng = random.Random(42)
     place_in_room(app.owner, app.apt, "bedroom", rng)
-    # Place the robot one tile away from the owner so the relationship reads.
-    app.robot.x = max(1, app.owner.x - 1)
-    app.robot.y = app.owner.y
+    # Keep the two labels clear of each other and the bedroom curtain.
+    app.robot.x, app.robot.y = 6, 10
 
     # IoT actuated states: open bedroom curtain, living-room lamp on,
     # toaster cooking mid-cycle, coffee maker idle.

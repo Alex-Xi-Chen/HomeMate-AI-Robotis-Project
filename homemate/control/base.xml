@@ -1,0 +1,64 @@
+<mujoco model="HomeMate differential drive">
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic"/>
+  <visual>
+    <global offwidth="1280" offheight="720" azimuth="90" elevation="-65"/>
+    <headlight ambient=".45 .45 .48" diffuse=".6 .6 .6" specular=".2 .2 .2"/>
+    <map znear=".005" zfar="10"/>
+    <rgba rangefinder=".015 .65 .71 .35"/>
+  </visual>
+  <default>
+    <default class="trim">
+      <geom contype="0" conaffinity="0" mass="0"/>
+    </default>
+    <default class="wheel">
+      <joint type="hinge" axis="0 1 0" damping=".01" armature=".002"/>
+      <geom type="cylinder" size=".07 .019" euler="90 0 0" mass=".2"
+            rgba=".085 .10 .14 1" friction="1.2 .005 .0001"/>
+    </default>
+    <default class="caster">
+      <geom type="sphere" size=".02" mass=".03" priority="1"
+            rgba=".20 .22 .25 1" friction=".002 .0001 .0001"/>
+    </default>
+  </default>
+  <asset>
+    <texture name="tiles" type="2d" builtin="checker" width="256" height="256"
+             rgb1=".69 .75 .79" rgb2=".75 .80 .83" mark="edge" markrgb=".60 .67 .72"/>
+    <material name="floor" texture="tiles" texrepeat="12 8" specular=".05"/>
+    <material name="shell" rgba=".96 .98 1 1" specular=".45" shininess=".6"/>
+    <material name="teal" rgba=".025 .53 .51 1"/>
+    <material name="graphite" rgba=".045 .085 .145 1"/>
+    <material name="led" rgba=".05 .95 .98 1" emission=".6"/>
+  </asset>
+  <worldbody>
+    <body name="base" pos="0 0 .071">
+      <freejoint/>
+      <geom type="cylinder" pos="0 0 .053" size=".14 .065" mass="3" material="shell"/>
+      <geom class="caster" pos=".115 0 -.0495"/>
+      <geom class="caster" pos="-.115 0 -.0495"/>
+      <body name="left" pos="0 .154 0">
+        <joint name="left_axle" class="wheel"/>
+        <geom class="wheel"/>
+        <geom type="cylinder" class="trim" size=".044 .020" euler="90 0 0" material="teal"/>
+      </body>
+      <body name="right" pos="0 -.154 0">
+        <joint name="right_axle" class="wheel"/>
+        <geom class="wheel"/>
+        <geom type="cylinder" class="trim" size=".044 .020" euler="90 0 0" material="teal"/>
+      </body>
+      <body childclass="trim">
+        <geom type="cylinder" size=".143 .018" pos="0 0 .02" material="teal"/>
+        <geom type="cylinder" size=".142 .028" pos="0 0 .079" material="graphite"/>
+        <geom type="cylinder" size=".063 .015" pos="-.025 0 .133" material="graphite"/>
+        <geom type="cylinder" size=".049 .016" pos="-.025 0 .135" material="teal"/>
+        <geom type="capsule" fromto=".103 -.024 .119 .103 .024 .119" size=".008" material="teal"/>
+        <geom type="sphere" size=".012" pos=".138 .042 .079" material="led"/>
+        <geom type="sphere" size=".012" pos=".138 -.042 .079" material="led"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="left_motor" joint="left_axle" kv="2" forcerange="-1.2 1.2"/>
+    <velocity name="right_motor" joint="right_axle" kv="2" forcerange="-1.2 1.2"/>
+  </actuator>
+  <sensor/>
+</mujoco>

@@ -1,0 +1,835 @@
+{
+  "seed": 2026,
+  "summary": {
+    "classic": {
+      "arrivals": 24,
+      "trials": 24,
+      "mean_error_m": 0.024462489170861718,
+      "mean_time_s": 24.835416666667157
+    },
+    "ppo": {
+      "arrivals": 24,
+      "trials": 24,
+      "mean_error_m": 0.005855546098191743,
+      "mean_time_s": 23.850000000000446
+    }
+  },
+  "runs": [
+    {
+      "trial": 0,
+      "policy": "classic",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        14,
+        4
+      ],
+      "yaw": -2.393140342591298,
+      "status": "arrived",
+      "steps": 429,
+      "elapsed_s": 21.64999999999877,
+      "error_m": 0.023506682795503442
+    },
+    {
+      "trial": 0,
+      "policy": "ppo",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        14,
+        4
+      ],
+      "yaw": -2.393140342591298,
+      "status": "arrived",
+      "steps": 406,
+      "elapsed_s": 20.499999999999407,
+      "error_m": 0.007873087615606953
+    },
+    {
+      "trial": 1,
+      "policy": "classic",
+      "start": [
+        14,
+        4
+      ],
+      "goal": [
+        4,
+        3
+      ],
+      "yaw": 0.015806956305453923,
+      "status": "arrived",
+      "steps": 450,
+      "elapsed_s": 22.699999999998187,
+      "error_m": 0.023052070048765073
+    },
+    {
+      "trial": 1,
+      "policy": "ppo",
+      "start": [
+        14,
+        4
+      ],
+      "goal": [
+        4,
+        3
+      ],
+      "yaw": 0.015806956305453923,
+      "status": "arrived",
+      "steps": 429,
+      "elapsed_s": 21.64999999999877,
+      "error_m": 0.008931772054630388
+    },
+    {
+      "trial": 2,
+      "policy": "classic",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        5,
+        11
+      ],
+      "yaw": 0.07428429518676438,
+      "status": "arrived",
+      "steps": 312,
+      "elapsed_s": 15.800000000002012,
+      "error_m": 0.025215719962882164
+    },
+    {
+      "trial": 2,
+      "policy": "ppo",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        5,
+        11
+      ],
+      "yaw": 0.07428429518676438,
+      "status": "arrived",
+      "steps": 301,
+      "elapsed_s": 15.25000000000183,
+      "error_m": 0.010003029993038462
+    },
+    {
+      "trial": 3,
+      "policy": "classic",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        18,
+        11
+      ],
+      "yaw": 2.2619504028939446,
+      "status": "arrived",
+      "steps": 806,
+      "elapsed_s": 40.50000000000377,
+      "error_m": 0.02528496764936757
+    },
+    {
+      "trial": 3,
+      "policy": "ppo",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        18,
+        11
+      ],
+      "yaw": 2.2619504028939446,
+      "status": "arrived",
+      "steps": 782,
+      "elapsed_s": 39.300000000002306,
+      "error_m": 0.01190830458124605
+    },
+    {
+      "trial": 4,
+      "policy": "classic",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        14,
+        4
+      ],
+      "yaw": -2.4967063025092755,
+      "status": "arrived",
+      "steps": 430,
+      "elapsed_s": 21.69999999999874,
+      "error_m": 0.023751478735494477
+    },
+    {
+      "trial": 4,
+      "policy": "ppo",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        14,
+        4
+      ],
+      "yaw": -2.4967063025092755,
+      "status": "arrived",
+      "steps": 408,
+      "elapsed_s": 20.59999999999935,
+      "error_m": 0.0013402255816554723
+    },
+    {
+      "trial": 5,
+      "policy": "classic",
+      "start": [
+        14,
+        4
+      ],
+      "goal": [
+        4,
+        3
+      ],
+      "yaw": -1.7386544077505348,
+      "status": "arrived",
+      "steps": 473,
+      "elapsed_s": 23.84999999999755,
+      "error_m": 0.02519553952354386
+    },
+    {
+      "trial": 5,
+      "policy": "ppo",
+      "start": [
+        14,
+        4
+      ],
+      "goal": [
+        4,
+        3
+      ],
+      "yaw": -1.7386544077505348,
+      "status": "arrived",
+      "steps": 450,
+      "elapsed_s": 22.699999999998187,
+      "error_m": 0.014059008531566422
+    },
+    {
+      "trial": 6,
+      "policy": "classic",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        5,
+        11
+      ],
+      "yaw": 0.6347943106407441,
+      "status": "arrived",
+      "steps": 321,
+      "elapsed_s": 16.250000000001762,
+      "error_m": 0.025118107106122042
+    },
+    {
+      "trial": 6,
+      "policy": "ppo",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        5,
+        11
+      ],
+      "yaw": 0.6347943106407441,
+      "status": "arrived",
+      "steps": 310,
+      "elapsed_s": 15.70000000000198,
+      "error_m": 0.0025391761167963284
+    },
+    {
+      "trial": 7,
+      "policy": "classic",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        18,
+        11
+      ],
+      "yaw": 0.35537081554476435,
+      "status": "arrived",
+      "steps": 777,
+      "elapsed_s": 39.050000000002,
+      "error_m": 0.025132931594887078
+    },
+    {
+      "trial": 7,
+      "policy": "ppo",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        18,
+        11
+      ],
+      "yaw": 0.35537081554476435,
+      "status": "arrived",
+      "steps": 753,
+      "elapsed_s": 37.850000000000534,
+      "error_m": 0.0027624826416037477
+    },
+    {
+      "trial": 8,
+      "policy": "classic",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        14,
+        4
+      ],
+      "yaw": 1.780487473264163,
+      "status": "arrived",
+      "steps": 420,
+      "elapsed_s": 21.19999999999902,
+      "error_m": 0.02347527232765135
+    },
+    {
+      "trial": 8,
+      "policy": "ppo",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        14,
+        4
+      ],
+      "yaw": 1.780487473264163,
+      "status": "arrived",
+      "steps": 395,
+      "elapsed_s": 19.94999999999971,
+      "error_m": 0.0011023752093221758
+    },
+    {
+      "trial": 9,
+      "policy": "classic",
+      "start": [
+        14,
+        4
+      ],
+      "goal": [
+        4,
+        3
+      ],
+      "yaw": 0.3004082306312159,
+      "status": "arrived",
+      "steps": 446,
+      "elapsed_s": 22.4999999999983,
+      "error_m": 0.023312311042185556
+    },
+    {
+      "trial": 9,
+      "policy": "ppo",
+      "start": [
+        14,
+        4
+      ],
+      "goal": [
+        4,
+        3
+      ],
+      "yaw": 0.3004082306312159,
+      "status": "arrived",
+      "steps": 425,
+      "elapsed_s": 21.44999999999888,
+      "error_m": 0.007445836560261512
+    },
+    {
+      "trial": 10,
+      "policy": "classic",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        5,
+        11
+      ],
+      "yaw": 1.448519209837495,
+      "status": "arrived",
+      "steps": 334,
+      "elapsed_s": 16.900000000001402,
+      "error_m": 0.025124781159805976
+    },
+    {
+      "trial": 10,
+      "policy": "ppo",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        5,
+        11
+      ],
+      "yaw": 1.448519209837495,
+      "status": "arrived",
+      "steps": 322,
+      "elapsed_s": 16.300000000001734,
+      "error_m": 0.0015520049418434531
+    },
+    {
+      "trial": 11,
+      "policy": "classic",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        18,
+        11
+      ],
+      "yaw": 1.6846182579094195,
+      "status": "arrived",
+      "steps": 797,
+      "elapsed_s": 40.05000000000322,
+      "error_m": 0.025260119483846925
+    },
+    {
+      "trial": 11,
+      "policy": "ppo",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        18,
+        11
+      ],
+      "yaw": 1.6846182579094195,
+      "status": "arrived",
+      "steps": 774,
+      "elapsed_s": 38.90000000000182,
+      "error_m": 0.0016295595665497273
+    },
+    {
+      "trial": 12,
+      "policy": "classic",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        14,
+        4
+      ],
+      "yaw": 1.5772426120229062,
+      "status": "arrived",
+      "steps": 416,
+      "elapsed_s": 20.99999999999913,
+      "error_m": 0.02368405404840243
+    },
+    {
+      "trial": 12,
+      "policy": "ppo",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        14,
+        4
+      ],
+      "yaw": 1.5772426120229062,
+      "status": "arrived",
+      "steps": 392,
+      "elapsed_s": 19.799999999999795,
+      "error_m": 0.003876470840337686
+    },
+    {
+      "trial": 13,
+      "policy": "classic",
+      "start": [
+        14,
+        4
+      ],
+      "goal": [
+        4,
+        3
+      ],
+      "yaw": 0.5436265114574117,
+      "status": "arrived",
+      "steps": 442,
+      "elapsed_s": 22.29999999999841,
+      "error_m": 0.023215573188567585
+    },
+    {
+      "trial": 13,
+      "policy": "ppo",
+      "start": [
+        14,
+        4
+      ],
+      "goal": [
+        4,
+        3
+      ],
+      "yaw": 0.5436265114574117,
+      "status": "arrived",
+      "steps": 422,
+      "elapsed_s": 21.299999999998963,
+      "error_m": 0.008732750666025113
+    },
+    {
+      "trial": 14,
+      "policy": "classic",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        5,
+        11
+      ],
+      "yaw": -1.6340423714135734,
+      "status": "arrived",
+      "steps": 288,
+      "elapsed_s": 14.600000000001613,
+      "error_m": 0.025137375916907352
+    },
+    {
+      "trial": 14,
+      "policy": "ppo",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        5,
+        11
+      ],
+      "yaw": -1.6340423714135734,
+      "status": "arrived",
+      "steps": 278,
+      "elapsed_s": 14.100000000001446,
+      "error_m": 0.007812946229963251
+    },
+    {
+      "trial": 15,
+      "policy": "classic",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        18,
+        11
+      ],
+      "yaw": 0.7175666583846421,
+      "status": "arrived",
+      "steps": 782,
+      "elapsed_s": 39.300000000002306,
+      "error_m": 0.025188544312765647
+    },
+    {
+      "trial": 15,
+      "policy": "ppo",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        18,
+        11
+      ],
+      "yaw": 0.7175666583846421,
+      "status": "arrived",
+      "steps": 760,
+      "elapsed_s": 38.20000000000096,
+      "error_m": 0.002372186871616823
+    },
+    {
+      "trial": 16,
+      "policy": "classic",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        14,
+        4
+      ],
+      "yaw": -2.4458144299364366,
+      "status": "arrived",
+      "steps": 430,
+      "elapsed_s": 21.69999999999874,
+      "error_m": 0.023589461624199455
+    },
+    {
+      "trial": 16,
+      "policy": "ppo",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        14,
+        4
+      ],
+      "yaw": -2.4458144299364366,
+      "status": "arrived",
+      "steps": 406,
+      "elapsed_s": 20.499999999999407,
+      "error_m": 0.008119974898563472
+    },
+    {
+      "trial": 17,
+      "policy": "classic",
+      "start": [
+        14,
+        4
+      ],
+      "goal": [
+        4,
+        3
+      ],
+      "yaw": 1.9902702781243482,
+      "status": "arrived",
+      "steps": 434,
+      "elapsed_s": 21.89999999999863,
+      "error_m": 0.02512437876669987
+    },
+    {
+      "trial": 17,
+      "policy": "ppo",
+      "start": [
+        14,
+        4
+      ],
+      "goal": [
+        4,
+        3
+      ],
+      "yaw": 1.9902702781243482,
+      "status": "arrived",
+      "steps": 411,
+      "elapsed_s": 20.749999999999268,
+      "error_m": 0.005331819289945877
+    },
+    {
+      "trial": 18,
+      "policy": "classic",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        5,
+        11
+      ],
+      "yaw": -0.31632801629663865,
+      "status": "arrived",
+      "steps": 307,
+      "elapsed_s": 15.55000000000193,
+      "error_m": 0.025271156671820158
+    },
+    {
+      "trial": 18,
+      "policy": "ppo",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        5,
+        11
+      ],
+      "yaw": -0.31632801629663865,
+      "status": "arrived",
+      "steps": 295,
+      "elapsed_s": 14.95000000000173,
+      "error_m": 0.0020131842609216965
+    },
+    {
+      "trial": 19,
+      "policy": "classic",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        18,
+        11
+      ],
+      "yaw": 1.9777122987571625,
+      "status": "arrived",
+      "steps": 802,
+      "elapsed_s": 40.30000000000353,
+      "error_m": 0.025133200556912504
+    },
+    {
+      "trial": 19,
+      "policy": "ppo",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        18,
+        11
+      ],
+      "yaw": 1.9777122987571625,
+      "status": "arrived",
+      "steps": 779,
+      "elapsed_s": 39.15000000000212,
+      "error_m": 0.001908556093511752
+    },
+    {
+      "trial": 20,
+      "policy": "classic",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        14,
+        4
+      ],
+      "yaw": 1.1635081126941271,
+      "status": "arrived",
+      "steps": 410,
+      "elapsed_s": 20.699999999999296,
+      "error_m": 0.023638261134174277
+    },
+    {
+      "trial": 20,
+      "policy": "ppo",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        14,
+        4
+      ],
+      "yaw": 1.1635081126941271,
+      "status": "arrived",
+      "steps": 386,
+      "elapsed_s": 19.49999999999996,
+      "error_m": 0.001912189841685256
+    },
+    {
+      "trial": 21,
+      "policy": "classic",
+      "start": [
+        14,
+        4
+      ],
+      "goal": [
+        4,
+        3
+      ],
+      "yaw": 1.1271339688894297,
+      "status": "arrived",
+      "steps": 433,
+      "elapsed_s": 21.84999999999866,
+      "error_m": 0.02325996754323046
+    },
+    {
+      "trial": 21,
+      "policy": "ppo",
+      "start": [
+        14,
+        4
+      ],
+      "goal": [
+        4,
+        3
+      ],
+      "yaw": 1.1271339688894297,
+      "status": "arrived",
+      "steps": 413,
+      "elapsed_s": 20.849999999999213,
+      "error_m": 0.008805186739993002
+    },
+    {
+      "trial": 22,
+      "policy": "classic",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        5,
+        11
+      ],
+      "yaw": -1.8207121510663737,
+      "status": "arrived",
+      "steps": 291,
+      "elapsed_s": 14.750000000001663,
+      "error_m": 0.025265338375296983
+    },
+    {
+      "trial": 22,
+      "policy": "ppo",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        5,
+        11
+      ],
+      "yaw": -1.8207121510663737,
+      "status": "arrived",
+      "steps": 281,
+      "elapsed_s": 14.250000000001496,
+      "error_m": 0.012118116516139138
+    },
+    {
+      "trial": 23,
+      "policy": "classic",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        18,
+        11
+      ],
+      "yaw": -1.5612892155397633,
+      "status": "arrived",
+      "steps": 795,
+      "elapsed_s": 39.9500000000031,
+      "error_m": 0.025162446531648987
+    },
+    {
+      "trial": 23,
+      "policy": "ppo",
+      "start": [
+        5,
+        3
+      ],
+      "goal": [
+        18,
+        11
+      ],
+      "yaw": -1.5612892155397633,
+      "status": "arrived",
+      "steps": 774,
+      "elapsed_s": 38.90000000000182,
+      "error_m": 0.006382860713778066
+    }
+  ]
+}

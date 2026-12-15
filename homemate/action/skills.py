@@ -5,14 +5,16 @@ Each method returns a JSON-serialisable dict that goes back to the LLM as a
 behaviors.
 
 Navigation is planned via A* and executed through :class:`homemate.robot.RobotController`.
-The robot teleports to the goal for agent logic while ``pending_path`` is
-animated tile-by-tile in the Pygame UI.
+Pygame queues a path for animation. Passing a Drive instead waits for actual
+base feedback before reporting arrival to the agent.
 """
 
 from __future__ import annotations
 
 from typing import Any, Callable
 
+from ..control import Drive
+from ..manipulation import CupHandler
 from ..perception.emotion import EmotionDetector
 from ..robot.controller import RobotController
 from ..world.apartment import Apartment
@@ -29,6 +31,9 @@ class Skills:
         iot: IoTNetwork,
         emotion: EmotionDetector,
         tts: Callable[[str], None] | None = None,
+        *,
+        drive: Drive | None = None,
+        arm: CupHandler | None = None,
     ) -> None:
         self.apt = apt
         self.robot = robot
@@ -36,7 +41,8 @@ class Skills:
         self.iot = iot
         self.emotion = emotion
         self._tts = tts
-        self.robot_ctrl = RobotController(apt, robot, owner, iot)
+        self.arm = arm
+        self.robot_ctrl = RobotController(apt, robot, owner, iot, drive=drive)
         self.pending_path: list[tuple[int, int]] = []
         self.dialogue: list[tuple[str, str]] = []
         self.owner_found = False
@@ -82,6 +88,8 @@ class Skills:
         out = self.robot_ctrl.scan_room(
             room, self.pending_path, owner_check=self._owner_in_current_room,
         )
+        if not out["ok"]:
+            return out
         if out.get("owner_found"):
             self.owner_found = True
         return {
@@ -145,14 +153,22 @@ class Skills:
 
     # ---------------------------------------------------------------- IoT
 
-    def set_device(self, device_id: str, action: str, **kwargs: Any) -> dict[str, Any]:
+    def _reach_device(self, device_id: str) -> dict[str, Any]:
         dev = self.iot.get(device_id)
         if dev is None:
             return {"ok": False, "error": f"unknown device {device_id}"}
         reach = self.robot_ctrl.check_device_reach(dev)
-        if not reach.get("ok"):
-            # Auto-navigate to the device instead of failing.
-            self.robot_ctrl.navigate_to_device(dev, self.pending_path)
+        if reach["ok"]:
+            return reach
+        nav = self.robot_ctrl.navigate_to_device(dev, self.pending_path)
+        if not nav["ok"]:
+            return nav
+        return self.robot_ctrl.check_device_reach(dev)
+
+    def set_device(self, device_id: str, action: str, **kwargs: Any) -> dict[str, Any]:
+        reach = self._reach_device(device_id)
+        if not reach["ok"]:
+            return reach
         result = self.iot.act(device_id, action, **kwargs)
         if result.get("ok"):
             self.robot_ctrl.mode = "actuating"
@@ -160,12 +176,13 @@ class Skills:
 
     def pickup_item(self, device_id: str) -> dict[str, Any]:
         """Pick up a ready item (coffee, toast) from a device and add to inventory."""
-        dev = self.iot.get(device_id)
-        if dev is None:
-            return {"ok": False, "error": f"unknown device {device_id}"}
-        reach = self.robot_ctrl.check_device_reach(dev)
-        if not reach.get("ok"):
-            self.robot_ctrl.navigate_to_device(dev, self.pending_path)
+        reach = self._reach_device(device_id)
+        if not reach["ok"]:
+            return reach
+        if self.arm is not None:
+            if device_id != "coffee.kitchen" or self.iot.get(device_id).state["cups"] < 1:
+                return {"ok": False, "error": "The arm requires a ready kitchen cup"}
+            self.arm.pickup()
         result = self.iot.act(device_id, "pick_up")
         if result.get("ok"):
             item = result.get("item", "item")
@@ -188,8 +205,13 @@ class Skills:
                 "find_owner": out,
             }
         self.owner_found = True
+        if self.arm is not None:
+            self.arm.place()
         delivered = list(self.inventory)
         self.inventory.clear()
+        if self.arm is not None:
+            return {"ok": True, "delivered": delivered,
+                    "message": "Placed the cup on the delivery table near the owner."}
         return {"ok": True, "delivered": delivered,
                 "message": f"Handed {', '.join(delivered)} to the owner."}
 

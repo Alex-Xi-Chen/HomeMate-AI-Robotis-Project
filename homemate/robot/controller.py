@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import math
+from dataclasses import asdict
 from typing import Any, Callable
 
+from ..control import Drive
 from ..planning.costmap import PlannerConfig, PlanResult, astar_costmap
 from ..planning.navigator import Coord
 from ..planning.search import OwnerSearchPolicy
@@ -24,7 +27,8 @@ class RobotController:
 
     def __init__(self, apt: Apartment, robot: Robot, owner: Owner,
                  iot: IoTNetwork,
-                 *, planner_config: PlannerConfig | None = None) -> None:
+                 *, planner_config: PlannerConfig | None = None,
+                 drive: Drive | None = None) -> None:
         self.apt = apt
         self.robot = robot
         self.owner = owner
@@ -38,6 +42,8 @@ class RobotController:
         self.search = OwnerSearchPolicy(apt.room_names())
         self.planner_config = planner_config or PlannerConfig()
         self.mode: str = "idle"
+        self.drive = drive
+        self.last_drive: dict[str, Any] | None = None
 
     # --- pose / room helpers ---
 
@@ -70,16 +76,31 @@ class RobotController:
     def commit_path(self, plan: PlanResult, pending: list[Coord],
                     *, goal: Coord, kind: GoalKind = "tile",
                     label: str = "") -> dict[str, Any]:
-        """Apply path: teleport for agent logic, queue tiles for UI animation."""
+        """Execute with feedback when a base is attached, else queue the 2D animation."""
         path = plan.path
         if not path:
             return {"ok": False, "error": "empty path"}
+        self.mode = "navigating"
+        if self.drive is None:
+            pending.extend(path[1:])
+            self.robot.x, self.robot.y = path[-1]
+        else:
+            self.last_drive = None
+            try:
+                result = self.drive.follow(path)
+            finally:
+                self.mode = "stopped"
+            self.last_drive = asdict(result)
+            self.robot.x, self.robot.y = result.last.tile
+            self.robot.facing = "ENWS"[round(result.last.yaw / (math.pi / 2)) % 4]
+            if result.status != "arrived":
+                self.tracker.clear()
+                self.update_map()
+                return {"ok": False, "error": result.status, "drive": self.last_drive}
+            self.mode = "idle"
         cost = self.metrics.record_path(
             path, cost=plan.total_cost, turns=plan.turn_count, planner=plan.planner,
         )
-        pending.extend(path[1:])
-        self.robot.x, self.robot.y = path[-1]
-        self.mode = "navigating"
         self.tracker.register(goal, kind=kind, label=label)
         self.tracker.last_plan_turns = plan.turn_count
         self.tracker.last_plan_cost = plan.total_cost
@@ -92,6 +113,7 @@ class RobotController:
             "turn_count": plan.turn_count,
             "planner": plan.planner,
             "goal": list(path[-1]),
+            **({"drive": self.last_drive} if self.drive else {}),
         }
 
     def navigate_to_tile(self, goal: Coord, pending: list[Coord],
@@ -100,7 +122,8 @@ class RobotController:
         if not plan.path:
             return {"ok": False, "error": f"no path to {goal}"}
         out = self.commit_path(plan, pending, goal=goal, kind=kind, label=label)
-        out["tiles_traveled"] = plan.tile_steps
+        if out["ok"]:
+            out["tiles_traveled"] = plan.tile_steps
         return out
 
     def navigate_to_room_center(self, room: str,
@@ -167,10 +190,16 @@ class RobotController:
         plan = self.plan_to(goal)
         if not plan.path:
             return {"ok": False, "error": "replan failed", "reason": reason}
-        pending.clear()
-        pending.extend(plan.path[1:])
-        if teleport:
-            self.robot.x, self.robot.y = plan.path[-1]
+        if self.drive is not None:
+            active = self.tracker.active
+            out = self.commit_path(plan, pending, goal=goal, kind=active.kind, label=active.label)
+            if not out["ok"]:
+                return out
+        else:
+            pending.clear()
+            pending.extend(plan.path[1:])
+            if teleport:
+                self.robot.x, self.robot.y = plan.path[-1]
         self.metrics.record_replan()
         self.tracker.record_replan(
             reason, new_cost=plan.total_cost, turns=plan.turn_count, planner=plan.planner,
@@ -194,7 +223,7 @@ class RobotController:
         this does not depend on the owner having moved *this* frame, so the
         robot will also close the gap after finishing an unrelated task.
         """
-        if not self.tracker.follow_owner:
+        if self.drive is not None or not self.tracker.follow_owner:
             return None
         self.tracker.last_owner_pos = self.owner.pos
         if can_interact(self.robot.pos, self.owner.pos):
@@ -252,7 +281,9 @@ class RobotController:
             plan = self.plan_to(tile)
             if not plan.path:
                 continue
-            self.commit_path(plan, pending, goal=tile, kind="tile", label=f"scan:{room}")
+            out = self.commit_path(plan, pending, goal=tile, kind="tile", label=f"scan:{room}")
+            if not out["ok"]:
+                return out
             tiles_visited += plan.tile_steps
             visible = owner_check()
             self.belief.observe(room, visible)
@@ -289,7 +320,9 @@ class RobotController:
             plan = self.plan_to(frontier)
             if not plan.path:
                 break
-            self.commit_path(plan, pending, goal=frontier, kind="tile", label="frontier")
+            out = self.commit_path(plan, pending, goal=frontier, kind="tile", label="frontier")
+            if not out["ok"]:
+                return out
             self.map.frontiers_visited += 1
             tiles += plan.tile_steps
             hops += 1
@@ -328,47 +361,45 @@ class RobotController:
 
     def find_owner_plan(self, pending: list[Coord],
                         owner_check: Callable[[], bool]) -> dict[str, Any]:
+        def approach(method: str, **details: Any) -> dict[str, Any]:
+            nav = self.navigate_to_owner(pending)
+            if not nav["ok"]:
+                return nav
+            self.tracker.enable_owner_tracking(owner_pos=self.owner.pos)
+            self.mode = "idle"
+            return {"ok": True, "owner_room": self.owner_room(), "method": method,
+                    "belief": self.belief.snapshot(), **details}
+
         self.mode = "searching"
         self.update_map()
         if owner_check():
             room = self.owner_room()
             if room:
                 self.belief.observe(room, True)
-            self.navigate_to_owner(pending)
-            self.tracker.enable_owner_tracking(owner_pos=self.owner.pos)
-            self.mode = "idle"
-            return {"ok": True, "owner_room": room, "method": "already_here",
-                    "belief": self.belief.snapshot()}
+            return approach("already_here")
 
         rooms = self.belief.merge_search_order(self.search, self.robot_room())
-        for room in rooms:
+        for i, room in enumerate(rooms, 1):
             nav = self.navigate_to_room_center(room, pending)
-            if not nav.get("ok"):
+            if not nav["ok"]:
+                if self.drive is not None:
+                    return nav
                 continue
             visible = owner_check()
             self.belief.observe(room, visible)
             if visible:
-                self.navigate_to_owner(pending)
-                self.tracker.enable_owner_tracking(owner_pos=self.owner.pos)
-                self.mode = "idle"
-                return {"ok": True, "owner_room": room, "method": "belief_sweep",
-                        "rooms_checked": rooms.index(room) + 1,
-                        "belief": self.belief.snapshot(),
-                        "planner": nav.get("planner")}
+                return approach("belief_sweep", rooms_checked=i, planner=nav["planner"])
             scan = self.scan_room(room, pending, owner_check=owner_check)
+            if not scan["ok"]:
+                return scan
             if scan.get("owner_found"):
-                self.navigate_to_owner(pending)
-                self.mode = "idle"
-                return {"ok": True, "owner_room": room, "method": "coverage_scan",
-                        "tiles_scanned": scan.get("tiles_scanned", 0),
-                        "belief": self.belief.snapshot()}
+                return approach("coverage_scan", tiles_scanned=scan["tiles_scanned"])
 
         explore = self.explore_frontier(pending, owner_check=owner_check, max_hops=2)
+        if not explore["ok"]:
+            return explore
         if explore.get("owner_found"):
-            self.navigate_to_owner(pending)
-            self.mode = "idle"
-            return {"ok": True, "owner_room": self.owner_room(), "method": "frontier_explore",
-                    "belief": self.belief.snapshot(), "map": explore.get("map")}
+            return approach("frontier_explore", map=explore["map"])
 
         self.mode = "idle"
         return {"ok": False, "error": "owner not found in any room",
@@ -399,8 +430,10 @@ class RobotController:
             )
             if not plan.path:
                 continue
-            self.commit_path(plan, pending, goal=stop.dock, kind="device",
-                             label=stop.device_id)
+            out = self.commit_path(plan, pending, goal=stop.dock, kind="device",
+                                   label=stop.device_id)
+            if not out["ok"]:
+                return {**out, "visited_order": visited}
             total_tiles += plan.tile_steps
             visited.append(stop.device_id)
         self.mode = "idle"
@@ -417,6 +450,8 @@ class RobotController:
     def check_device_reach(self, dev: IoTDevice) -> dict[str, Any]:
         tile = device_tile(self.apt, dev)
         ok = can_interact(self.robot.pos, tile)
+        if self.drive is not None:
+            ok = ok and self.last_drive is not None and self.last_drive["status"] == "arrived"
         return {
             "ok": ok,
             "device_id": dev.device_id,
@@ -429,6 +464,7 @@ class RobotController:
     def telemetry(self) -> dict[str, Any]:
         return {
             "mode": self.mode,
+            **({"drive": self.last_drive} if self.drive else {}),
             "pose": {"x": self.robot.x, "y": self.robot.y, "room": self.robot_room()},
             "owner_visible": self.owner_visible(),
             "owner_tile": list(self.owner.pos),

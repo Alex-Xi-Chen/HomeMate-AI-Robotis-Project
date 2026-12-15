@@ -1,0 +1,5 @@
+# Optional 3D differential drive and ROS 2 rosbridge client.
+# The original 2D simulation and tests do not require these packages.
+mujoco>=3.3,<4
+glfw>=2.6,<3
+websockets>=14,<18

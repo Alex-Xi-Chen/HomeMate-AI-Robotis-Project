@@ -1,0 +1,6 @@
+<robot name="homemate">
+  <group name="arm"><chain base_link="base" tip_link="grasp"/></group>
+  <disable_collisions link1="base" link2="upper" reason="Adjacent"/>
+  <disable_collisions link1="upper" link2="forearm" reason="Adjacent"/>
+  <disable_collisions link1="forearm" link2="hand" reason="Adjacent"/>
+</robot>

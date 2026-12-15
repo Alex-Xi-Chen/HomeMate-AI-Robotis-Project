@@ -1,0 +1,13 @@
+name: homemate-moveit
+channels:
+  - robostack-jazzy
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pip
+  - ros-jazzy-moveit-py
+  - ros-jazzy-moveit-kinematics
+  - ros-jazzy-moveit-planners-ompl
+  - ros-jazzy-moveit-simple-controller-manager
+  - ros-jazzy-rmw-fastrtps-cpp

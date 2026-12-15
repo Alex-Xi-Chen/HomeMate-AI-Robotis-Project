@@ -1,0 +1,115 @@
+{
+  "ok": false,
+  "tile": [
+    14,
+    4
+  ],
+  "events": [
+    {
+      "tool": "navigate_to_device",
+      "output": {
+        "ok": true,
+        "path_cost": 13,
+        "tile_steps": 10,
+        "turn_count": 1,
+        "planner": "costmap_astar",
+        "goal": [
+          14,
+          4
+        ],
+        "drive": {
+          "status": "arrived",
+          "last": {
+            "time_s": 19.25,
+            "x": 8.400581576406223,
+            "y": -2.396729508832926,
+            "yaw": -1.6580105532433347,
+            "front_m": 0.37416136264801025
+          },
+          "steps": 377,
+          "elapsed_s": 19.05,
+          "travelled_m": 6.006951918411598,
+          "error_m": 0.003321798246459673
+        },
+        "tiles_traveled": 10,
+        "device_id": "coffee.kitchen",
+        "dock_tile": [
+          14,
+          4
+        ],
+        "device_tile": [
+          14,
+          6
+        ],
+        "in_interaction_range": true
+      }
+    },
+    {
+      "tool": "set_device",
+      "output": {
+        "ok": true,
+        "state": {
+          "brewing": true,
+          "cups": 0,
+          "progress": 0.0
+        }
+      }
+    },
+    {
+      "tool": "inspect_cup",
+      "output": {
+        "ok": false,
+        "label": "empty",
+        "scores": {
+          "mug": 0.06094535440206528,
+          "apple": 0.10278239846229553,
+          "empty": 0.8362722992897034
+        },
+        "threshold": 0.8
+      }
+    }
+  ],
+  "last_drive": {
+    "status": "arrived",
+    "last": {
+      "time_s": 19.25,
+      "x": 8.400581576406223,
+      "y": -2.396729508832926,
+      "yaw": -1.6580105532433347,
+      "front_m": 0.37416136264801025
+    },
+    "steps": 377,
+    "elapsed_s": 19.05,
+    "travelled_m": 6.006951918411598,
+    "error_m": 0.003321798246459673
+  },
+  "manipulation": {
+    "carry_samples": 0,
+    "placed": false,
+    "plans": 0
+  },
+  "ros2_messages": {
+    "cmd_vel": 506,
+    "odom": 507,
+    "scan": 507,
+    "camera/image_raw": 1,
+    "arm/joint_trajectory": 0,
+    "joint_states": 0
+  },
+  "scene": "empty",
+  "controller": "ppo",
+  "transport": "ros2",
+  "inspection": {
+    "ok": false,
+    "label": "empty",
+    "scores": {
+      "mug": 0.06094535440206528,
+      "apple": 0.10278239846229553,
+      "empty": 0.8362722992897034
+    },
+    "threshold": 0.8
+  },
+  "inventory": [],
+  "elapsed_s": 25.499999999,
+  "status": "visual_rejection"
+}

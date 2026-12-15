@@ -1,0 +1,8 @@
+Script                 Pass  Tools  Spoken  Title
+------------------------------------------------------------------------
+tired_coffee             OK      6       2  Tired owner, brew coffee
+sad_talk                 OK      3       1  Sad emotional check-in
+wind_down                OK      9       1  Tired wind-down routine
+multi_comfort            OK     10       2  Three-action comfort
+------------------------------------------------------------------------
+  Scripts passed: 4/4  Total tool calls: 28

@@ -1,433 +1,144 @@
-# HomeMate
+# HomeMate · 家庭服务机器人
 
-HomeMate is a **simulated home companion robot** developed for MIE1077
-(Artificial Intelligence for Robotics III), University of Toronto, 2026.
-It combines emotion-aware conversation, tool-using language agents, mobile-robot
-planning, and simulated smart-home control in a 2D Pygame apartment.
+HomeMate 从客厅驶向厨房，用车载相机确认台面上有杯子，夹起杯子并带回客厅，再把它放到桌面的圆标上。
 
-A typical request is: **“I'm tired. Brew some coffee.”** The robot searches for
-the owner, reads an emotion, responds empathetically, navigates to the kitchen,
-and starts the simulated coffee maker. Multi-device requests, room scanning,
-cleaning coverage, item delivery, and exploration are also exposed as tools.
+[观看 36 秒配送回放](docs/media/HomeMate-arm.mp4?raw=true) · [查看逐步截图与实验数据](docs/results/README.md) · [下载机械设计包](docs/cad/revb/HomeMate-RevB.zip?raw=true) · [快速运行](#快速运行)
 
-The project is simulation only: devices, mapping sensors, movement, and physical
-interaction are modeled in software. A webcam and microphone can provide real
-perception input; deterministic mocks support development without hardware or
-LLM API calls.
+![HomeMate Rev B 的两种姿态，左侧为空爪收纳，右侧为伸臂持杯](docs/images/revb-studio.jpg)
 
-## Quick start: offline demo
+*同一台机器人的两种姿态。效果图由 Rev B CAD 装配体在 Blender 中渲染。下方的物理仿真使用简化几何和独立的质量参数。*
 
-Run commands from the repository root. Use Python 3.10+; Python 3.12 is a
-reasonable starting point for the optional vision/audio dependencies.
+HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二维家庭交互、三维具身智能仿真和移动机械臂的机械设计。**取杯、搬运和放置已经在 MuJoCo 中完成接触验证，硬件仍处于样机设计阶段。** 运行三维实验无需大模型 API 密钥。
 
-### macOS / Linux
+## 一次完整的配送
+
+[![机械臂下降、双指夹紧、抬升和放置的仿真动图，点击查看完整 MP4](docs/media/HomeMate-arm-preview.gif)](docs/media/HomeMate-arm.mp4?raw=true)
+
+杯子是质量为 160 g 的自由刚体。夹紧后，双指靠接触和摩擦承重。松开后，程序检查杯子是否由客厅桌面独立支撑。整个过程没有把杯子焊到夹爪上，也没有逐帧重写杯子的位置。
+
+| 车载相机确认杯子 | 离开厨房台面 | 松爪并撤回机械臂 |
+| --- | --- | --- |
+| ![CLIP 核对相机帧](docs/manipulation/inspect_cup.png) | ![夹指受力且桌面支撑力为零](docs/manipulation/lift.jpg) | ![杯子落在客厅目标圆标上](docs/manipulation/settle.png) |
+
+这轮 [ROS 2 配送记录](docs/manipulation/delivery.json) 用了 **72.55 秒仿真时间**，包含 [9 段六轴轨迹](docs/manipulation/plans.json) 和 2 次夹爪开合。回放对行驶等阶段做了加速。
+
+| 验证阶段 | 实现结果 | 验收条件 |
+| --- | --- | --- |
+| 抬升 | 杯底高出台面 13.92 cm | 至少 10 cm，双指均有接触力 |
+| 运输 | 482 个采样点，单侧最小法向力 12.36 N，最大倾角 0.54° | 每侧至少 1 N，倾角不超过 10° |
+| 放置 | 水平误差 0.13 mm，桌面支撑力 1.57 N | 水平误差不超过 25 mm，支撑力至少 1 N，夹指脱离 |
+| 异常场景 | 苹果、空台面均取消抓取，厨房门被挡时停车 | 三个场景均未发出机械臂轨迹 |
+
+这些数值来自一次物理仿真。场景使用已知地图、理想底盘定位和预先标定的桌面坐标，尚未测量实机重复定位精度。[查看验收逻辑与更多限制](docs/manipulation/README.md)
+
+![夹持力、杯底高度和桌面支撑力的同步变化曲线](docs/results/contact.png)
+
+## 技术选型
+
+| 环节 | 技术 | 在项目中解决的问题 |
+| --- | --- | --- |
+| 家庭交互 | Python、Pygame、MockLLM，可选 Claude、OpenAI、LangGraph | 二维公寓中处理对话、情绪反馈、设备操作和多步任务 |
+| 任务与导航 | 共享技能接口、代价地图、A* | 将目标设备转为可停靠的网格位置，保留路线拐点 |
+| 底盘控制 | MuJoCo、差速运动学、比例控制或 PPO | 根据位姿误差以 20 Hz 调整车速与转向，逐步核对里程计和前方距离 |
+| 策略训练 | Gymnasium、Stable-Baselines3、PyTorch、NumPy | 训练 65,536 步，导出轻量策略，用 CPU 在五个动作中选择 |
+| 视觉确认 | CLIP ViT-B/32、量化 ONNX、ONNX Runtime | 车载 RGB 图像与杯子、苹果、空台面三类文本匹配，杯子须排名第一且相对得分至少 80% |
+| 机械臂规划 | ROS 2 Jazzy、MoveIt 2、KDL、OMPL RRTConnect | 求六关节逆解、检查碰撞、规划带时间戳的关节轨迹 |
+| 操作与验收 | MuJoCo 2 ms 物理步长、位置电机、双指接触 | 模拟关节跟踪、夹持、搬运与松爪，检查杯子姿态和支撑力 |
+| 机械设计 | CadQuery、Open CASCADE、ezdxf、LibreDWG、FreeCAD | 生成 STEP 装配、DWG/DXF 接口图、载荷计算和公差检验表 |
+
+三维配送由 Python 编排任务顺序，PPO 负责局部行驶，CLIP 负责类别确认，MoveIt 2 负责机械臂轨迹。二维对话代理与三维实验共用技能接口。各模块的输入、输出和设计取舍见[系统架构与控制接口](docs/architecture.md)。
+
+### 车载相机看到了什么
+
+以下三帧来自[轻量版 ROS 2 实验](docs/embodied/README.md)。表中为三条候选描述中“杯子”的相对得分，未经概率校准。
+
+| 咖啡杯 · 99.75% | 苹果 · 0.01% | 空台面 · 6.92% |
+| --- | --- | --- |
+| ![真实输入给 CLIP 的模拟杯子图像](docs/embodied/mug.png) | ![模拟苹果图像](docs/embodied/apple.png) | ![模拟空台面图像](docs/embodied/empty.png) |
+| 允许取杯 | 取消取杯 | 取消取杯 |
+
+### PPO 与比例控制的对照
+
+4 条路线各抽取 6 个初始朝向，两种控制器共用相同底盘、路线、限速和停车阈值。每种控制器都完成了 24 次试验。
+
+| 控制器 | 到达 | 平均停靠误差 | 平均仿真时间 |
+| --- | --- | --- | --- |
+| 比例控制 | 24/24 | 24.46 mm | 24.84 s |
+| PPO | 24/24 | 5.86 mm | 23.85 s |
+
+[查看逐次数据与图表](docs/results/README.md#底盘对照) · [训练方法和日志](docs/embodied/README.md#训练和评测) · [下载轻量版视频](docs/media/HomeMate-embodied.mp4?raw=true) · [下载底盘控制视频](docs/media/HomeMate-3D-control.mp4?raw=true)
+
+## 机械设计
+
+![腕部与双指夹爪结构渲染，展示关节安装盘、夹指和参考杯](docs/images/revb-grip.jpg)
+
+*Rev B 腕部与夹爪的 CAD 渲染。以下两张是 FreeCAD 打开 STEP 文件的界面截图。*
+
+| 夹爪双丝杠传动 | 轮端双轴承剖面 |
+| --- | --- |
+| [![双指夹爪与导向机构](docs/cad/revb/HM-B-Hand-view.png)](docs/cad/revb/HM-B-Hand-view.png) | [![轮毂、法兰轴和独立轴承座](docs/cad/revb/HM-B-Section-view.png)](docs/cad/revb/HM-B-Section-view.png) |
+
+机械版按 **0.40 kg 总载荷**估算，底板 394 × 394 mm，轮距 308 mm，大臂和前臂轴距分别为 340、320 mm。空载机械部分约 21.39 kg，未含电池、驱动器、线束和护罩。
+
+| 部位 | 选型与设计 |
+| --- | --- |
+| 六轴伺服 | J1 选 FHA-14C，肩肘选两套带保持制动的 BHA-17A，腕部选两套 FHA-11C 和一套 FHA-8C，均为 100∶1 谐波减速 |
+| 车轮 | 两套 Pololu #4694，24 V，70∶1，每侧两只 6001-2RS/C3 独立支承 |
+| 夹爪 | 两套 Pololu #5218，12 V，150.58∶1，Tr6×1 丝杠与 MR125 轴承，设计开口 52–132 mm |
+| 连接与加工 | 23 组共 161 颗螺钉，47 项首件检验特征，涵盖轴承配合、止口、轴距与导向 |
+| 文件验证 | 65 个主模型，持杯装配共 248 个实体，6 张 DWG 与 DXF 的 41 个标注尺寸经回读比对 |
+
+**制造前需要复核肩轴负载和腕部活动范围。** 近水平伸臂的肩轴需求约 36.69 N·m，高于简化仿真设置的 32 N·m。腕部向内折叠时存在自碰，Rev B 建模暂限 J5 在 −1.90 至 +0.20 rad。现有 MoveIt 和 MuJoCo 配置仍对应简化模型。原厂接插件、线束、散热、制动及动态稳定性尚待实物验证。
+
+[完整设计说明](docs/cad/revb/README.md) · [9 页计算书](docs/cad/revb/HM-B-Design.pdf) · [6 张工程图](docs/cad/revb/HM-B-Drawings.pdf) · [Excel 选型与公差表](docs/cad/revb/HM-B-Spec.xlsx?raw=true) · [持杯 STEP](docs/cad/revb/HM-B-Lift.step?raw=true) · [早期 Rev A 方案](docs/cad/README.md)
+
+## 快速运行
+
+推荐 Python 3.12。克隆仓库后，可先用标准库复核已发布的接触数据和底盘对照，无需安装仿真环境。
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+git clone https://github.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project.git
+cd HomeMate-AI-Robotis-Project
+python docs/results/verify.py
+```
+
+[分环境测试记录](docs/results/README.md#二维交互与自动化测试)共覆盖 178 项测试，离线评测通过 20 个场景、109 条判据。下面三种方案可独立安装。使用相机识别的三维实验首次运行 `fetch` 时，需联网下载并校验约 156 MB 的量化 CLIP 模型与分词器。
+
+### 方案一 · 六轴抓取与放置
+
+在具有 EGL 支持的 Linux 上安装 Micromamba 后执行。此模式自动启用原生 ROS 2 仿真节点。
+
+```bash
+micromamba create -y -p "$PWD/runs/moveit" -f environment-moveit.yml
+micromamba run -p "$PWD/runs/moveit" python -m pip install -r requirements-embodied.txt pytest
+micromamba run -p "$PWD/runs/moveit" python -m homemate.embodied.fetch
+micromamba run -p "$PWD/runs/moveit" python -m homemate.embodied --arm --scene all
+```
+
+正常场景应输出 `delivered`，苹果与空台面为 `visual_rejection`，挡路场景为 `blocked`。批量测试四项均符合预期时退出码为 0。详见[机械臂实验、ROS 2 话题与回放](docs/manipulation/README.md)。
+
+### 方案二 · 在 CPU 上体验三维导航与视觉
+
+可在独立 Python 虚拟环境中直接运行。此模式用库存状态记录取放，适合单独验证底盘和视觉。
+
+```bash
+python -m pip install -r requirements-embodied.txt
+python -m homemate.embodied.fetch
+python -m homemate.embodied --scene all
+python -m homemate.embodied.evaluate --trials 24 --seed 2026
+```
+
+只体验底盘时，安装 `requirements-control.txt` 后运行 `python -m homemate.control --trace runs/coffee.jsonl`，无需下载 CLIP。
+
+### 方案三 · 二维家庭交互
+
+```bash
 python -m pip install -r requirements-minimal.txt
 python -m homemate.main --offline
 ```
 
-### Windows PowerShell
+按 `Enter` 输入英文请求，再按一次提交。也可以运行 `python -m homemate.main --script tired_coffee --auto-run` 自动演示。下图是由脚本设置示例对话和设备状态后截取的 Pygame 界面。
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements-minimal.txt
-python -m homemate.main --offline
-```
+![二维公寓、主人与机器人位置、模拟设备和对话面板](docs/images/pygame_demo.png)
 
-`--offline` selects MockLLM, mock emotion, and a stationary owner. No API key or
-webcam is required for this demo. Press `Enter`, type a request in English, and
-press `Enter` again. Press `1`–`6` to change the injected emotion.
-
-For a reproducible, automatically started example:
-
-```bash
-python -m homemate.main --script tired_coffee --auto-run
-```
-
-The minimal requirements include Pygame, NumPy, Anthropic's SDK, python-dotenv,
-and pytest. They omit OpenAI, camera/DeepFace, speech, vector-database,
-LangGraph, and MCP dependencies. The core headless mock paths also work without
-installing the GUI or API libraries because optional dependencies are lazy-loaded.
-
-## Architecture and execution flow
-
-```text
-Text input / microphone -> agent + memory -> tool selection
-                              |                  |
-Webcam / mock / speech -> emotion                v
-                                       shared tool dispatcher
-                                                |
-                                planning + robot controller
-                                                |
-                                   apartment + simulated IoT
-                                                |
-                                 Pygame / trace / session log
-```
-
-| Component | Implementation and responsibility |
-| --- | --- |
-| World | `world/`: 24 × 16 tile apartment with living room, kitchen, bedroom, bathroom, walls, doors, owner, robot, and IoT state |
-| Perception | `perception/emotion.py`: OpenCV + DeepFace or injectable mock; `speech_emotion.py`: optional voice-emotion classifier |
-| Cognition | `cognition/`: Claude streaming tool loop, OpenAI agent, optional LangGraph loop, deterministic MockLLM |
-| Task planning | `planning/react.py`: deterministic keyword-based decomposition and execution of multi-step requests |
-| Navigation | `planning/navigator.py`, `costmap.py`: grid A* and cost-aware planning; `search.py`: room-search policy |
-| Robot control | `robot/`: owner belief, coverage scanning/cleaning, occupancy mapping, frontier exploration, route optimization, motion metrics, and dynamic path tracking |
-| Actions | `action/skills.py`: skills executed through `cognition/tools.py::dispatch_tool` |
-| Memory | `memory/`: persisted episodes, profile summaries, and semantic retrieval with optional Chroma |
-| UI / voice | `main.py`, `ui_*.py`, `stt.py`, `tts.py`: Pygame panels, microphone transcription, and spoken replies |
-| Sessions | `session/`, `world_snapshot.py`: before/after world snapshots, tool traces, session storage, and turn replay |
-| Evaluation | `eval/`: 20 scenarios, rule-based criteria, ablations, JSONL export, optional LLM judge |
-| MCP | `mcp/server.py`: the same 17 tools exposed to MCP clients in a separate process |
-
-For the coffee example, the agent finds the owner, reads the detected emotion,
-speaks, navigates to the coffee maker, and actuates it. Tool results return to the
-agent so it can choose subsequent steps. The UI animates planned paths and
-updates device progress; headless execution updates the simulated state directly.
-
-The offline `ReActPlanner` is deliberately deterministic and keyword-based.
-It is useful for reproducible demonstrations and ablations; it is not an LLM
-reasoning engine. Live agents choose tools through their model-driven loops.
-
-## Live models, camera, and voice
-
-Install the full dependency set when using these integrations:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-Copy `.env.example` to `.env` (`cp .env.example .env` on macOS/Linux,
-`Copy-Item .env.example .env` in PowerShell), then fill in the relevant keys.
-`.env` is ignored by Git.
-
-### Agent selection
-
-The agent factory selects the backend in this order:
-
-1. MockLLM when `HOMEMATE_USE_MOCK_LLM=1` or the UI's mock/offline flags apply.
-2. LangGraph when `HOMEMATE_USE_LANGGRAPH=1` and an Anthropic key is present.
-3. OpenAI when `OPENAI_API_KEY` is present and `ANTHROPIC_API_KEY` is empty.
-4. The standard Claude agent otherwise.
-
-If both API keys are set, Claude is selected unless mock or LangGraph selection
-applies. An OpenAI key can still be used for speech services. The UI and demo CLI
-have mock fallback handling when agent initialization fails; inspect the status
-or tool trace to confirm which backend actually ran.
-
-```bash
-# Live agent, injected emotion: isolates conversation from camera setup
-python -m homemate.main --mock-emotion
-
-# Live agent + webcam (camera index defaults to 0)
-python -m homemate.scripts.list_cameras
-python -m homemate.main --camera-index 0
-
-# Optional LangGraph loop: set HOMEMATE_USE_LANGGRAPH=1 in your environment
-# Requires langgraph and an Anthropic key
-python -m homemate.main --mock-emotion
-
-# Small Anthropic connectivity check (makes an API request)
-python -m homemate.scripts.live_check
-```
-
-The Claude loop streams speech text into the dialogue panel. The OpenAI,
-LangGraph, and mock agents return complete turns instead.
-
-### Emotion and speech
-
-Supported application emotion labels are `happy`, `sad`, `angry`, `surprised`,
-`neutral`, and `tired`. Press `w` to cycle mock, camera, and speech input modes.
-Emotion sensing is tied to the robot finding/being in the same room as the owner.
-
-- **Camera:** OpenCV captures frames and DeepFace classifies facial emotion.
-  The first real read may download model weights. The requirements constrain
-  OpenCV to `<5` because the code relies on bundled Haar cascade files.
-- **Voice input:** press `s` to start recording, then `s` again to stop and
-  transcribe using OpenAI Whisper (`whisper-1`). This requires an OpenAI key,
-  audio dependencies, microphone access, and network access.
-- **Speech emotion:** start with `--speech-emotion` to analyze recorded audio
-  with the optional Transformers/PyTorch classifier. It reuses the voice-input
-  recording; this is separate from speech transcription.
-- **Spoken output:** TTS prefers OpenAI `tts-1` when an OpenAI key is configured,
-  with platform speech fallback on macOS/Windows. Without a supported speech
-  backend it can remain silent.
-
-`--offline` controls the agent, emotion source, and owner movement. It does not
-disable separately configured speech services; an existing OpenAI key can still
-be used by TTS.
-
-## Pygame controls and demo options
-
-The blue robot and green owner move within the apartment. The sidebar offers
-dialogue, tool trace, memory, device state, and replay views.
-
-| Key | Action outside the text input field |
-| --- | --- |
-| `Enter` | Open input; press again to submit |
-| `1`–`6` | Inject happy, sad, angry, surprised, neutral, tired in mock mode |
-| `w` | Cycle emotion source |
-| `s` | Start/stop microphone recording |
-| `Tab` | Cycle sidebar panels |
-| `d` / `a` / `m` / `i` / `v` | Show dialogue / action trace / memory / devices / replay |
-| `PageUp` / `PageDown` | Scroll dialogue |
-| `p` | Toggle replay mode |
-| `[` / `]` | Previous/next replay turn |
-| `F5` / `F9` | Save/restore the default world snapshot |
-| `F2` | Send the replanning demonstration request |
-| `r` | Reset the scenario |
-| `c` | Clear persisted long-term memory |
-| `Esc` | Quit; while typing, cancel the input field |
-
-Useful launch options:
-
-```bash
-python -m homemate.main --help
-python -m homemate.main --offline --owner-room bedroom --emotion tired --seed 7
-python -m homemate.main --list-scripts
-python -m homemate.main --script wind_down --auto-run
-python -m homemate.main --replan-demo
-python -m homemate.main --fullscreen
-```
-
-`--replan-demo` uses mock cognition/emotion but lets the owner wander to exercise
-path tracking. `--freeze-owner` keeps the owner stationary independently of
-other mock settings.
-
-| Built-in script | Demonstration |
-| --- | --- |
-| `tired_coffee` | Find the tired owner and brew coffee |
-| `sad_talk` | Emotional check-in without device actuation |
-| `wind_down` | Dim bedroom lamp, play calm music, close bedroom curtains |
-| `multi_comfort` | Set thermostat, brew coffee, dim bedroom lamp |
-
-Scripts pin the seed, owner room, and emotion and force mock cognition/emotion
-with a stationary owner. Add `--auto-run` to submit the script's message on startup.
-
-## Devices and robot tools
-
-The default network contains **11 devices of 9 kinds**. The bathroom exists for
-navigation/search but has no registered IoT device in the current default world.
-
-| Device ID | Role |
-| --- | --- |
-| `curtain.living_room`, `curtain.bedroom` | Open/close curtains |
-| `lamp.living_room`, `lamp.bedroom` | Switch lighting and adjust brightness |
-| `toaster.kitchen` | Simulated toasting cycle |
-| `coffee.kitchen` | Simulated brewing cycle and cup count |
-| `thermostat.living_room` | Temperature control |
-| `tv.living_room` | TV state/channel control |
-| `speaker.bedroom` | Audio playback and volume |
-| `fan.bedroom` | Fan state/speed |
-| `lock.front_door` | Simulated door lock |
-
-Device actions and parameters are defined by each class in `world/iot.py`.
-`list_devices` reports available state/actions; `set_device` validates and applies
-an action through the shared skill layer.
-
-| Tool group | Tools |
-| --- | --- |
-| Navigation and search | `navigate_to_room`, `navigate_to_device`, `find_owner`, `look_around` |
-| Perception and dialogue | `read_emotion`, `speak` |
-| Device control | `list_devices`, `set_device` |
-| Coverage and exploration | `scan_room`, `clean_room`, `explore_frontier` |
-| Robot state and routing | `get_robot_state`, `plan_device_route`, `visit_devices` |
-| Task planning and delivery | `make_plan`, `pickup_item`, `deliver_item` |
-
-Coverage and cleaning operate on grid waypoints; delivery models item carrying
-in simulation. Occupancy/frontier mapping uses a simplified range-limited sensor
-model over the apartment. These features demonstrate planning and control, rather
-than physical sensing or manipulation.
-
-## Memory, snapshots, and session replay
-
-Long-term memory stores episodes and a profile summary under `data/memory/`.
-Relevant episodes can be retrieved into the agent prompt. When Chroma is
-installed it provides a persisted index; otherwise a standard-library hashed
-bag-of-words/cosine index is rebuilt from the stored episode log.
-
-Sessions are recorded by default under `data/sessions/`. A turn records the user
-message, before/after world states, tool trace, spoken output, and emotion.
-Replay steps through recorded turns/world states rather than rerunning LLM calls.
-
-```bash
-python -m homemate.main --list-sessions
-python -m homemate.main --replay-session SESSION_ID_OR_PATH
-python -m homemate.main --offline --session-title "Coffee demo"
-python -m homemate.main --offline --no-record
-python -m homemate.main --offline --load-snapshot data/scenarios/last_snapshot.json
-```
-
-`F5` writes the default snapshot to `data/scenarios/last_snapshot.json`; `F9`
-restores it. Runtime data under `data/` is ignored by Git. Use `--no-memory` in
-the headless CLI to avoid persistent memory, or `--reset-memory` to clear it
-before the run. In the UI, `c` clears memory.
-
-## Headless demos and evaluation
-
-### Single request
-
-```bash
-# macOS / Linux; no GUI or camera needed
-HOMEMATE_USE_MOCK_LLM=1 python -m homemate.demo_cli sad \
-  "Set the thermostat to 24 degrees, brew coffee, and dim the bedroom lamp" \
-  --owner-room bedroom --seed 7 --no-memory
-```
-
-In PowerShell, set `$env:HOMEMATE_USE_MOCK_LLM="1"` before invoking the same
-Python module. The CLI prints tool inputs/results, dialogue, and final robot room.
-Its emotion argument is injected through a mock detector even with a live agent.
-
-### Reproducible checks
-
-```bash
-python -m homemate.demo_runner
-python -m homemate.demo_runner --only tired_coffee --verbose --json out/demos.jsonl
-python -m homemate.robot
-python -m homemate.eval
-python -m pytest tests/ -q
-```
-
-The demo runner executes the four built-in scripts headlessly. The robot benchmark
-prints coverage costs, planner comparisons, multi-device route ordering, and
-owner-belief updates. Tests cover planning, IoT, memory, agents, sessions,
-snapshots, MCP, evaluation, and UI helpers.
-
-The evaluation suite contains 20 scenarios spanning individual device requests,
-multi-action routines, and emotional check-ins. Rule-based criteria determine
-pass/fail; optional judge scores provide an additional qualitative assessment.
-
-```bash
-python -m homemate.eval --no-planner
-python -m homemate.eval --no-memory
-python -m homemate.eval --no-emotion
-python -m homemate.eval --only s02_coffee_tired --verbose
-python -m homemate.eval --json out/eval_baseline.jsonl
-
-# Live Claude evaluation / qualitative judge: API calls required
-python -m homemate.eval --use-llm
-python -m homemate.eval --judge
-```
-
-`--no-planner` selects MockLLM's legacy keyword path. `--no-memory` disables the
-memory store. `--no-emotion` skips scenario emotion injection. `--tag` filters by
-scenario tag. The evaluation CLI's `--use-llm` path targets Claude; it does not
-follow the UI agent factory's OpenAI selection.
-
-Verified locally on 2026-10-24 with the checked-in code:
-
-| Offline check | Result |
-| --- | --- |
-| Baseline evaluation | 20/20 scenarios, 109/109 criteria; 5.95 average tool calls |
-| Built-in demo batch | 4/4 scripts; 28 total tool calls |
-| Robot benchmark | Completed successfully |
-
-These are deterministic mock/simulation results. They do not measure live-model
-reliability, real-world navigation, or emotion-recognition accuracy. LLM judge
-scores are additive and do not change the rule-based scenario pass/fail result.
-
-## MCP server
-
-With the optional `mcp` dependency installed:
-
-```bash
-python -m homemate.mcp.server
-```
-
-The server exposes the shared 17 tool schemas through a stdio MCP interface.
-Configure a client to launch `python -m homemate.mcp.server` with this repository
-as its working directory and the appropriate Python environment. The server
-runs its own simulated world in a separate process; it does not control an
-already-open Pygame window.
-
-## Configuration reference
-
-| Environment variable | Default / behavior |
-| --- | --- |
-| `ANTHROPIC_API_KEY` | Claude credential |
-| `OPENAI_API_KEY` | OpenAI agent credential; also used for Whisper and OpenAI TTS |
-| `HOMEMATE_MODEL` | Claude model, default `claude-sonnet-4-6` |
-| `HOMEMATE_OPENAI_MODEL` | OpenAI agent model, default `gpt-4o-mini` |
-| `HOMEMATE_TTS_VOICE` | OpenAI TTS voice, default `nova` |
-| `HOMEMATE_USE_MOCK_LLM` | `1` forces deterministic MockLLM |
-| `HOMEMATE_USE_MOCK_EMOTION` | `1` selects mock emotion |
-| `HOMEMATE_USE_LANGGRAPH` | `1` selects the optional graph agent when a Claude key is available |
-| `HOMEMATE_MEMORY_DIR` | Override `data/memory/` |
-| `HOMEMATE_SESSIONS_DIR` | Override `data/sessions/` |
-
-The default model names above are code defaults, not claims about service
-availability. `.env.example` contains the common credential/model settings;
-additional flags can be added to `.env` or exported in the shell.
-
-## Repository guide
-
-```text
-homemate/
-  main.py                 Pygame application and animation loop
-  config.py               Grid, colors, environment flags
-  ui_options.py           CLI parsing and demo launch options
-  ui_devices.py           Device-panel helpers
-  ui_trace.py             Tool-trace presentation
-  demo_cli.py             Headless single-turn demo
-  demo_scripts.py         Four reproducible demo definitions
-  demo_runner/            Batch script runner and JSONL output
-  cognition/              Claude, OpenAI, LangGraph, mocks, shared tool schemas
-  perception/             Facial and speech emotion detection
-  planning/               A*, costmaps, search policy, task decomposition
-  robot/                  Controller, belief, coverage, mapping, routing, tracking
-  action/                 Robot skills
-  world/                  Apartment, entities, simulated IoT
-  memory/                 Episodes, profile, semantic retrieval
-  session/                Session persistence and replay controller
-  world_snapshot.py       World-state serialization/restoration
-  stt.py / tts.py          Speech input/output
-  eval/                   Scenarios, criteria, runner, optional LLM judge
-  mcp/                    Standalone MCP tool server
-  scripts/                Camera listing, API check, screenshot/GIF generation
- tests/                    Automated regression tests
- requirements-minimal.txt Lightweight GUI/mock development dependencies
- requirements.txt         Full integrations and test dependencies
- .env.example             Credential/configuration template
-```
-
-### Extending the project
-
-- **Add a tool:** implement a method in `action/skills.py`, register its schema
-  and dispatch branch in `cognition/tools.py`, and add relevant tests. MCP reads
-  the shared schemas/dispatcher automatically.
-- **Add a device:** subclass `IoTDevice` in `world/iot.py`, implement actions,
-  register it in `IoTNetwork.default()`, and add UI rendering if needed.
-- **Add a mock task:** extend keyword routing/decomposition in `planning/react.py`
-  and the executor's step dispatch. Keep this path deterministic.
-- **Add an evaluation case:** update `eval/scenarios.py` and compose criteria
-  from `eval/criteria.py`; adjust the scenario-count assertion intentionally.
-- **Change memory:** preserve backward-compatible record loading and update the
-  searchable episode text if new fields should participate in retrieval.
-
-### Demo assets and troubleshooting
-
-Screenshot/GIF assets are generated locally rather than included in this checkout:
-
-```bash
-python -m homemate.scripts.snapshot
-python -m homemate.scripts.gif_demo
-```
-
-The scripts write under `docs/images/`; GIF generation also needs Pillow
-(`python -m pip install Pillow`). These are scripted illustrations, while the
-built-in demo runner is the headless check for agent-driven scenarios.
-
-- **No webcam emotion:** check camera permissions and enumerate cameras; use
-  `--camera-index` to choose the built-in camera instead of a Continuity Camera.
-  Use `--mock-emotion` to develop independently of DeepFace/model downloads.
-- **Dependency installation fails:** start with the minimal requirements and a
-  Python version supported by your platform's binary wheels. On Windows,
-  deeply nested TensorFlow files may require OS long-path support.
-- **No voice input:** check `OPENAI_API_KEY`, audio dependencies, and microphone
-  permission. The minimal install does not include voice dependencies.
-- **Unexpected mock behavior:** offline/script flags force MockLLM. Check the
-  actual backend/status, credentials, and initialization errors before evaluating
-  a live model.
+[交互、语音与模型配置](docs/interaction.md) · [无界面评测和测试记录](docs/results/README.md) · [源代码导航与扩展](docs/architecture.md#扩展项目)

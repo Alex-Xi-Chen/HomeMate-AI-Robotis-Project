@@ -1,0 +1,132 @@
+# 系统架构与控制接口
+
+[项目首页](../README.md) · [机械臂运行手册](manipulation/README.md) · [训练与视觉](embodied/README.md) · [实验记录](results/README.md)
+
+HomeMate 有两条任务入口。二维应用从对话开始，三维配送从固定的咖啡任务开始。二者共用设备状态、导航和技能分发接口。机械设计单独生成，修改 CAD 参数不会自动改写控制器。
+
+## 一杯咖啡如何送达
+
+```mermaid
+flowchart TD
+    A["Pygame · 文本或语音"] --> B["模拟代理 / Claude / OpenAI"]
+    B --> C["技能分发 dispatch_tool"]
+    D["三维配送任务 run_episode"] --> C
+    C --> E["代价地图与 A* 路线"]
+    E --> F["Drive · 比例控制或 PPO"]
+    F --> G["MuJoCo 差速底盘"]
+    G -->|里程计与测距| F
+    G -->|抵达厨房| H["模拟冲煮与 RGB 拍照"]
+    H --> I{"CLIP 确认为杯子？"}
+    I -->|否| J["取消取杯并记录原因"]
+    I -->|是，启用机械臂| K["MoveIt 2 · KDL 与 RRTConnect"]
+    K --> L["ROS 2 轨迹与 MuJoCo 双指接触"]
+    L --> M["收臂运输，监测夹持与倾角"]
+    M --> N["放下、松开、撤臂并验收"]
+    I -->|是，轻量模式| O["库存状态模拟交接"]
+```
+
+图中三维分支需要向技能层注入底盘或机械臂对象。默认二维应用在网格中执行任务并播放路径动画。运行 `python -m homemate.embodied --arm` 才会创建 MoveIt 规划器及带接触的物理场景。
+
+## 模块选择与边界
+
+| 模块 | 实现与取舍 | 源码 |
+| --- | --- | --- |
+| 家庭环境 | 24 × 16 网格，四个房间，门口显式可通行。二维和三维共用房间、设备及目标位置定义 | [公寓](../homemate/world/apartment.py) · [设备](../homemate/world/iot.py) |
+| 任务选择 | MockLLM 和关键词分解器便于重复评测。Claude、OpenAI 和 LangGraph 可按工具反馈继续规划 | [对话](../homemate/cognition/) · [任务分解](../homemate/planning/react.py) |
+| 技能层 | `dispatch_tool` 统一接收工具参数。`Skills` 先确认设备可达，机械臂动作抛错时保留失败状态 | [分发](../homemate/cognition/tools.py) · [技能](../homemate/action/skills.py) |
+| 环境探索 | 维护主人所在房间的概率，支持覆盖、前沿探索、多设备路线选择和移动目标跟踪。使用简化网格传感器 | [机器人控制](../homemate/robot/) |
+| 全局规划 | 代价地图 A* 在已知拓扑中规划可走路线，保留拐点与停靠点，避免直穿墙角 | [代价地图](../homemate/planning/costmap.py) |
+| 局部跟踪 | 固定比例控制器提供基线，PPO 使用相对目标信息选速度。两者共享测距、超时和停靠验收 | [Drive](../homemate/control/drive.py) · [PPO](../homemate/embodied/policy.py) |
+| 视觉 | 224 × 224 RGB 输入，CLIP 匹配三条英文描述。选用量化 ONNX，推理只依赖本地 CPU | [视觉](../homemate/embodied/vision.py) · [权重文件校验](../homemate/embodied/fetch.py) |
+| 机械臂 | 统一六轴顺序、关节轴向和连杆长度，生成 URDF、SRDF，降低规划和仿真之间的几何偏差 | [运动学模型](../homemate/manipulation/model.py) · [物理场景](../homemate/manipulation/scene.py) |
+| 轨迹 | KDL 解逆运动学，OMPL RRTConnect 在停稳的底盘坐标系中规划。MoveIt 校验起终点及轨迹并做时间参数化 | [规划器](../homemate/manipulation/planner.py) |
+| 接触验证 | 位置电机跟踪插值目标，读取双指法向力、杯子位姿和桌面支撑力。失败时停止任务 | [轨迹](../homemate/manipulation/trajectory.py) · [验收](../homemate/manipulation/servo.py) |
+| 机械工程 | CadQuery 参数化实体与装配，Open CASCADE 消隐投影与布尔干涉检查，ReportLab 与 openpyxl 导出计算书及工作簿 | [Rev B 源码](../homemate/cad/revb/) · [选型依据](cad/revb/README.md) |
+
+## 为什么分别使用 A*、PPO 和 CLIP
+
+- **路线**由 A* 求解。PPO 只看到当前拐点的相对距离与方位误差。三个输入为截断的归一化距离、方位差除以 π、`tanh(20 × 方位差)`。后者能区分接近对齐时的小角度变化。
+- **车速**由两层各 32 个单元的策略网络决定。以最大输出对应的动作执行，候选包括直行、左右原地转向和左右弧线。训练需要 PyTorch，推理加载仓库中的 [NumPy 权重](../homemate/embodied/waypoint.npz) 即可。
+- **是否允许抓取**由相机帧决定。只有“杯子”得分第一且达到 0.80 才能继续。模拟咖啡机报告就绪后，图像仍可能只有苹果或空桌。模型无法由此推断任意物体的三维位置、材质或可抓取区域。
+- **抓取姿态**取自已标定场景。机器人停靠后再规划手臂运动，运输时监测夹持。桌面遮挡、不同形状杯子、传感器噪声和未知地图需要独立实验。
+
+## 底盘驱动协议
+
+`MobileBase` 把任务代码与具体执行环境隔开。位置和距离用米，时间用秒，角度用弧度。地图每格 0.60 m，网格坐标 `(i, j)` 对应 `(0.60i, −0.60j)`。零航向朝东，正角度逆时针。
+
+| 方法 | 驱动职责 |
+| --- | --- |
+| `observe()` | 返回新鲜的 `Feedback(time_s, x, y, yaw, front_m)` |
+| `step(Velocity(linear, angular))` | 应用一次指令并返回下一帧测量。MuJoCo 每次推进 25 个 2 ms 物理步 |
+| `stop()` | 下发零速度。到达、超时、异常或中断时由 `Drive.follow` 调用 |
+
+前进速度不超过 0.35 m/s，转向速度不超过 ±1.4 rad/s。前方 ±30° 扇区取 13 条射线，距底盘中心 0.30 m 内触发停车，制动仍需距离。时间戳停滞、传感器更新间隔过大、起点不符或超时都会结束行驶。到达判定要求实测位置距目标不超过 0.035 m。
+
+安装 [底盘依赖](../requirements-control.txt) 后，可在仓库根目录运行以下程序。
+
+```python
+from homemate.control import Drive
+from homemate.control.mujoco_base import MujocoBase
+from homemate.planning.costmap import astar_costmap
+from homemate.world.apartment import Apartment
+
+home = Apartment()
+start = home.room("living_room").center
+route = astar_costmap(home, start, home.room("kitchen").center)
+result = Drive(MujocoBase(home, start)).follow(route.path)
+print(result.status, result.last.tile, result.error_m)
+```
+
+```bash
+python -m homemate.control --trace runs/coffee.jsonl
+python -m homemate.control --device lamp.bedroom
+python -m homemate.control --block-door
+```
+
+第二条只停靠卧室灯。第三条在地图未标记的厨房门口加障碍，预期得到 `blocked`、最后一条零速度指令和退出码 1。有图形桌面时可添加 `--view` 查看 MuJoCo 窗口，按 Esc 退出。
+
+## ROS 2 与外部设备
+
+原生 ROS 2 模式在同一进程启动两个节点，话题位于独立的 `/homemate_sim_<随机标识>/` 命名空间。每条底盘指令对应 50 ms 仿真时间。里程计与测距按时间戳配对，20 Hz 是仿真频率。
+
+| 相对话题 | 消息类型 | 用途 |
+| --- | --- | --- |
+| `cmd_vel` | `geometry_msgs/msg/Twist` | 控制端发送底盘速度 |
+| `odom` | `nav_msgs/msg/Odometry` | 返回底盘位姿 |
+| `scan` | `sensor_msgs/msg/LaserScan` | 返回测距 |
+| `camera/image_raw` | `sensor_msgs/msg/Image` | 取杯前按需回传 RGB8 图像 |
+| `arm/joint_trajectory` | `trajectory_msgs/msg/JointTrajectory` | 六关节轨迹或夹爪开合目标 |
+| `joint_states` | `sensor_msgs/msg/JointState` | 按请求回传六轴与两指的实测位置 |
+
+机械臂模式使用 MoveItPy 规划，MuJoCo 端控制器接收轨迹。尚未通过外部 `FollowJointTrajectory` 动作服务器驱动实机。
+
+[rosbridge 适配器](../homemate/control/rosbridge.py) 另提供 WebSocket 接口。下面的命令只读取一组里程计和测距，不发布速度命令。
+
+```bash
+python -m homemate.control --rosbridge ws://127.0.0.1:9090
+```
+
+默认话题为 `/odom`、`/scan`、`/cmd_vel`。只有 Python 显式允许 `allow_motion=True` 才发布速度。适配器假定雷达位于底盘中心并向前对齐，消息时间戳和本地时钟相差不超过 350 ms，不执行 TF 变换。实际硬件接入前需验证坐标、足迹、独立急停、驱动端超时与实际制动距离。通信中断时最后一条停车命令可能无法抵达。
+
+## 机械版与物理仿真如何对应
+
+| 属性 | MuJoCo 配送实验 | CAD Rev B |
+| --- | --- | --- |
+| 用途 | 验证导航、轨迹和接触 | 评审装配、接口、支承与公差 |
+| 共用几何 | 肩高 394 mm，大臂 340 mm，前臂 320 mm，工具偏移 152 mm | 沿用上述轴距与工具参数 |
+| 杯子 | 160 g 自由刚体，液面为显示效果 | 杯体 160 g 加 240 g 内容物，用于载荷计算 |
+| 抓取机构 | 双指直线位置执行器及简化碰撞体 | 两套微电机、丝杠与导杆，预计从 126 mm 合到 84 mm 需 6.31 s |
+| 承载与运动 | 仿真肩轴上限 32 N·m，使用重力补偿 | 近水平伸臂算例约 36.69 N·m，需重新建立质量、惯量和运动限制 |
+
+Rev B 中采购伺服按外形、轴承接口和法兰表达。机械设计中发现腕部内折自碰，评审窗口仅在 CAD 生成器中生效。见[样机限制及原厂目录](cad/revb/README.md#样机限制)。
+
+## 扩展项目
+
+| 目标 | 建议入口 |
+| --- | --- |
+| 新增工具 | 在 [skills.py](../homemate/action/skills.py) 实现方法，向 [tools.py](../homemate/cognition/tools.py) 增加定义和分发分支。MCP 复用同一套定义 |
+| 新增设备 | 继承 [IoTDevice](../homemate/world/iot.py)，在 `IoTNetwork.default()` 注册动作和状态，补齐 UI 及测试 |
+| 新增离线任务 | 扩展 [关键词任务分解](../homemate/planning/react.py) 和对应执行器 |
+| 新增评测 | 在 [scenarios.py](../homemate/eval/scenarios.py) 组合 [criteria.py](../homemate/eval/criteria.py) 中的规则，更新覆盖测试 |
+| 调整记忆 | 维护 [记录格式](../homemate/memory/store.py) 的向后兼容性，并同步更新 [可检索文本](../homemate/memory/retrieval.py) |
+| 更换底盘或夹爪 | 实现 [MobileBase](../homemate/control/drive.py) 或 [CupHandler](../homemate/manipulation/__init__.py)，通过反馈测试后接入 `Skills` |

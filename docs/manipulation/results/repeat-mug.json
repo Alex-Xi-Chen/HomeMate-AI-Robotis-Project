@@ -1,0 +1,149 @@
+{
+  "ok": true,
+  "tile": [
+    4,
+    3
+  ],
+  "events": [
+    {
+      "tool": "navigate_to_device",
+      "output": {
+        "ok": true,
+        "path_cost": 13,
+        "tile_steps": 10,
+        "turn_count": 1,
+        "planner": "costmap_astar",
+        "goal": [
+          14,
+          4
+        ],
+        "drive": {
+          "status": "arrived",
+          "last": {
+            "time_s": 19.25,
+            "x": 8.400581579943388,
+            "y": -2.396729508115638,
+            "yaw": -1.6580105480236562,
+            "front_m": 0.37416136264801025
+          },
+          "steps": 377,
+          "elapsed_s": 19.05,
+          "travelled_m": 6.006951917867154,
+          "error_m": 0.0033217995719530473
+        },
+        "tiles_traveled": 10,
+        "device_id": "coffee.kitchen",
+        "dock_tile": [
+          14,
+          4
+        ],
+        "device_tile": [
+          14,
+          6
+        ],
+        "in_interaction_range": true
+      }
+    },
+    {
+      "tool": "set_device",
+      "output": {
+        "ok": true,
+        "state": {
+          "brewing": true,
+          "cups": 0,
+          "progress": 0.0
+        }
+      }
+    },
+    {
+      "tool": "inspect_cup",
+      "output": {
+        "ok": true,
+        "label": "mug",
+        "scores": {
+          "mug": 0.9972201585769653,
+          "apple": 0.000720793497748673,
+          "empty": 0.0020591423381119967
+        },
+        "threshold": 0.8
+      }
+    },
+    {
+      "tool": "pickup_item",
+      "output": {
+        "ok": true,
+        "picked_up": "coffee",
+        "inventory": [
+          "coffee"
+        ]
+      }
+    },
+    {
+      "tool": "deliver_item",
+      "output": {
+        "ok": true,
+        "delivered": [
+          "coffee"
+        ],
+        "message": "Placed the cup on the delivery table near the owner."
+      }
+    }
+  ],
+  "last_drive": {
+    "status": "arrived",
+    "last": {
+      "time_s": 58.95,
+      "x": 2.412602721744698,
+      "y": -1.8009087571272913,
+      "yaw": 3.078868226475443,
+      "front_m": 2.113044023513794
+    },
+    "steps": 38,
+    "elapsed_s": 2.1000000000000014,
+    "travelled_m": 0.6001415700900897,
+    "error_m": 0.012635443596909726
+  },
+  "manipulation": {
+    "carry_samples": 481,
+    "placed": true,
+    "lift_m": 0.13915544044940742,
+    "min_pad_force_n": 12.34891951535165,
+    "max_tilt_deg": 0.47120961511136883,
+    "placement": {
+      "error_m": 0.00012650114215893518,
+      "tilt_deg": 0.01409075825212416,
+      "speed_m_s": 0.00010645703376964237,
+      "support_n": 1.5695469102296502,
+      "position": [
+        2.4000223973498684,
+        -2.309875497398877,
+        0.4349567985502069
+      ]
+    },
+    "plans": 9
+  },
+  "ros2_messages": {
+    "cmd_vel": 1446,
+    "odom": 1447,
+    "scan": 1447,
+    "camera/image_raw": 1,
+    "arm/joint_trajectory": 11,
+    "joint_states": 20
+  },
+  "scene": "mug",
+  "controller": "ppo",
+  "transport": "ros2",
+  "inspection": {
+    "ok": true,
+    "label": "mug",
+    "scores": {
+      "mug": 0.9972201585769653,
+      "apple": 0.000720793497748673,
+      "empty": 0.0020591423381119967
+    },
+    "threshold": 0.8
+  },
+  "inventory": [],
+  "elapsed_s": 72.5,
+  "status": "delivered"
+}

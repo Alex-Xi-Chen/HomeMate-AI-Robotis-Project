@@ -1,0 +1,62 @@
+﻿HomeMate Rev B   /   样机设计   /   几何回读和抽样测试记录
+
+CadQuery 2.8.0 + Open CASCADE 7.9   /   体积交叠阈值 0.0001 mm³
+65 individual masters validated
+HM-B-Home: 246 verified solids
+HM-B-Lift: 248 verified solids
+HM-B-Wheel: 34 verified solids
+HM-B-Hand: 40 verified solids
+HM-B-Section: 20 verified solids
+HM-B01-Deck: 1688 entities, 7 dimensions verified
+HM-B02-Wheel: 859 entities, 8 dimensions verified
+HM-B03-Shaft: 467 entities, 11 dimensions verified
+HM-B04-Links: 164 entities, 6 dimensions verified
+HM-B05-Flanges: 199 entities, 4 dimensions verified
+HM-B06-Hand: 498 entities, 5 dimensions verified
+REACH clear
+TILT clear
+t=0.10 clear
+t=0.20 clear
+t=0.30 clear
+t=0.40 clear
+t=0.50 clear
+t=0.60 clear
+t=0.70 clear
+t=0.80 clear
+t=0.90 clear
+gap 52 clear
+gap 84 clear
+gap 105 clear
+gap 126 clear
+gap 132 clear
+
+FreeCAD 1.0.0   /   STEP 实体数、几何有效性和实际包围盒，单位 mm
+HM-B-Home.step 246 True BoundBox (-197, -197, 0, 291, 197, 795)
+HM-B-Lift.step 248 True BoundBox (-197, -197, 0, 599.257, 197, 770)
+HM-B-Section.step 20 True BoundBox (-70, -70, 13.9, 4.28626e-15, 70, 173)
+HM-B-Hand.step 40 True BoundBox (-87, -33, -184, 87, 33, -38)
+HM-B-Wheel.step 34 True BoundBox (-70, -70, 13.9, 70, 70, 173)
+
+LibreCAD libdxfrw   /   DWG 图元和测量值复核
+HM-B01-Deck.dwg 4 1688 1688 Counter({'LINE': 1605, 'TEXT': 36, 'CIRCLE': 28, 'ARC': 12, 'DIMENSION': 7})
+[394.0, 394.0, 342.0, 342.0, 121.0, 283.5, 308.0]
+HM-B02-Wheel.dwg 4 859 859 Counter({'LINE': 783, 'TEXT': 35, 'CIRCLE': 25, 'ARC': 8, 'DIMENSION': 8})
+[38.0, 140.0, 159.1, 60.0, 71.0, 52.0, 57.0, 62.0]
+HM-B03-Shaft.dwg 4 467 467 Counter({'LINE': 407, 'TEXT': 35, 'CIRCLE': 14, 'DIMENSION': 11})
+[49.0, 24.0, 46.0, 36.0, 31.0, 28.0, 41.0, 21.0, 36.0, 60.0, 31.0]
+HM-B04-Links.dwg 4 164 164 Counter({'LINE': 82, 'CIRCLE': 46, 'TEXT': 27, 'DIMENSION': 6, 'ARC': 3})
+[340.0, 70.0, 102.0, 48.0, 220.0, 70.0]
+HM-B05-Flanges.dwg 4 199 199 Counter({'CIRCLE': 87, 'LINE': 45, 'TEXT': 35, 'ARC': 28, 'DIMENSION': 4})
+[52.5, 59.0, 41.0, 33.5]
+HM-B06-Hand.dwg 4 498 498 Counter({'LINE': 453, 'TEXT': 35, 'DIMENSION': 5, 'CIRCLE': 5})
+[174.0, 146.0, 84.0, 60.0, 47.0]
+
+CAD 测试
+............                                                             [100%]
+12 passed in 23.03s
+
+边界样例   /   J2 -1.2、J3 +1.5、J1 = J4 = J6 = 0，开口 84 mm
+J5 rad、所查两组最近距离 mm、模型编号  0.2 8.025885065601237 ('G02', 'D11F')
+J5 rad、所查两组最近距离 mm、模型编号  0.4 0.0 ('G02', 'D11G')
+J5 +1.271 rad 时发生明显自碰。Rev B CAD 暂限于 -1.90 至 +0.20 rad。
+抽样结果未覆盖所有关节角组合，以及真实间隙、材料变形、制造误差、电缆和接头。

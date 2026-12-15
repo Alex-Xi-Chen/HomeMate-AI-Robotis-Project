@@ -1,0 +1,2 @@
+# Preserve exported CAD geometry byte-for-byte without treating it as source code.
+docs/cad/**/*.step binary linguist-generated=true

@@ -49,6 +49,7 @@ from .perception.emotion import (  # noqa: E402
     DeepFaceEmotionDetector, EmotionDetector, MockEmotionDetector,
 )
 from .perception.speech_emotion import SpeechEmotionDetector  # noqa: E402
+from .robot.kinematics import device_tile  # noqa: E402
 from .session import ReplayController, SessionStore, TurnRecord  # noqa: E402
 from .ui_options import MainOptions, parse_main_args  # noqa: E402
 from .ui_devices import format_device_summary, group_devices_by_room  # noqa: E402
@@ -878,18 +879,6 @@ class App:
         own_lbl = self.font_sm.render("OWNER", True, config.PALETTE.good)
         self.screen.blit(own_lbl, (ox * T + 2, oy * T + offset_y - 14))
 
-    DEVICE_SLOTS = {
-        "curtain":      (1, 1),
-        "lamp":         (-1, 1),
-        "thermostat":   (1, 2),
-        "tv":           (-2, 2),
-        "toaster":      (-1, -1),
-        "coffee_maker": (1, -1),
-        "speaker":      (-1, -2),
-        "fan":          (1, -2),
-        "door_lock":    (-1, 1),
-    }
-
     def _draw_progress_bar(self, x: int, y: int, w: int, h: int,
                            progress: float, fill: tuple[int, int, int]) -> None:
         progress = max(0.0, min(1.0, progress))
@@ -901,12 +890,7 @@ class App:
 
     def _draw_device(self, dev, offset_y: int) -> None:
         T = config.TILE_PX
-        room = self.apt.room(dev.room)
-        dx, dy = self.DEVICE_SLOTS.get(dev.kind, (1, 1))
-        x = room.x1 + dx if dx < 0 else room.x0 + dx
-        y = room.y1 + dy if dy < 0 else room.y0 + dy
-        x = max(room.x0, min(room.x1, x))
-        y = max(room.y0, min(room.y1, y))
+        x, y = device_tile(self.apt, dev)
         cx, cy = x * T + T // 2, y * T + offset_y + T // 2
         tile_x, tile_y = x * T, y * T + offset_y
         progress = float(dev.state.get("progress", 0.0))
@@ -1003,7 +987,10 @@ class App:
         else:
             tag = dev.kind[:4]
         lbl = self.font_sm.render(tag, True, config.PALETTE.text)
-        self.screen.blit(lbl, (tile_x + 2, tile_y + T - 14))
+        # Keep device names legible over light icons and progress bars.
+        label_rect = lbl.get_rect(midtop=(cx, tile_y + T - 4))
+        pygame.draw.rect(self.screen, (32, 32, 38), label_rect.inflate(4, 0), border_radius=3)
+        self.screen.blit(lbl, label_rect)
 
     def _draw_topbar(self) -> None:
         pygame.draw.rect(self.screen, (32, 32, 38),
@@ -1077,11 +1064,11 @@ class App:
             self.screen.blit(rec_surf, (x0 + 12, y))
         else:
             stt_hint = "S: voice input" if self.stt.available else ""
-            line = f"Enter: type  |  {stt_hint}  |  Esc: quit"
+            line = "  |  ".join(filter(None, ("Enter: type", stt_hint, "Esc: quit")))
             self.screen.blit(self.font_sm.render(line, True, config.PALETTE.text_dim), (x0 + 12, y))
         y += 16
         self.screen.blit(self.font_sm.render(
-            "r: reset  |  1-6: emotion  |  a/m/i: more panels",
+            "R: reset  |  1-6: emotion  |  Tab: panels",
             True, config.PALETTE.text_dim), (x0 + 12, y))
 
     def _draw_sidebar_tabs(self, x0: int, y0: int, w: int) -> None:

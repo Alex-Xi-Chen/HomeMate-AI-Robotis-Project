@@ -12,6 +12,7 @@ from __future__ import annotations
 from typing import Any
 
 from ..action.skills import Skills
+from ..manipulation import ManipulationError
 
 
 TOOL_SCHEMAS: list[dict[str, Any]] = [
@@ -274,6 +275,8 @@ def dispatch_tool(skills: Skills, name: str, tool_input: dict[str, Any]) -> dict
             kwargs = tool_input.get("kwargs") or {}
             return skills.set_device(tool_input["device_id"], tool_input["action"], **kwargs)
         return {"ok": False, "error": f"unknown tool {name!r}"}
+    except ManipulationError as e:
+        return {"ok": False, "error": str(e)}
     except KeyError as e:
         return {"ok": False, "error": f"missing argument: {e.args[0]}"}
     except Exception as e:  # pragma: no cover — defensive

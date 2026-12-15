@@ -1,0 +1,5 @@
+# Optional engineering drawings. Use a separate Python 3.12 environment.
+cadquery==2.8.0
+ezdxf==1.4.5
+reportlab==5.1.3
+openpyxl==3.1.5

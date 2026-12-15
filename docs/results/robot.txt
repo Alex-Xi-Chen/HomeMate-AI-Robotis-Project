@@ -1,0 +1,31 @@
+HomeMate robot bench — coverage + belief + costmap + routing
+
+Robot: (11, 2)  Owner: (6, 11)
+
+Room           Walkable  Waypoints  SweepCost
+----------------------------------------------
+living_room          77         42         87
+kitchen              70         35         67
+bedroom              66         36         86
+bathroom             60         30         72
+
+Planner comparison living_room -> kitchen:
+  plain A* steps:    8
+  plain turns:       1
+  costmap steps:     8
+  costmap turns:     1
+  costmap total:     11
+  planner:           costmap_astar
+
+Multi-device route (coffee + lamp + thermostat):
+  order: thermostat.living_room -> coffee.kitchen -> lamp.bedroom
+  est. cost: 55  method: nn_2opt
+
+Belief demo (observe bedroom: owner seen):
+  P(bedroom) = 0.920
+  P(living_room) = 0.027
+  P(kitchen) = 0.027
+  P(bathroom) = 0.027
+
+Merged search order from living_room:
+  bedroom -> kitchen -> bathroom

@@ -1,0 +1,57 @@
+{
+  "ok": false,
+  "tile": [
+    11,
+    3
+  ],
+  "events": [
+    {
+      "tool": "navigate_to_device",
+      "output": {
+        "ok": false,
+        "error": "blocked",
+        "drive": {
+          "status": "blocked",
+          "last": {
+            "time_s": 11.1,
+            "x": 6.718133778440466,
+            "y": -1.7996470748293183,
+            "yaw": 9.299254323641488e-05,
+            "front_m": 0.2723310887813568
+          },
+          "steps": 214,
+          "elapsed_s": 10.9,
+          "travelled_m": 3.718191546703726,
+          "error_m": 1.7858044747351092
+        }
+      }
+    }
+  ],
+  "last_drive": {
+    "status": "blocked",
+    "last": {
+      "time_s": 11.1,
+      "x": 6.718133778440466,
+      "y": -1.7996470748293183,
+      "yaw": 9.299254323641488e-05,
+      "front_m": 0.2723310887813568
+    },
+    "steps": 214,
+    "elapsed_s": 10.9,
+    "travelled_m": 3.718191546703726,
+    "error_m": 1.7858044747351092
+  },
+  "ros2_messages": {
+    "cmd_vel": 218,
+    "odom": 219,
+    "scan": 219,
+    "camera/image_raw": 0
+  },
+  "scene": "blocked",
+  "controller": "ppo",
+  "transport": "ros2",
+  "inspection": null,
+  "inventory": [],
+  "elapsed_s": 11.1,
+  "status": "blocked"
+}

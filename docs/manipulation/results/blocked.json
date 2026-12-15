@@ -1,0 +1,64 @@
+{
+  "ok": false,
+  "tile": [
+    11,
+    3
+  ],
+  "events": [
+    {
+      "tool": "navigate_to_device",
+      "output": {
+        "ok": false,
+        "error": "blocked",
+        "drive": {
+          "status": "blocked",
+          "last": {
+            "time_s": 11.1,
+            "x": 6.717098975092878,
+            "y": -1.799480215413391,
+            "yaw": 0.00019111447606744332,
+            "front_m": 0.2726500928401947
+          },
+          "steps": 214,
+          "elapsed_s": 10.9,
+          "travelled_m": 3.7169702142687817,
+          "error_m": 1.786835155047435
+        }
+      }
+    }
+  ],
+  "last_drive": {
+    "status": "blocked",
+    "last": {
+      "time_s": 11.1,
+      "x": 6.717098975092878,
+      "y": -1.799480215413391,
+      "yaw": 0.00019111447606744332,
+      "front_m": 0.2726500928401947
+    },
+    "steps": 214,
+    "elapsed_s": 10.9,
+    "travelled_m": 3.7169702142687817,
+    "error_m": 1.786835155047435
+  },
+  "manipulation": {
+    "carry_samples": 0,
+    "placed": false,
+    "plans": 0
+  },
+  "ros2_messages": {
+    "cmd_vel": 218,
+    "odom": 219,
+    "scan": 219,
+    "camera/image_raw": 0,
+    "arm/joint_trajectory": 0,
+    "joint_states": 0
+  },
+  "scene": "blocked",
+  "controller": "ppo",
+  "transport": "ros2",
+  "inspection": null,
+  "inventory": [],
+  "elapsed_s": 11.1,
+  "status": "blocked"
+}
