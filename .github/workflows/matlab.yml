@@ -1,0 +1,36 @@
+name: HomeMate MATLAB and Simulink
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "matlab/**/*.m"
+      - "matlab/**/*.csv"
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      ROS_DOMAIN_ID: "72"
+      ROS_LOCALHOST_ONLY: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: matlab-actions/setup-matlab@v2
+        with:
+          release: R2025b
+          products: Simulink ROS_Toolbox
+      - uses: matlab-actions/run-command@v2
+        with:
+          command: addpath('matlab'); hm_native('runs/matlab')
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: homemate-native
+          path: runs/matlab/
+          if-no-files-found: error
