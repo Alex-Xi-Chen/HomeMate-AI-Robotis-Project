@@ -58,7 +58,8 @@ class PointNet2(nn.Module):
             nn.Linear(48, 3),
         )
 
-    def forward(self, points):
+    def features(self, points):
+        """Return normalized centroids, local descriptors and the global feature."""
         if (
             points.ndim != 3
             or points.shape[1:] != (256, 3)
@@ -74,7 +75,10 @@ class PointNet2(nn.Module):
         pooled = f3.squeeze(-1)
         if self.skip is not None:
             pooled = pooled + self.skip(f1.amax(-1))
-        return self.head(pooled)
+        return xyz2, f2, pooled
+
+    def forward(self, points):
+        return self.head(self.features(points)[2])
 
 
 def load_model(variant="msg", folder=WEIGHTS):

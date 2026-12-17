@@ -1,0 +1,11 @@
+{
+  "test_correct": {
+    "test": 160,
+    "without_rgb": 120,
+    "without_xyz": 158,
+    "bypass_attention": 160
+  },
+  "reproduced_decisions": 110,
+  "attention_summaries_checked": 76,
+  "different_decisions_if_bypassing_attention": []
+}

@@ -127,30 +127,18 @@ def validate(folder, expected=None):
         )
         check(
             all(
-                v["mode"] == "fusion"
+                v["mode"] in ("fusion", "cross")
                 and v["cloud_points"] > 0
                 and (folder / v["scan"]).is_file()
                 for v in views
             ),
             "pointcloud",
         )
+        from ..cross.protocol import valid_observation
+
         check(
-            all(
-                sum(c["accepted"] for c in v["instances"]) == 1
-                and any(
-                    c["pose"] == v["pose"]
-                    and c["accepted"]
-                    and c["white_fraction"] >= 0.60
-                    and c["pose"]["yaw_rad"] is not None
-                    and math.isclose(
-                        math.sqrt(c["pointnet"]["mug"] * c["clip"]["mug"]),
-                        v["scores"]["mug"],
-                    )
-                    for c in v["instances"]
-                )
-                for v in views
-                if v["event"] == "seen"
-            ),
+            len({v["mode"] for v in views}) <= 1
+            and all(valid_observation(v) for v in views),
             "fusion_decision",
         )
         if data["fixture"]["clutter"]:

@@ -19,3 +19,6 @@ hardware/**/firmware/release/*.bin binary linguist-generated=true
 docs/rgbd/*.zip binary linguist-generated=true
 docs/rgbd/**/*.npz binary linguist-generated=true
 homemate/rgbd/weights/*.npz binary
+docs/cross/*.zip binary linguist-generated=true
+docs/cross/*.npz binary linguist-generated=true
+homemate/cross/*.npz binary

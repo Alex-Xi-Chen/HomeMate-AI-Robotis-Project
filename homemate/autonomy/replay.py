@@ -142,7 +142,7 @@ def minimap(draw, row, route):
     )
 
 
-def compose(rgb, row, event, route, pick, photo, last, *, fusion=False):
+def compose(rgb, row, event, route, pick, photo, last, *, fusion=False, cross=False):
     title, caption = describe(row, event, pick, last)
     if fusion and pick and row["phase"] == "approach" and not pick["injected_offset_m"]:
         caption = f"按新点云调整夹爪至 {pick['gap_mm']:.1f} mm，手腕偏转 {math.degrees(pick['yaw_rad']):+.1f}°"
@@ -157,7 +157,9 @@ def compose(rgb, row, event, route, pick, photo, last, *, fusion=False):
     label(
         1254,
         38,
-        "RGB-D   /   CLIP   +   PointNet++   /   MoveIt 2"
+        "CLIP  ×  PointNet++   /   Cross-Attention Transformer"
+        if cross
+        else "RGB-D   /   CLIP   +   PointNet++   /   MoveIt 2"
         if fusion
         else "ReAct    +    CLIP    +    ROS 2    +    MoveIt 2",
         19,
@@ -212,13 +214,17 @@ def compose(rgb, row, event, route, pick, photo, last, *, fusion=False):
     return out
 
 
-def render(folder, video, stills):
+def render(folder, video, stills, *, comparison=None):
     import mujoco as mj
 
     report = json.loads((folder / "result.json").read_text())
     if not report["delivered"] or not validate(folder)["passed"]:
         raise ValueError("Expected a validated delivery")
-    fusion = report["perception"][0].get("mode") == "fusion"
+    mode = report["perception"][0].get("mode")
+    cross = mode == "cross"
+    fusion = cross or mode == "fusion"
+    if comparison and not cross:
+        raise ValueError("A cross-attention comparison needs a cross-attention episode")
     home = Apartment()
     case = Scenario(**report["fixture"])
     sim = ManipulatorBase(
@@ -265,9 +271,14 @@ def render(folder, video, stills):
             for phase, records in groupby(group, key=lambda row: row["phase"]):
                 group_rows = list(records)
                 if fusion and phase == "inspect":
-                    from ..rgbd.panels import SensorPanel
+                    if cross:
+                        from ..cross.panels import CrossPanel
 
-                    panel = SensorPanel(folder, group_rows[0], event)
+                        panel = CrossPanel(folder, group_rows[0], event)
+                    else:
+                        from ..rgbd.panels import SensorPanel
+
+                        panel = SensorPanel(folder, group_rows[0], event)
                     if stills:
                         panel.frame(0.07).save(stills / f"{step:02d}-{phase}.png")
                     if video:
@@ -320,6 +331,7 @@ def render(folder, video, stills):
                         photo,
                         last,
                         fusion=fusion,
+                        cross=cross,
                     )
                     if stills and index == still:
                         frame.save(stills / f"{step:02d}-{phase}.png")
@@ -327,6 +339,16 @@ def render(folder, video, stills):
                         pixels = frame.tobytes()
                         for _ in range(HOLD.get(phase, 1) if last else 1):
                             pipe.stdin.write(pixels)
+        if comparison:
+            from ..cross.panels import comparison as scoreboard
+
+            end = scoreboard(comparison)
+            if stills:
+                end.save(stills / "comparison.png")
+            if video:
+                pixels = end.tobytes()
+                for _ in range(110):
+                    pipe.stdin.write(pixels)
     if video and encoder.returncode:
         raise RuntimeError("ffmpeg failed")
 
@@ -338,10 +360,20 @@ if __name__ == "__main__":
         "--out", type=Path, default=Path("runs/autonomy/HomeMate-autonomy.mp4")
     )
     parser.add_argument("--stills", type=Path)
+    parser.add_argument(
+        "--comparison",
+        type=Path,
+        help="Append a cross-attention summary.json results card",
+    )
     parser.add_argument("--stills-only", action="store_true")
     args = parser.parse_args()
     if args.stills_only and not args.stills:
         parser.error("Provide --stills for stills-only rendering")
     if sys.platform.startswith("linux") and not os.getenv("DISPLAY"):
         os.environ.setdefault("MUJOCO_GL", "egl")
-    render(args.episode, None if args.stills_only else args.out, args.stills)
+    render(
+        args.episode,
+        None if args.stills_only else args.out,
+        args.stills,
+        comparison=args.comparison,
+    )

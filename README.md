@@ -2,13 +2,36 @@
 
 **“请找到白色咖啡杯，送到客厅桌上。”** HomeMate 在边桌只看到了苹果。它绕过挡路的推车，在厨房台面上分出苹果和白杯，测量杯径与杯把方向。第一次抓空后，机器人松爪撤回，重新拍摄并调整夹爪，第二次夹起白杯，送到客厅。
 
-[直接下载 69 秒演示](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-RGBD.mp4) · [分步截图](docs/rgbd/README.md#配送演示) · [七项升级与技术选型](docs/rgbd/README.md#七项升级与技术选型) · [源码](homemate/rgbd/) · [训练记录](docs/rgbd/README.md#训练结果) · [四种方案对比](docs/rgbd/README.md#四种方案的对照实验) · [快速运行](#快速运行)
+[下载 74.5 秒演示](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-CrossAttention.mp4) · [逐步截图](docs/cross/README.md#配送演示) · [技术选型](docs/cross/README.md#技术选型与数据流) · [源码](homemate/cross/) · [训练结果](docs/cross/README.md#训练结果) · [升级前后对照](docs/cross/README.md#抓取与推理速度对照) · [快速运行](#快速运行)
 
-[![彩色图、深度图、旋转点云与机械臂配送的加速回放，点击下载完整版](docs/media/HomeMate-RGBD-preview.gif)](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-RGBD.mp4)
+[![双向交叉注意力、避障、抓空后的自适应抓取与放置，点击下载完整视频](docs/media/HomeMate-CrossAttention-preview.gif)](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-CrossAttention.mp4)
 
-*视频根据 MuJoCo 轨迹、车载相机和接触记录重建。完整版为 H.264、1280 × 720、20 帧/秒，无声。若浏览器无法播放，可直接下载 MP4，或查看[逐步截图](docs/rgbd/frames/)。*
+*上方为加速预览。完整版是 1280 × 720 的 H.264 无声视频。画面根据当次 MuJoCo 仿真记录重建，片尾展示 55 组配对试验结果。若无法在线播放，可直接下载 MP4 或查看[分步截图](docs/cross/frames/)。*
 
-## RGB-D 三维感知与自适应抓取
+## CLIP + PointNet++ + Cross-Attention Transformer
+
+HomeMate 现在让 **49 个 CLIP 图像块和 10 个 PointNet++ 局部点群双向交换信息**。模型结合局部与全局特征，区分白杯、彩色杯、圆罐和苹果。只有一个候选通过类别、颜色和位姿检查时，机器人才能按测得的杯径和杯把方向调整夹爪与手腕。
+
+![车载相机、点云对图像块的注意力和图像对点群的注意力](docs/cross/frames/06-inspect.png)
+
+**升级前后复测**　两个版本使用完全相同的 55 组输入，分别独立执行物理仿真。31 组放有目标白杯，其余 24 组包含非目标或空桌。感知耗时含点云反投影，每版计时 330 次。
+
+| 方案 | 白杯抓稳 | 非目标误发指令 | 实际误抓 | 感知中位数 | P95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 原版分数融合 | 28/31，90.32% | 0/24 | 0/24 | 77.53 ms | 142.03 ms |
+| 新版双向交叉注意力 | **30/31，96.77%** | **0/24** | **0/24** | 79.34 ms | 145.96 ms |
+
+新版多抓稳了两只紧邻苹果的白杯，感知中位耗时增加 1.81 ms。原来 23 组场景的结果保持不变，两次改进都来自 32 组新增布置。两个版本仍会拒抓杯把与杯身分离的 92 mm 白杯。[查看三个关键案例](docs/cross/cases.png) · [逐次 CSV](docs/cross/trials.csv) · [完整对照分析](docs/cross/README.md#抓取与推理速度对照)
+
+**训练与验证**　冻结两个编码器，用 960 对模拟图像和点云训练 193,572 个参数。留出集正确 160/160，遮蔽图像或点云特征后分别为 120/160 和 158/160。绕过交叉注意力块后，55 组抓取决定未变。当前证据支持新版完整流程在这批场景中的表现，尚不能把提升单独归因于注意力模块。[训练曲线](docs/cross/training.png) · [配对数据](docs/cross/pairs.npz?raw=true) · [融合权重](homemate/cross/attention.npz?raw=true) · [复算记录](docs/cross/recheck.json)
+
+**配送演示**　[六个场景](docs/cross/suite.json)中三次成功送达，三次按预期停止。视频中夹爪重试目标为 91.8 mm，白杯落点水平偏差 0.60 mm。当前任务限于已标定台面上的近直立杯。STM32H743 控制核心采用软件在环，尚未与实物机械臂和 PCB 联调。[配送记录包](docs/cross/delivery.zip?raw=true)
+
+## RGB-D 分数融合与自适应抓取基线
+
+[下载原版 69 秒演示](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-RGBD.mp4) · [原版技术选型](docs/rgbd/README.md#七项升级与技术选型) · [四种方案对比](docs/rgbd/README.md#四种方案的对照实验)
+
+以下数据来自早期的四方案实验。图像分类计时与本轮的测试场景和运行顺序不同，升级前后的耗时以本轮配对复测为准。
 
 HomeMate 移植了 [PointNet++ 优化项目](https://github.com/Alex-Xi-Chen/3D-Point-Cloud-Classification-with-Deep-Learning-PointNet-Optimization) 的 MSG 和 SSG 架构。Open3D 将深度图转成米制点云，经 ROS 2 传输。PointNet++ 判断物体形状，CLIP 匹配图像和描述，程序另行检查白色占比和杯把方向。MoveIt 2 规划六轴抓取轨迹，STM32H743 控制核心根据测量结果调整双指开口。
 
@@ -84,7 +107,8 @@ HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二�
 | 底盘控制 | MuJoCo、差速运动学、比例控制或 PPO | 根据位姿误差以 20 Hz 调整车速与转向，逐步核对里程计和前方距离 |
 | 策略训练 | Gymnasium、Stable-Baselines3、PyTorch、NumPy | 训练 65,536 步，导出轻量策略，用 CPU 在五个动作中选择 |
 | RGB-D 与点云 | MuJoCo、Open3D、ROS 2 PointCloud2、PyTorch PointNet++ MSG / SSG | 按实例识别形状，拟合杯子中心、轴向和杯把，按实测直径设置开口 |
-| 多模态融合 | CLIP ViT-B/32、PointNet++、颜色与几何约束 | 联合两种类别得分，只对唯一满足抓取条件的白杯发出指令 |
+| 特征级融合 | CLIP ViT-B/32、PointNet++ MSG、双向四头交叉注意力 | 融合二维语义与三维形状特征，再检查颜色、杯把朝向与候选数量 |
+| 分数融合基线 | CLIP、PointNet++、颜色与几何约束 | 合并杯子类别得分，提供逐场景对照 |
 | 单目视觉基线 | CLIP ViT-B/32、量化 ONNX、ONNX Runtime | 车载 RGB 图像与杯子、苹果、空台面三类文本匹配，杯子须排名第一且相对得分至少 80% |
 | 机械臂规划 | ROS 2 Jazzy、MoveIt 2、KDL、OMPL RRTConnect | 求六关节逆解、检查碰撞、规划带时间戳的关节轨迹 |
 | 操作与验收 | MuJoCo 自主任务步长 1 ms、基线 2 ms、位置电机、双指接触 | 模拟关节跟踪、夹持、搬运与松爪，检查杯子姿态和支撑力 |
@@ -95,7 +119,7 @@ HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二�
 | 有限元分析 | Gmsh、scikit-fem、CHOLMOD、CalculiX、VTK | 用三维二次四面体计算 7 个承力件的位移与等效应力，比较不同网格和安装约束 |
 | 肩座优化 | 静力凝聚、牛顿迭代、库仑摩擦、Goodman 修正与 Miner 累积损伤 | 对比两版肩座的刚度、18 颗螺栓轴力、法兰压力与疲劳应力幅 |
 
-[RGB-D 任务](docs/rgbd/README.md)和[单目自主任务](docs/autonomy/README.md)使用 A* 和比例控制跟踪路线，结合激光测距重规划。下方 PPO 数据来自固定路线基线。各模块的输入、输出和设计取舍见[系统架构与控制接口](docs/architecture.md)。
+[交叉注意力配送](docs/cross/README.md)、[RGB-D 分数融合](docs/rgbd/README.md)和[单目自主任务](docs/autonomy/README.md)使用 A* 和比例控制跟踪路线，结合激光测距重规划。下方 PPO 数据来自固定路线基线。各模块的输入、输出和设计取舍见[系统架构与控制接口](docs/architecture.md)。
 
 ### 车载相机看到了什么
 
@@ -255,6 +279,8 @@ HM-ENC4 把左右轮和两根夹指的八路 A/B 信号通过 IDC20 排线送到
 ```bash
 git clone https://github.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project.git
 cd HomeMate-AI-Robotis-Project
+python -m homemate.cross.audit
+python -m homemate.autonomy.verify docs/cross/delivery.zip
 python -m homemate.rgbd.audit
 python -m homemate.autonomy.verify docs/rgbd/delivery.zip
 python -m homemate.autonomy.verify docs/autonomy/episodes.zip
@@ -266,7 +292,7 @@ python docs/matlab/verify.py
 
 [分环境测试记录](docs/results/README.md#二维交互与自动化测试)覆盖早期的 191 项测试，离线评测通过 20 个场景、109 条判据。[自主任务测试](docs/autonomy/README.md#验证与边界)和[三维感知回归](docs/rgbd/tests.txt)单独列出。下面三种方案可独立安装。使用相机识别的三维实验首次运行 `fetch` 时，需联网下载并校验约 156 MB 的量化 CLIP 模型与分词器。
 
-### 方案一 · RGB-D 自主找杯与六轴抓放
+### 方案一 · 交叉注意力与六轴自适应抓放
 
 在支持 EGL 的 Linux 上准备 Micromamba 和 C 编译器。此方案自动启用原生 ROS 2 仿真节点，首次运行还需下载约 519 MB 的 Qwen 模型和分词器。
 
@@ -274,14 +300,14 @@ python docs/matlab/verify.py
 micromamba create -y -p "$PWD/runs/moveit" -f environment-moveit.yml
 PY="$PWD/runs/moveit/bin/python"
 "$PY" -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-"$PY" -m pip install -r requirements-rgbd.txt pytest
+"$PY" -m pip install -r requirements-cross.txt pytest
 export MUJOCO_GL=egl OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 "$PY" -m homemate.embodied.fetch
 "$PY" -m homemate.autonomy.qwen
-"$PY" -m homemate.rgbd --scenario recovery
+"$PY" -m homemate.cross --scenario recovery
 ```
 
-六场景批量验收使用 `--scenario all`，记录写入 `runs/rgbd/delivery/`。运行 `"$PY" -m homemate.rgbd.recheck` 可从发布的 RGB-D 帧和留出点云重新推理。原单目入口 `"$PY" -m homemate.autonomy --scenario all` 仍可使用。详见[复现实验](docs/rgbd/README.md#复现实验)。
+六场景批量验收使用 `--scenario all`，记录写入 `runs/cross/delivery/`。运行 `"$PY" -m homemate.cross.recheck` 可从发布的 RGB-D 数据重新推理。前两版可通过 `python -m homemate.rgbd` 和 `python -m homemate.autonomy` 调用。详见[训练与复现](docs/cross/README.md#复现实验)和[测试记录](docs/cross/tests.txt)。
 
 ### 方案二 · 在 CPU 上体验三维导航与视觉
 

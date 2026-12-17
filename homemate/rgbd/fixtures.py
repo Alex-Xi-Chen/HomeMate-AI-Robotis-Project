@@ -8,7 +8,13 @@ from xml.etree import ElementTree as ET
 from ..manipulation.model import vector
 from ..manipulation.scene import TABLE_Z, _object
 
-COLORS = {"white": ".97 .98 .95 1", "red": ".89 .025 .014 1", "blue": ".04 .19 .91 1"}
+COLORS = {
+    "white": ".97 .98 .95 1",
+    "red": ".89 .025 .014 1",
+    "blue": ".04 .19 .91 1",
+    "green": ".07 .62 .19 1",
+    "yellow": ".98 .72 .06 1",
+}
 
 
 def configure(world, case, centre):

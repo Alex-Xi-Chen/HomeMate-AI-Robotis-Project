@@ -11,17 +11,22 @@ from .react import DEFAULT_GOAL, Rules
 from .scene import SCENARIOS
 
 
-def main(*, rgbd=False):
+def main(*, rgbd=False, cross=False):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--scenario", choices=[*SCENARIOS, "all"], default="recovery")
     ap.add_argument("--agent", choices=["qwen", "rules"], default="qwen")
     ap.add_argument("--goal", default=DEFAULT_GOAL)
+    default_out = "runs/rgbd/delivery" if rgbd else "runs/autonomy"
     ap.add_argument(
         "--out",
         type=Path,
-        default=Path("runs/rgbd/delivery" if rgbd else "runs/autonomy"),
+        default=Path("runs/cross/delivery" if cross else default_out),
     )
-    if rgbd:
+    if cross:
+        ap.add_argument(
+            "--weights", type=Path, help="Trained cross-attention NPZ checkpoint"
+        )
+    elif rgbd:
         ap.add_argument(
             "--weights", type=Path, help="Directory of trained PointNet++ .npz files"
         )
@@ -46,10 +51,16 @@ def main(*, rgbd=False):
     cases = SCENARIOS
     if rgbd:
         from ..rgbd.fixtures import deliveries
-        from ..rgbd.perception import Detector
 
         cases = deliveries()
-        detector = Detector("fusion", variant=args.variant, weights=args.weights)
+        if cross:
+            from ..cross.perception import CrossDetector
+
+            detector = CrossDetector(args.weights)
+        else:
+            from ..rgbd.perception import Detector
+
+            detector = Detector("fusion", variant=args.variant, weights=args.weights)
     verify = CupVerifier() if detector is None else None
     suite = args.scenario == "all"
     planner = Planner()

@@ -1,0 +1,4 @@
+-r requirements-rgbd.txt
+# Expose the penultimate ViT tokens from the checksum-verified CLIP graph.
+onnx==1.19.1
+ml_dtypes==0.5.3

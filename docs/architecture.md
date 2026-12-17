@@ -6,11 +6,11 @@ HomeMate 包含三类应用。二维应用处理对话，固定路线基线评�
 
 ## 自主配送
 
-`python -m homemate.rgbd` 启动[多模态自主配送](rgbd/README.md)。MuJoCo 在同一姿态采集 RGB 与米制深度，Open3D 反投影到相机光学坐标系。ROS 2 传输同步的 `camera/image_raw`、`camera/depth/image_raw`、`camera/camera_info`、`camera/points`。订阅端校验时间戳、内参与点云布局，用里程计和标定外参转到台面附近，体素降采样并分离实例。
+`python -m homemate.cross` 启动[交叉注意力配送](cross/README.md)。`python -m homemate.rgbd` 保留[原版分数融合](rgbd/README.md)。MuJoCo 在同一姿态采集 RGB 与米制深度，Open3D 反投影到相机光学坐标系。ROS 2 传输同步的 `camera/image_raw`、`camera/depth/image_raw`、`camera/camera_info`、`camera/points`。订阅端校验时间戳、内参与点云布局，用里程计和标定外参转到台面附近，体素降采样并分离实例。
 
-[三维感知](../homemate/rgbd/perception.py)分别保留实例的米制坐标和供分类的 256 点样本。PointNet++ 处理形状，CLIP 处理像素，两个得分和白色、杯把及可达范围检查共同决定是否允许抓取。[位姿估计](../homemate/rgbd/pose.py)给出中心与旋转矩阵，腕部跟随偏航角，夹爪控制器使用受行程限制的开口。抓空后丢弃旧位姿。
+[三维感知](../homemate/rgbd/perception.py)分别保留实例的米制坐标和供分类的 256 点样本。[新版](../homemate/cross/features.py)从 CLIP 读取 49 个图像块与全局图像向量，从 PointNet++ 读取 10 个点群与全局形状向量。[双向交叉注意力](../homemate/cross/model.py)将两组序列投影至 64 维，分别作为另一组的键和值。两路更新后的特征用于四分类。原版使用两个分类器杯子得分的几何平均。两者均保留白色、杯把及可达范围检查。[位姿估计](../homemate/rgbd/pose.py)给出中心与旋转矩阵，腕部跟随偏航角，夹爪控制器使用受行程限制的开口。抓空后丢弃旧位姿。
 
-`python -m homemate.autonomy` 保留[单目自主配送基线](autonomy/README.md)。两条路径共用决策和执行代码。[任务状态](../homemate/autonomy/react.py)限制可用动作，[本地 Qwen](../homemate/autonomy/qwen.py)在多个选项间选择。每个工具返回观察值后重新评估下一步。主机编译 [H743 控制核心](../hardware/HM-H743/firmware/)，在 MuJoCo 步进期间读取编码器并更新轮速和夹爪。主回路不打开串口。
+`python -m homemate.autonomy` 保留[单目自主配送基线](autonomy/README.md)。三条路径共用决策和执行代码。[任务状态](../homemate/autonomy/react.py)限制可用动作，[本地 Qwen](../homemate/autonomy/qwen.py)在多个选项间选择。每个工具返回观察值后重新评估下一步。主机编译 [H743 控制核心](../hardware/HM-H743/firmware/)，在 MuJoCo 步进期间读取编码器并更新轮速和夹爪。主回路不打开串口。
 
 ```mermaid
 flowchart TD
@@ -21,7 +21,9 @@ flowchart TD
     E --> A
     D -->|单目基线| F["RGB → CLIP 分类 → 固定杯径定位"]
     D -->|RGB-D| M["Open3D → PointCloud2 → 实例分割"]
-    M --> N["CLIP 与 PointNet++ 融合、位姿与开口估计"]
+    M -->|特征融合| N["CLIP 与 PointNet++ 双向交叉注意力、位姿与开口估计"]
+    M -->|分数融合| P["合并两种分类结果、位姿与开口估计"]
+    P --> A
     N --> A
     F --> A
     B --> G["MoveIt 2 规划六轴轨迹"]
@@ -35,7 +37,7 @@ flowchart TD
     K -->|故障| L["停机并锁存"]
 ```
 
-[三维感知结果](rgbd/suite.json) · [四种方案对照](rgbd/summary.json) · [单目六场景结果](autonomy/suite.json) · [ROS 2 与 H743 接口](autonomy/README.md#控制链路) · [视频与截图](autonomy/README.md#演示中的关键时刻)
+[新旧方案复测](cross/summary.json) · [三维感知结果](rgbd/suite.json) · [四种方案对照](rgbd/summary.json) · [单目六场景结果](autonomy/suite.json) · [ROS 2 与 H743 接口](autonomy/README.md#控制链路) · [视频与截图](autonomy/README.md#演示中的关键时刻)
 
 ## 二维交互与固定路线配送
 

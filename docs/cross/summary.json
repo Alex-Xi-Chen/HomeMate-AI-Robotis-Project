@@ -1,0 +1,146 @@
+{
+  "original": {
+    "fusion": {
+      "targets": 15,
+      "non_targets": 8,
+      "accepted_targets": 14,
+      "held": 14,
+      "false_commands": 0,
+      "wrong_holds": 0,
+      "correct": 22,
+      "failed_cases": [
+        "mug-92-1"
+      ],
+      "timing": {
+        "n": 138,
+        "median_ms": 75.962,
+        "p95_ms": 139.294,
+        "median_detection_only_ms": 74.235
+      }
+    },
+    "cross": {
+      "targets": 15,
+      "non_targets": 8,
+      "accepted_targets": 14,
+      "held": 14,
+      "false_commands": 0,
+      "wrong_holds": 0,
+      "correct": 22,
+      "failed_cases": [
+        "mug-92-1"
+      ],
+      "timing": {
+        "n": 138,
+        "median_ms": 77.983,
+        "p95_ms": 144.617,
+        "median_detection_only_ms": 76.38
+      }
+    },
+    "cached": {
+      "timing": {
+        "n": 138,
+        "median_ms": 76.897,
+        "p95_ms": 141.936,
+        "median_detection_only_ms": 75.308
+      }
+    }
+  },
+  "additional": {
+    "fusion": {
+      "targets": 16,
+      "non_targets": 16,
+      "accepted_targets": 14,
+      "held": 14,
+      "false_commands": 0,
+      "wrong_holds": 0,
+      "correct": 30,
+      "failed_cases": [
+        "mug-new-87-1",
+        "mug-new-93-1"
+      ],
+      "timing": {
+        "n": 192,
+        "median_ms": 108.812,
+        "p95_ms": 144.064,
+        "median_detection_only_ms": 107.145
+      }
+    },
+    "cross": {
+      "targets": 16,
+      "non_targets": 16,
+      "accepted_targets": 16,
+      "held": 16,
+      "false_commands": 0,
+      "wrong_holds": 0,
+      "correct": 32,
+      "failed_cases": [],
+      "timing": {
+        "n": 192,
+        "median_ms": 117.876,
+        "p95_ms": 146.742,
+        "median_detection_only_ms": 116.25
+      }
+    },
+    "cached": {
+      "timing": {
+        "n": 192,
+        "median_ms": 111.462,
+        "p95_ms": 146.082,
+        "median_detection_only_ms": 109.866
+      }
+    }
+  },
+  "all": {
+    "fusion": {
+      "targets": 31,
+      "non_targets": 24,
+      "accepted_targets": 28,
+      "held": 28,
+      "false_commands": 0,
+      "wrong_holds": 0,
+      "correct": 52,
+      "failed_cases": [
+        "mug-92-1",
+        "mug-new-87-1",
+        "mug-new-93-1"
+      ],
+      "timing": {
+        "n": 330,
+        "median_ms": 77.526,
+        "p95_ms": 142.031,
+        "median_detection_only_ms": 75.88
+      }
+    },
+    "cross": {
+      "targets": 31,
+      "non_targets": 24,
+      "accepted_targets": 30,
+      "held": 30,
+      "false_commands": 0,
+      "wrong_holds": 0,
+      "correct": 54,
+      "failed_cases": [
+        "mug-92-1"
+      ],
+      "timing": {
+        "n": 330,
+        "median_ms": 79.338,
+        "p95_ms": 145.961,
+        "median_detection_only_ms": 77.727
+      }
+    },
+    "cached": {
+      "timing": {
+        "n": 330,
+        "median_ms": 78.259,
+        "p95_ms": 143.114,
+        "median_detection_only_ms": 76.505
+      }
+    }
+  },
+  "discordant": {
+    "gained": 2,
+    "lost": 0,
+    "two_sided_exact_p": 0.5
+  }
+}
