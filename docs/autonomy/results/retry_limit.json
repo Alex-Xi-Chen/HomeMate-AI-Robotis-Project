@@ -1,0 +1,327 @@
+{
+  "scenario": "retry_limit",
+  "goal": "请找到白色咖啡杯，送到客厅桌上。",
+  "policy": "Qwen2.5-0.5B-Instruct/ONNX-int8",
+  "fixture": {
+    "mug": "side",
+    "cart": false,
+    "misses": 2,
+    "interlock": false,
+    "decoy": true,
+    "offset": 0.0
+  },
+  "status": "retry_limit",
+  "delivered": false,
+  "elapsed_s": 68.79999999996446,
+  "events": [
+    {
+      "step": 1,
+      "start_s": 0.1,
+      "end_s": 10.999999999999343,
+      "context": "Observation: no table inspected yet.",
+      "options": {
+        "visit_side": "Search the side table, 4 steps away.",
+        "visit_kitchen": "Search the kitchen table, 10 steps away."
+      },
+      "logits": {
+        "visit_side": 15.05228,
+        "visit_kitchen": 13.61012
+      },
+      "selector": "Qwen2.5-0.5B-Instruct/ONNX-int8",
+      "tool": "visit_side",
+      "observation": {
+        "event": "arrived",
+        "target": "side"
+      }
+    },
+    {
+      "step": 2,
+      "start_s": 10.999999999,
+      "end_s": 11.049999999999315,
+      "context": "Observation: visit_side: arrived side",
+      "options": {
+        "inspect": "Inspect the current worktop using the RGB camera."
+      },
+      "logits": {},
+      "selector": "guard",
+      "tool": "inspect",
+      "observation": {
+        "event": "seen",
+        "target": "side",
+        "image": "view-01.png",
+        "pose": {
+          "xy": [
+            4.798964071768036,
+            -2.913829329609861
+          ],
+          "pixel_edges": [
+            137,
+            292
+          ],
+          "range_m": 0.42548959414345655
+        },
+        "ok": true,
+        "label": "mug",
+        "scores": {
+          "mug": 0.9981945157051086,
+          "apple": 0.0005317423492670059,
+          "empty": 0.001273753005079925
+        },
+        "threshold": 0.8
+      }
+    },
+    {
+      "step": 3,
+      "start_s": 11.049999999,
+      "end_s": 25.500000000008182,
+      "context": "Observation: visit_side: arrived side | inspect: seen side mug",
+      "options": {
+        "grasp": "Use the current RGB target to grasp and verify lift.",
+        "inspect": "Double-check the target with a fresh image."
+      },
+      "logits": {
+        "grasp": 15.46093,
+        "inspect": 15.21626
+      },
+      "selector": "Qwen2.5-0.5B-Instruct/ONNX-int8",
+      "tool": "grasp",
+      "observation": {
+        "event": "miss",
+        "commanded_xy": [
+          4.870964071768036,
+          -2.913829329609861
+        ],
+        "forces_n": {
+          "side_top": 1.5701835887266853
+        }
+      }
+    },
+    {
+      "step": 4,
+      "start_s": 25.5,
+      "end_s": 39.949999999997594,
+      "context": "Observation: visit_side: arrived side | inspect: seen side mug | grasp: miss",
+      "options": {
+        "recover": "Open, retreat and stow before checking the mug again."
+      },
+      "logits": {},
+      "selector": "guard",
+      "tool": "recover",
+      "observation": {
+        "event": "recovered"
+      }
+    },
+    {
+      "step": 5,
+      "start_s": 39.949999999,
+      "end_s": 39.99999999999748,
+      "context": "Observation: visit_side: arrived side | inspect: seen side mug | grasp: miss | recover: recovered",
+      "options": {
+        "inspect": "Inspect the current worktop using the RGB camera."
+      },
+      "logits": {},
+      "selector": "guard",
+      "tool": "inspect",
+      "observation": {
+        "event": "seen",
+        "target": "side",
+        "image": "view-02.png",
+        "pose": {
+          "xy": [
+            4.7993658253432825,
+            -2.911265926538426
+          ],
+          "pixel_edges": [
+            137,
+            293
+          ],
+          "range_m": 0.42278246782172996
+        },
+        "ok": true,
+        "label": "mug",
+        "scores": {
+          "mug": 0.9982573390007019,
+          "apple": 0.0006303045665845275,
+          "empty": 0.0011123527074232697
+        },
+        "threshold": 0.8
+      }
+    },
+    {
+      "step": 6,
+      "start_s": 39.999999999,
+      "end_s": 54.39999999996392,
+      "context": "Observation: inspect: seen side mug | grasp: miss | recover: recovered | inspect: seen side mug",
+      "options": {
+        "grasp": "Use the current RGB target to grasp and verify lift.",
+        "inspect": "Double-check the target with a fresh image."
+      },
+      "logits": {
+        "grasp": 13.22651,
+        "inspect": 10.37574
+      },
+      "selector": "Qwen2.5-0.5B-Instruct/ONNX-int8",
+      "tool": "grasp",
+      "observation": {
+        "event": "miss",
+        "commanded_xy": [
+          4.8713658253432826,
+          -2.911265926538426
+        ],
+        "forces_n": {
+          "side_top": 1.5707013599998243
+        }
+      }
+    },
+    {
+      "step": 7,
+      "start_s": 54.399999999,
+      "end_s": 68.79999999996446,
+      "context": "Observation: grasp: miss | recover: recovered | inspect: seen side mug | grasp: miss",
+      "options": {
+        "recover": "Open, retreat and stow before checking the mug again."
+      },
+      "logits": {},
+      "selector": "guard",
+      "tool": "recover",
+      "observation": {
+        "event": "recovered"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "target": "side",
+      "path": [
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ]
+      ],
+      "avoided": [],
+      "outcome": "arrived"
+    }
+  ],
+  "perception": [
+    {
+      "event": "seen",
+      "target": "side",
+      "image": "view-01.png",
+      "pose": {
+        "xy": [
+          4.798964071768036,
+          -2.913829329609861
+        ],
+        "pixel_edges": [
+          137,
+          292
+        ],
+        "range_m": 0.42548959414345655
+      },
+      "ok": true,
+      "label": "mug",
+      "scores": {
+        "mug": 0.9981945157051086,
+        "apple": 0.0005317423492670059,
+        "empty": 0.001273753005079925
+      },
+      "threshold": 0.8
+    },
+    {
+      "event": "seen",
+      "target": "side",
+      "image": "view-02.png",
+      "pose": {
+        "xy": [
+          4.7993658253432825,
+          -2.911265926538426
+        ],
+        "pixel_edges": [
+          137,
+          293
+        ],
+        "range_m": 0.42278246782172996
+      },
+      "ok": true,
+      "label": "mug",
+      "scores": {
+        "mug": 0.9982573390007019,
+        "apple": 0.0006303045665845275,
+        "empty": 0.0011123527074232697
+      },
+      "threshold": 0.8
+    }
+  ],
+  "localization_errors_m": [
+    0.00396697776181529,
+    0.0014158910607507632
+  ],
+  "grasps": [
+    {
+      "event": "miss",
+      "commanded_xy": [
+        4.870964071768036,
+        -2.913829329609861
+      ],
+      "forces_n": {
+        "side_top": 1.5701835887266853
+      },
+      "injected_offset_m": 0.072
+    },
+    {
+      "event": "miss",
+      "commanded_xy": [
+        4.8713658253432826,
+        -2.911265926538426
+      ],
+      "forces_n": {
+        "side_top": 1.5707013599998243
+      },
+      "injected_offset_m": 0.072
+    }
+  ],
+  "replans": 0,
+  "cart_contacts": 0,
+  "min_cart_to_base_center_m": null,
+  "mcu": {
+    "mode": "SIL",
+    "packets": 3438,
+    "ticks": 13748,
+    "crc_errors": 0,
+    "faults": 0,
+    "final_state": 0,
+    "stop_confirmed": true
+  },
+  "ros2": {
+    "cmd_vel": 1374,
+    "odom": 1375,
+    "scan": 1375,
+    "camera/image_raw": 2,
+    "arm/joint_trajectory": 8,
+    "joint_states": 16,
+    "gripper/gap_mm": 4,
+    "gripper/measured_mm": 1375,
+    "h743/status": 1375
+  },
+  "arm": {
+    "carry_samples": 0,
+    "placed": false,
+    "segments": 8
+  }
+}

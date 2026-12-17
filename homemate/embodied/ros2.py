@@ -88,6 +88,7 @@ class Ros2Base:
         self.node = node
         self.executor = executor
         self.cmd = node.create_publisher(Twist, "cmd_vel", 1)
+        self.on_step = None
         self.messages = {}
         self.counts = {"cmd_vel": 0, "odom": 0, "scan": 0, "camera/image_raw": 0}
         for kind, topic in ((Odometry, "odom"), (LaserScan, "scan"), (Image, "camera/image_raw")):
@@ -123,7 +124,10 @@ class Ros2Base:
         msg.linear.x, msg.angular.z = float(command.linear), float(command.angular)
         self.cmd.publish(msg)
         self.counts["cmd_vel"] += 1
-        return self.observe()
+        state = self.observe()
+        if self.on_step is not None:
+            self.on_step(state, command)
+        return state
 
     def stop(self) -> None:
         # Same settling time as MujocoBase.stop().

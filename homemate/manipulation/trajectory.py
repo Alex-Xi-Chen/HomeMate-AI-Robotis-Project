@@ -38,12 +38,15 @@ def interpolate(sim, msg):
     if np.any(goals < limits[:, 0]) or np.any(goals > limits[:, 1]):
         raise ManipulationError("trajectory_outside_limits")
     dt = sim.model.opt.timestep
-    count = math.ceil((times[-1] + 0.35) / (dt * 25))
-    t = dt * np.arange(1, 25 * count + 1)
+    steps = round(0.05 / dt)
+    if steps < 1 or not math.isclose(steps * dt, 0.05):
+        raise ManipulationError("incompatible_physics_tick")
+    count = math.ceil((times[-1] + 0.35) / (dt * steps))
+    t = dt * np.arange(1, steps * count + 1)
     controls = np.tile(sim.data.ctrl[2:], (len(t), 1))
     for col, values in zip(columns, goals.T, strict=True):
         controls[:, col] = np.interp(t, times, values)
-    return controls.reshape(-1, 25, len(ACTUATORS))
+    return controls.reshape(-1, steps, len(ACTUATORS))
 
 
 class ArmTopics:

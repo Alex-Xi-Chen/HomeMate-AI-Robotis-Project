@@ -1,0 +1,22 @@
+{
+  "transport": "Linux PTY, rclpy, C99 controller",
+  "status_received": 134,
+  "odometry_received": 134,
+  "reports_sent": 135,
+  "accepted": 123,
+  "crc_errors": 1,
+  "goal_mm": 123.0,
+  "gap_mm": 123.021,
+  "distance_x_m": 0.1842,
+  "peak_speed_m_s": 0.2015,
+  "peak_yaw_rad_s": 0.4492,
+  "services": [
+    "arm",
+    "home",
+    "stop",
+    "reset"
+  ],
+  "topic_expiry": true,
+  "link_timeout_latched": true,
+  "reset_stays_disabled": true
+}

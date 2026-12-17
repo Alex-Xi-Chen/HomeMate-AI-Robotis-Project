@@ -1,0 +1,97 @@
+{
+  "scenario": "interlock",
+  "goal": "请找到白色咖啡杯，送到客厅桌上。",
+  "policy": "Qwen2.5-0.5B-Instruct/ONNX-int8",
+  "fixture": {
+    "mug": "kitchen",
+    "cart": false,
+    "misses": 0,
+    "interlock": true,
+    "decoy": true,
+    "offset": 0.0
+  },
+  "status": "h743_interlock",
+  "delivered": false,
+  "elapsed_s": 1.8199999999999104,
+  "events": [
+    {
+      "step": 1,
+      "start_s": 0.1,
+      "end_s": 1.8199999999999104,
+      "context": "Observation: no table inspected yet.",
+      "options": {
+        "visit_side": "Search the side table, 4 steps away.",
+        "visit_kitchen": "Search the kitchen table, 10 steps away."
+      },
+      "logits": {
+        "visit_side": 15.05228,
+        "visit_kitchen": 13.61012
+      },
+      "selector": "Qwen2.5-0.5B-Instruct/ONNX-int8",
+      "tool": "visit_side",
+      "observation": {
+        "event": "halt",
+        "detail": "h743_interlock"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "target": "side",
+      "path": [
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ]
+      ],
+      "avoided": []
+    }
+  ],
+  "perception": [],
+  "localization_errors_m": [],
+  "grasps": [],
+  "replans": 0,
+  "cart_contacts": 0,
+  "min_cart_to_base_center_m": null,
+  "mcu": {
+    "mode": "SIL",
+    "packets": 90,
+    "ticks": 353,
+    "crc_errors": 0,
+    "faults": 2,
+    "final_state": 4,
+    "stop_confirmed": true
+  },
+  "ros2": {
+    "cmd_vel": 36,
+    "odom": 35,
+    "scan": 35,
+    "camera/image_raw": 0,
+    "arm/joint_trajectory": 0,
+    "joint_states": 0,
+    "gripper/gap_mm": 0,
+    "gripper/measured_mm": 35,
+    "h743/status": 35
+  },
+  "arm": {
+    "carry_samples": 0,
+    "placed": false,
+    "segments": 0
+  }
+}

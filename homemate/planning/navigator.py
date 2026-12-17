@@ -20,11 +20,14 @@ def _neighbors(pos: Coord) -> list[Coord]:
     return [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
 
 
-def astar(apt: Apartment, start: Coord, goal: Coord) -> list[Coord]:
+def astar(apt: Apartment, start: Coord, goal: Coord, *,
+          blocked: frozenset[Coord] = frozenset()) -> list[Coord]:
     """4-connected A* on walkable tiles. Returns [] if unreachable.
 
     The returned path *includes* both start and goal.
     """
+    if goal in blocked:
+        return []
     if start == goal:
         return [start]
     if not apt.is_walkable(*goal):
@@ -47,7 +50,7 @@ def astar(apt: Apartment, start: Coord, goal: Coord) -> list[Coord]:
             path.reverse()
             return path
         for nb in _neighbors(current):
-            if not apt.is_walkable(*nb):
+            if nb in blocked or not apt.is_walkable(*nb):
                 continue
             tentative = g_score[current] + 1
             if tentative < g_score.get(nb, 1 << 30):

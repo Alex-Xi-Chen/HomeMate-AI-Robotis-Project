@@ -1,0 +1,85 @@
+HomeMate 自主配送回归测试摘要
+
+主环境为 Linux x86-64、Python 3.12.16、ROS 2 Jazzy、MoveIt 2.12.4、MuJoCo 3.17.0。
+以下各组在独立环境执行。基础环境的用例与主环境有重叠，不重复计数。
+
+1. ROS 2 与 MoveIt 环境，已缓存 Qwen 与 CLIP
+python -m pytest -q -rs --tb=short
+SKIPPED [1] tests/test_cad.py:8: could not import 'cadquery': No module named 'cadquery'
+SKIPPED [1] tests/test_cad_revb.py:8: could not import 'cadquery': No module named 'cadquery'
+SKIPPED [1] tests/test_fea.py:9: could not import 'cadquery': No module named 'cadquery'
+SKIPPED [1] tests/test_shoulder.py:7: could not import 'cadquery': No module named 'cadquery'
+SKIPPED [1] tests/test_embodied.py:127: could not import 'stable_baselines3': No module named 'stable_baselines3'
+187 passed, 5 skipped, 2 warnings in 46.27s
+两条弃用警告来自 ROS 依赖 lark 对 sre_parse、sre_constants 的引用。
+
+2. CAD 与结构有限元环境，补测 4 个模块
+python -m pytest -q -rs --tb=short tests/test_cad.py tests/test_cad_revb.py tests/test_fea.py tests/test_shoulder.py
+25 passed in 31.43s
+
+3. PyTorch 与 Stable-Baselines3 环境
+python -m pytest -q -rs tests/test_embodied.py::test_training_environment_and_export
+1 passed in 6.59s
+
+4. 不含 MoveIt 的独立环境全仓回归
+python -m pytest -q -rs --tb=short
+181 passed, 11 skipped in 11.73s
+
+5. H743 主机检查与 Cortex-M7 交叉编译
+make -C hardware/HM-H743/firmware check arm
+使用 Arm GNU Toolchain 13.3.Rel1 和本地 CMSIS 头文件，指定独立 OUT 和 CUBE。
+OK: sequence and tick wrap, stale data, reverse, drive fault, encoder, limits, homing timeout, skew latch
+OK: wire format, corrupted frames, homing, watchdog, interlock, stall
+python3 ../validation/test_protocol.py
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+python3 ../validation/test_closed_loop.py
+{
+  "normal": {
+    "home_edge_steps": [
+      19,
+      46
+    ],
+    "speed_rms_mm_s": 16.15820227875899,
+    "yaw_rms_rad_s": 0.014442137945746272,
+    "peak_skew_mm": 0.026987007720286726,
+    "gap_at_5_9_mm": 108.00234912944796,
+    "gap_at_8_5_mm": 117.96637822868578,
+    "speed_at_6_5_mm_s": 0.009244934521380664
+  },
+  "reverse": {
+    "home_edge_steps": [
+      19,
+      46
+    ],
+    "speed_rms_mm_s": 16.15820227875899,
+    "yaw_rms_rad_s": 0.014442137945746272,
+    "peak_skew_mm": 0.026987007720286726,
+    "gap_at_5_9_mm": 108.00234912944796,
+    "gap_at_8_5_mm": 117.96637822868578,
+    "speed_at_6_5_mm_s": -140.27197639064826
+  },
+  "drop": {
+    "fault_mask": 1,
+    "first_zero_output_s": 2.125,
+    "held_off": true
+  },
+  "jam": {
+    "fault_mask": 16,
+    "first_zero_output_s": 2.365,
+    "held_off": true
+  },
+  "inhibit": {
+    "fault_mask": 2,
+    "first_zero_output_s": 2.0,
+    "held_off": true
+  }
+}
+
+ELF 和 BIN 均与 hardware/HM-H743/firmware/release 对应文件逐字节一致。
+SHA-256
+d092f94d5642a0e18253eda8384dd40edbba703e7a86b81441482acf7d34f44f  hm.elf
+d9f52faa1665df7037e01f46fe8eb723950697d674db321dd76691c35745d66e  hm.bin

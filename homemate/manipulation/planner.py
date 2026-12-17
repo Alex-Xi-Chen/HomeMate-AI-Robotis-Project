@@ -85,6 +85,7 @@ class Planner:
             node_name="homemate_arm", config_dict=configuration(), provide_planning_service=False
         )
         self.model = self.node.get_robot_model()
+        self.scene_solids = set()
         self.arm = self.node.get_planning_component("arm")
         self.arm.set_workspace(-1.0, -1.0, -0.1, 1.0, 1.0, 1.2)
 
@@ -133,7 +134,7 @@ class Planner:
         self.node.shutdown()
 
     def update_scene(self, sim):
-        """Express both counters and backsplash as solids in the measured base frame."""
+        """Refresh this scene’s collision boxes in the measured base frame."""
         import mujoco
         from geometry_msgs.msg import Pose
         from moveit_msgs.msg import CollisionObject
@@ -141,8 +142,15 @@ class Planner:
 
         base = sim.data.body("base")
         inv = base.xmat.reshape(3, 3).T
+        solids = ("kitchen_top", "delivery_top", "backboard", *getattr(sim, "extra_solids", ()))
         with self.node.get_planning_scene_monitor().read_write() as world:
-            for name in ("kitchen_top", "delivery_top", "backboard"):
+            # A shared planner may be reused in a later scene without the cart.
+            for name in self.scene_solids.difference(solids):
+                stale = CollisionObject(id=name, operation=CollisionObject.REMOVE)
+                stale.header.frame_id = "base"
+                world.apply_collision_object(stale)
+            self.scene_solids = set(solids)
+            for name in solids:
                 geom = sim.data.geom(name)
                 box = SolidPrimitive(
                     type=SolidPrimitive.BOX, dimensions=(sim.model.geom(name).size * 2).tolist()

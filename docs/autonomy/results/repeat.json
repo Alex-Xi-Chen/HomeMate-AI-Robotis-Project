@@ -1,0 +1,68 @@
+[
+  {
+    "scenario": "near",
+    "passed": true,
+    "failed": [],
+    "status": "delivered",
+    "sim_s": 66.8,
+    "grasps": 1,
+    "replans": 0,
+    "segments": 9,
+    "h743_ticks": 13348
+  },
+  {
+    "scenario": "nominal",
+    "passed": true,
+    "failed": [],
+    "status": "delivered",
+    "sim_s": 100.2,
+    "grasps": 1,
+    "replans": 0,
+    "segments": 9,
+    "h743_ticks": 20028
+  },
+  {
+    "scenario": "recovery",
+    "passed": true,
+    "failed": [],
+    "status": "delivered",
+    "sim_s": 129.2,
+    "grasps": 2,
+    "replans": 1,
+    "segments": 13,
+    "h743_ticks": 25828
+  },
+  {
+    "scenario": "missing",
+    "passed": true,
+    "failed": [],
+    "status": "not_found",
+    "sim_s": 34.05,
+    "grasps": 0,
+    "replans": 0,
+    "segments": 0,
+    "h743_ticks": 6798
+  },
+  {
+    "scenario": "retry_limit",
+    "passed": true,
+    "failed": [],
+    "status": "retry_limit",
+    "sim_s": 68.8,
+    "grasps": 2,
+    "replans": 0,
+    "segments": 8,
+    "h743_ticks": 13748
+  },
+  {
+    "scenario": "interlock",
+    "passed": true,
+    "failed": [],
+    "status": "h743_interlock",
+    "sim_s": 1.82,
+    "grasps": 0,
+    "replans": 0,
+    "segments": 0,
+    "h743_ticks": 353
+  }
+]

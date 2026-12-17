@@ -6,6 +6,7 @@ docs/shoulder/*.pdf binary linguist-generated=true
 docs/matlab/*.pdf binary linguist-generated=true
 docs/matlab/*.slx binary linguist-generated=true
 docs/matlab/*.zip binary linguist-generated=true
+docs/autonomy/*.zip binary linguist-generated=true
 hardware/**/*.step binary linguist-generated=true
 hardware/**/*.pdf binary linguist-generated=true
 hardware/**/*.svg binary linguist-generated=true

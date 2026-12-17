@@ -2,10 +2,11 @@
 
 [项目首页](../../README.md) · [系统架构](../architecture.md) · [复现机械臂实验](../manipulation/README.md) · [底盘对照](#底盘对照) · [机械设计](../cad/revb/README.md) · [六轴闭环控制](../matlab/README.md)
 
-下面的画面与数据来自软件仿真。希望先看抓取效果时，可以直接看动图或逐帧截图。配送部分的三个 MP4 文件都采用 H.264 编码，分辨率为 1280 × 720。若 GitHub 只显示文件名，点击 **Download raw file** 保存后用本地播放器打开。
+下面的画面与数据来自软件仿真。希望先看抓取效果时，可以直接看动图或逐帧截图。配送部分的四个 MP4 文件都采用 H.264 编码，分辨率为 1280 × 720。若 GitHub 只显示文件名，点击 **Download raw file** 保存后用本地播放器打开。
 
 | 视频 | 时长 | 主要内容 |
 | --- | --- | --- |
+| [自主找物与重规划](../media/HomeMate-autonomy.mp4?raw=true) | 66.05 秒 | [排除苹果、绕过推车、抓空后重新定位和抓取、放置白杯](../autonomy/README.md) |
 | [六轴机械臂配送](../media/HomeMate-arm.mp4?raw=true) | 35.9 秒 | 驶向厨房、确认杯子、夹紧、抬升、返回、落桌和撤臂 |
 | [轻量版具身实验](../media/HomeMate-embodied.mp4?raw=true) | 32.7 秒 | PPO 导航、相机输入、CLIP 判断与库存交接 |
 | [三维底盘控制](../media/HomeMate-3D-control.mp4?raw=true) | 18.7 秒 | 差速底盘行驶和反馈控制 |

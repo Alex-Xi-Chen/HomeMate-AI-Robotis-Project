@@ -9,8 +9,11 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 FW = HERE.parent / "firmware"
-sys.path.insert(0, str(HERE.parent / "ros2"))
-from protocol import Receiver
+if __package__:
+    from ..ros2.protocol import Receiver
+else:
+    sys.path.insert(0, str(HERE.parent / "ros2"))
+    from protocol import Receiver
 
 DT = 0.005
 SPEED = (140 * math.pi * 140 / 60,) * 2 + (220 / 60,) * 2
@@ -75,11 +78,14 @@ class Plant:
     def feed(self, data):
         return self.lib.bench_feed(data, len(data))
 
-    def step(self, disturbed=False, locked=False):
+    def step(self, disturbed=False, locked=False, *, wheel_mm=None):
         flags = int(self.ok)
         for j, x in enumerate(self.q[2:]):
             flags |= int(x <= 0.0) << (j + 2)
             flags |= int(x > 21.15) << (j + 4)
+        if wheel_mm is not None:
+            # Co-simulation replaces virtual wheel positions with measured axle travel.
+            self.q[:2] = wheel_mm
         totals = [round(x / s) for x, s in zip(self.q, SCALE)]
         delta = (ct.c_int32 * 4)(*(t - old for t, old in zip(totals, self.old)))
         self.old = totals
@@ -92,6 +98,7 @@ class Plant:
             self.vel[i] += (1 - math.exp(-DT / TAU[i])) * (target - self.vel[i])
             if locked and i == 3:
                 self.vel[i] = 0.0
-            self.q[i] += DT * self.vel[i]
+            if i >= 2 or wheel_mm is None:
+                self.q[i] += DT * self.vel[i]
             if i >= 2 and self.q[i] < 0.0:
                 self.q[i] = self.vel[i] = 0.0

@@ -1,0 +1,719 @@
+{
+  "scenario": "recovery",
+  "goal": "请找到白色咖啡杯，送到客厅桌上。",
+  "policy": "Qwen2.5-0.5B-Instruct/ONNX-int8",
+  "fixture": {
+    "mug": "kitchen",
+    "cart": true,
+    "misses": 1,
+    "interlock": false,
+    "decoy": true,
+    "offset": -0.014
+  },
+  "status": "delivered",
+  "delivered": true,
+  "elapsed_s": 129.20000000025286,
+  "events": [
+    {
+      "step": 1,
+      "start_s": 0.1,
+      "end_s": 10.999999999999343,
+      "context": "Observation: no table inspected yet.",
+      "options": {
+        "visit_side": "Search the side table, 4 steps away.",
+        "visit_kitchen": "Search the kitchen table, 10 steps away."
+      },
+      "logits": {
+        "visit_side": 15.05228,
+        "visit_kitchen": 13.61012
+      },
+      "selector": "Qwen2.5-0.5B-Instruct/ONNX-int8",
+      "tool": "visit_side",
+      "observation": {
+        "event": "arrived",
+        "target": "side"
+      }
+    },
+    {
+      "step": 2,
+      "start_s": 10.999999999,
+      "end_s": 11.049999999999315,
+      "context": "Observation: visit_side: arrived side",
+      "options": {
+        "inspect": "Inspect the current worktop using the RGB camera."
+      },
+      "logits": {},
+      "selector": "guard",
+      "tool": "inspect",
+      "observation": {
+        "event": "rejected",
+        "target": "side",
+        "image": "view-01.png",
+        "pose": null,
+        "ok": false,
+        "label": "apple",
+        "scores": {
+          "mug": 0.0001105042319977656,
+          "apple": 0.9990046620368958,
+          "empty": 0.000884861801750958
+        },
+        "threshold": 0.8
+      }
+    },
+    {
+      "step": 3,
+      "start_s": 11.049999999,
+      "end_s": 13.949999999997708,
+      "context": "Observation: visit_side: arrived side | inspect: rejected side apple",
+      "options": {
+        "visit_kitchen": "Search the kitchen table, 8 steps away."
+      },
+      "logits": {},
+      "selector": "guard",
+      "tool": "visit_kitchen",
+      "observation": {
+        "event": "obstacle",
+        "target": "kitchen",
+        "cell": [
+          10,
+          4
+        ],
+        "range_m": 0.5291427373886108
+      }
+    },
+    {
+      "step": 4,
+      "start_s": 13.949999999,
+      "end_s": 15.149999999997043,
+      "context": "Observation: visit_side: arrived side | inspect: rejected side apple | visit_kitchen: obstacle kitchen",
+      "options": {
+        "detour": "Mark the detected obstacle and compute a safe A* detour.",
+        "wait": "Wait one second, then check if the path is clear."
+      },
+      "logits": {
+        "detour": 14.91312,
+        "wait": 15.83655
+      },
+      "selector": "Qwen2.5-0.5B-Instruct/ONNX-int8",
+      "tool": "wait",
+      "observation": {
+        "event": "obstacle",
+        "target": "kitchen",
+        "cell": [
+          10,
+          4
+        ],
+        "range_m": 0.47527116537094116
+      }
+    },
+    {
+      "step": 5,
+      "start_s": 15.149999999,
+      "end_s": 34.350000000010645,
+      "context": "Observation: visit_side: arrived side | inspect: rejected side apple | visit_kitchen: obstacle kitchen | wait: obstacle kitchen",
+      "options": {
+        "detour": "Mark the detected obstacle and compute a safe A* detour."
+      },
+      "logits": {},
+      "selector": "guard",
+      "tool": "detour",
+      "observation": {
+        "event": "arrived",
+        "target": "kitchen"
+      }
+    },
+    {
+      "step": 6,
+      "start_s": 34.35,
+      "end_s": 34.40000000001053,
+      "context": "Observation: inspect: rejected side apple | visit_kitchen: obstacle kitchen | wait: obstacle kitchen | detour: arrived kitchen",
+      "options": {
+        "inspect": "Inspect the current worktop using the RGB camera."
+      },
+      "logits": {},
+      "selector": "guard",
+      "tool": "inspect",
+      "observation": {
+        "event": "seen",
+        "target": "kitchen",
+        "image": "view-02.png",
+        "pose": {
+          "xy": [
+            8.386102602419975,
+            -2.9090836768625907
+          ],
+          "pixel_edges": [
+            163,
+            319
+          ],
+          "range_m": 0.42292372408886425
+        },
+        "ok": true,
+        "label": "mug",
+        "scores": {
+          "mug": 0.9980946183204651,
+          "apple": 0.0006954839918762445,
+          "empty": 0.0012099707964807749
+        },
+        "threshold": 0.8
+      }
+    },
+    {
+      "step": 7,
+      "start_s": 34.4,
+      "end_s": 48.6999999999772,
+      "context": "Observation: visit_kitchen: obstacle kitchen | wait: obstacle kitchen | detour: arrived kitchen | inspect: seen kitchen mug",
+      "options": {
+        "grasp": "Use the current RGB target to grasp and verify lift.",
+        "inspect": "Double-check the target with a fresh image."
+      },
+      "logits": {
+        "grasp": 14.27995,
+        "inspect": 12.4298
+      },
+      "selector": "Qwen2.5-0.5B-Instruct/ONNX-int8",
+      "tool": "grasp",
+      "observation": {
+        "event": "miss",
+        "commanded_xy": [
+          8.458102602419974,
+          -2.9090836768625907
+        ],
+        "forces_n": {
+          "kitchen_top": 1.5699960420901233
+        }
+      }
+    },
+    {
+      "step": 8,
+      "start_s": 48.699999999,
+      "end_s": 62.999999999943874,
+      "context": "Observation: wait: obstacle kitchen | detour: arrived kitchen | inspect: seen kitchen mug | grasp: miss",
+      "options": {
+        "recover": "Open, retreat and stow before checking the mug again."
+      },
+      "logits": {},
+      "selector": "guard",
+      "tool": "recover",
+      "observation": {
+        "event": "recovered"
+      }
+    },
+    {
+      "step": 9,
+      "start_s": 62.999999999,
+      "end_s": 63.04999999994376,
+      "context": "Observation: detour: arrived kitchen | inspect: seen kitchen mug | grasp: miss | recover: recovered",
+      "options": {
+        "inspect": "Inspect the current worktop using the RGB camera."
+      },
+      "logits": {},
+      "selector": "guard",
+      "tool": "inspect",
+      "observation": {
+        "event": "seen",
+        "target": "kitchen",
+        "image": "view-03.png",
+        "pose": {
+          "xy": [
+            8.385176768152107,
+            -2.9117830190933303
+          ],
+          "pixel_edges": [
+            164,
+            319
+          ],
+          "range_m": 0.4256372577430356
+        },
+        "ok": true,
+        "label": "mug",
+        "scores": {
+          "mug": 0.9978839755058289,
+          "apple": 0.0008495046058669686,
+          "empty": 0.0012665189569815993
+        },
+        "threshold": 0.8
+      }
+    },
+    {
+      "step": 10,
+      "start_s": 63.049999999,
+      "end_s": 63.09999999994364,
+      "context": "Observation: inspect: seen kitchen mug | grasp: miss | recover: recovered | inspect: seen kitchen mug",
+      "options": {
+        "grasp": "Use the current RGB target to grasp and verify lift.",
+        "inspect": "Double-check the target with a fresh image."
+      },
+      "logits": {
+        "grasp": 13.79813,
+        "inspect": 16.27903
+      },
+      "selector": "Qwen2.5-0.5B-Instruct/ONNX-int8",
+      "tool": "inspect",
+      "observation": {
+        "event": "seen",
+        "target": "kitchen",
+        "image": "view-04.png",
+        "pose": {
+          "xy": [
+            8.38517693150559,
+            -2.9117629275426835
+          ],
+          "pixel_edges": [
+            164,
+            319
+          ],
+          "range_m": 0.4256372577430356
+        },
+        "ok": true,
+        "label": "mug",
+        "scores": {
+          "mug": 0.9976014494895935,
+          "apple": 0.0008786225225776434,
+          "empty": 0.0015199430054053664
+        },
+        "threshold": 0.8
+      }
+    },
+    {
+      "step": 11,
+      "start_s": 63.099999999,
+      "end_s": 81.80000000002653,
+      "context": "Observation: grasp: miss | recover: recovered | inspect: seen kitchen mug | inspect: seen kitchen mug",
+      "options": {
+        "grasp": "Use the current RGB target to grasp and verify lift."
+      },
+      "logits": {},
+      "selector": "guard",
+      "tool": "grasp",
+      "observation": {
+        "event": "lifted",
+        "commanded_xy": [
+          8.38517693150559,
+          -2.9117629275426835
+        ],
+        "lift_m": 0.13891810542330596
+      }
+    },
+    {
+      "step": 12,
+      "start_s": 81.8,
+      "end_s": 106.70000000014542,
+      "context": "Observation: recover: recovered | inspect: seen kitchen mug | inspect: seen kitchen mug | grasp: lifted",
+      "options": {
+        "transport": "Carry the verified mug to the living room."
+      },
+      "logits": {},
+      "selector": "guard",
+      "tool": "transport",
+      "observation": {
+        "event": "arrived",
+        "target": "drop"
+      }
+    },
+    {
+      "step": 13,
+      "start_s": 106.7,
+      "end_s": 129.20000000025286,
+      "context": "Observation: inspect: seen kitchen mug | inspect: seen kitchen mug | grasp: lifted | transport: arrived drop",
+      "options": {
+        "place": "Lower, release and verify the mug on the destination table."
+      },
+      "logits": {},
+      "selector": "guard",
+      "tool": "place",
+      "observation": {
+        "event": "placed",
+        "error_m": 0.001219082132212299,
+        "tilt_deg": 0.015066462178117015,
+        "speed_m_s": 8.114670009281491e-05,
+        "support_n": 1.5696430415394265,
+        "position": [
+          2.401161937987962,
+          -2.3096311350420415,
+          0.4349565666612617
+        ]
+      }
+    }
+  ],
+  "routes": [
+    {
+      "target": "side",
+      "path": [
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ]
+      ],
+      "avoided": [],
+      "outcome": "arrived"
+    },
+    {
+      "target": "kitchen",
+      "path": [
+        [
+          8,
+          4
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          14,
+          4
+        ]
+      ],
+      "avoided": [],
+      "blocked_cell": [
+        10,
+        4
+      ],
+      "range_m": 0.5291427373886108
+    },
+    {
+      "target": "kitchen",
+      "path": [
+        [
+          9,
+          4
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          14,
+          4
+        ]
+      ],
+      "avoided": [],
+      "blocked_cell": [
+        10,
+        4
+      ],
+      "range_m": 0.47527116537094116
+    },
+    {
+      "target": "kitchen",
+      "path": [
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          14,
+          4
+        ]
+      ],
+      "avoided": [
+        [
+          10,
+          4
+        ]
+      ],
+      "outcome": "arrived"
+    },
+    {
+      "target": "drop",
+      "path": [
+        [
+          14,
+          4
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "avoided": [
+        [
+          10,
+          4
+        ]
+      ],
+      "outcome": "arrived"
+    }
+  ],
+  "perception": [
+    {
+      "event": "rejected",
+      "target": "side",
+      "image": "view-01.png",
+      "pose": null,
+      "ok": false,
+      "label": "apple",
+      "scores": {
+        "mug": 0.0001105042319977656,
+        "apple": 0.9990046620368958,
+        "empty": 0.000884861801750958
+      },
+      "threshold": 0.8
+    },
+    {
+      "event": "seen",
+      "target": "kitchen",
+      "image": "view-02.png",
+      "pose": {
+        "xy": [
+          8.386102602419975,
+          -2.9090836768625907
+        ],
+        "pixel_edges": [
+          163,
+          319
+        ],
+        "range_m": 0.42292372408886425
+      },
+      "ok": true,
+      "label": "mug",
+      "scores": {
+        "mug": 0.9980946183204651,
+        "apple": 0.0006954839918762445,
+        "empty": 0.0012099707964807749
+      },
+      "threshold": 0.8
+    },
+    {
+      "event": "seen",
+      "target": "kitchen",
+      "image": "view-03.png",
+      "pose": {
+        "xy": [
+          8.385176768152107,
+          -2.9117830190933303
+        ],
+        "pixel_edges": [
+          164,
+          319
+        ],
+        "range_m": 0.4256372577430356
+      },
+      "ok": true,
+      "label": "mug",
+      "scores": {
+        "mug": 0.9978839755058289,
+        "apple": 0.0008495046058669686,
+        "empty": 0.0012665189569815993
+      },
+      "threshold": 0.8
+    },
+    {
+      "event": "seen",
+      "target": "kitchen",
+      "image": "view-04.png",
+      "pose": {
+        "xy": [
+          8.38517693150559,
+          -2.9117629275426835
+        ],
+        "pixel_edges": [
+          164,
+          319
+        ],
+        "range_m": 0.4256372577430356
+      },
+      "ok": true,
+      "label": "mug",
+      "scores": {
+        "mug": 0.9976014494895935,
+        "apple": 0.0008786225225776434,
+        "empty": 0.0015199430054053664
+      },
+      "threshold": 0.8
+    }
+  ],
+  "localization_errors_m": [
+    0.0009220495370294655,
+    0.0019638909752242137,
+    0.0019455989482015455
+  ],
+  "grasps": [
+    {
+      "event": "miss",
+      "commanded_xy": [
+        8.458102602419974,
+        -2.9090836768625907
+      ],
+      "forces_n": {
+        "kitchen_top": 1.5699960420901233
+      },
+      "injected_offset_m": 0.072
+    },
+    {
+      "event": "lifted",
+      "commanded_xy": [
+        8.38517693150559,
+        -2.9117629275426835
+      ],
+      "lift_m": 0.13891810542330596,
+      "injected_offset_m": 0.0
+    }
+  ],
+  "replans": 1,
+  "cart_contacts": 0,
+  "min_cart_to_base_center_m": 0.41472923882922896,
+  "mcu": {
+    "mode": "SIL",
+    "packets": 6458,
+    "ticks": 25828,
+    "crc_errors": 0,
+    "faults": 0,
+    "final_state": 0,
+    "stop_confirmed": true
+  },
+  "ros2": {
+    "cmd_vel": 2582,
+    "odom": 2583,
+    "scan": 2583,
+    "camera/image_raw": 4,
+    "arm/joint_trajectory": 13,
+    "joint_states": 26,
+    "gripper/gap_mm": 4,
+    "gripper/measured_mm": 2583,
+    "h743/status": 2583
+  },
+  "arm": {
+    "carry_samples": 498,
+    "placed": true,
+    "lift_m": 0.13891810542330596,
+    "min_pad_force_n": 9.952789649092225,
+    "max_tilt_deg": 0.42697589015489795,
+    "placement": {
+      "error_m": 0.001219082132212299,
+      "tilt_deg": 0.015066462178117015,
+      "speed_m_s": 8.114670009281491e-05,
+      "support_n": 1.5696430415394265,
+      "position": [
+        2.401161937987962,
+        -2.3096311350420415,
+        0.4349565666612617
+      ]
+    },
+    "segments": 13
+  }
+}

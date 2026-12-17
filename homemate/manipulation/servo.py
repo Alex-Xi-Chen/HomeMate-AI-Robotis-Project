@@ -149,16 +149,20 @@ class Servo:
         return self.planner.solve(x, y, z, inv @ level)
 
     def pickup(self):
+        self.acquire(KITCHEN, "kitchen_top")
+
+    def acquire(self, target, support):
+        """Plan from the current parked pose to the selected worktop."""
         if not self.has_object:
             raise ManipulationError("empty_grasp")
-        self.move("approach", self.aim(KITCHEN, CLEARANCE_Z))
-        self.move("descend", self.aim(KITCHEN, TABLE_Z + CUP_H))
+        self.move("approach", self.aim(target, CLEARANCE_Z))
+        self.move("descend", self.aim(target, TABLE_Z + CUP_H))
         self.grip(True)
         require_grip(self.sim, contacts(self.sim))
         self.holding = True
-        self.move("lift", self.aim(KITCHEN, CLEARANCE_Z))
+        self.move("lift", self.aim(target, CLEARANCE_Z))
         lift = float(self.sim.data.body("cup").xpos[2] - CUP_H - TABLE_Z)
-        if lift < 0.1 or "kitchen_top" in contacts(self.sim):
+        if lift < 0.1 or support in contacts(self.sim):
             raise ManipulationError("lift_failed")
         self.metrics["lift_m"] = lift
         self.move("stow", self.planner.state(HOME))

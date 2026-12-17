@@ -2,9 +2,35 @@
 
 [项目首页](../README.md) · [机械臂运行手册](manipulation/README.md) · [训练与视觉](embodied/README.md) · [实验记录](results/README.md)
 
-HomeMate 有两条任务入口。二维应用从对话开始，三维配送从固定的咖啡任务开始。二者共用设备状态、导航和技能分发接口。机械设计单独生成，修改 CAD 参数不会自动改写控制器。
+HomeMate 有三个入口。二维应用处理对话，固定路线基线评估导航与接触，自主配送根据传感器反馈选择工具。三者共用公寓地图，两个三维入口复用差速底盘、视觉校验、机械臂规划与接触验收。机械设计单独生成，修改 CAD 参数不会自动改写控制器。
 
-## 一杯咖啡如何送达
+## 自主配送
+
+`python -m homemate.autonomy` 启动[自主找杯任务](autonomy/README.md)。[任务状态](../homemate/autonomy/react.py)限制可用动作，[本地 Qwen](../homemate/autonomy/qwen.py)在多个选项间选择。每个工具返回观察值后重新评估下一步。主机编译 [H743 控制核心](../hardware/HM-H743/firmware/)，在 MuJoCo 步进期间读取编码器并更新轮速和夹爪。主回路不打开串口。
+
+```mermaid
+flowchart TD
+    A["任务目标与最新观察"] --> B["ReAct 工具选择与动作约束"]
+    B --> C["检查候选台面"]
+    C --> D["A* 与 ROS 2 里程计、激光"]
+    D -->|挡路| E["停车并回报阻挡格"]
+    E --> A
+    D -->|停稳| F["RGB → CLIP 分类 → 杯身几何定位"]
+    F --> A
+    B --> G["MoveIt 2 规划六轴轨迹"]
+    G --> H["夹持、抬升与松爪验收"]
+    H -->|安全抓空| I["松爪撤回，清空旧定位"]
+    I --> A
+    H -->|持杯| A
+    H -->|稳定落桌| J["完成"]
+    D <-->|速度与编码器| K["H743 控制核心与 MuJoCo"]
+    H <-->|夹指行程与接触| K
+    K -->|故障| L["停机并锁存"]
+```
+
+[六场景结果](autonomy/suite.json) · [ROS 2 与 H743 接口](autonomy/README.md#控制链路) · [视频与截图](autonomy/README.md#演示中的关键时刻)
+
+## 二维交互与固定路线配送
 
 ```mermaid
 flowchart TD
@@ -25,7 +51,7 @@ flowchart TD
     I -->|是，轻量模式| O["库存状态模拟交接"]
 ```
 
-图中三维分支需要向技能层注入底盘或机械臂对象。默认二维应用在网格中执行任务并播放路径动画。运行 `python -m homemate.embodied --arm` 才会创建 MoveIt 规划器及带接触的物理场景。
+图中三维分支需要向技能层注入底盘或机械臂对象。默认二维应用在网格中执行任务并播放路径动画。固定路线模式运行 `python -m homemate.embodied --arm` 时创建 MoveIt 规划器及带接触的物理场景。
 
 ## 模块选择与边界
 
@@ -40,7 +66,7 @@ flowchart TD
 | 视觉 | 224 × 224 RGB 输入，CLIP 匹配三条英文描述。选用量化 ONNX，推理只依赖本地 CPU | [视觉](../homemate/embodied/vision.py) · [权重文件校验](../homemate/embodied/fetch.py) |
 | 机械臂 | 统一六轴顺序、关节轴向和连杆长度，生成 URDF、SRDF，降低规划和仿真之间的几何偏差 | [运动学模型](../homemate/manipulation/model.py) · [物理场景](../homemate/manipulation/scene.py) |
 | 轨迹 | KDL 解逆运动学，OMPL RRTConnect 在停稳的底盘坐标系中规划。MoveIt 校验起终点及轨迹并做时间参数化 | [规划器](../homemate/manipulation/planner.py) |
-| 接触验证 | 位置电机跟踪插值目标，读取双指法向力、杯子位姿和桌面支撑力。失败时停止任务 | [轨迹](../homemate/manipulation/trajectory.py) · [验收](../homemate/manipulation/servo.py) |
+| 接触验证 | 位置电机跟踪插值目标，读取双指法向力、杯子位姿和桌面支撑力。自主任务对满足条件的抓空允许一次重试，其他抓取异常停止任务 | [轨迹](../homemate/manipulation/trajectory.py) · [验收](../homemate/manipulation/servo.py) |
 | 六轴控制仿真 | 将 S4R 装配合成为关节刚体，逐步计算前馈、反馈和电机电流，检验带载误差与扰动恢复 | [建模与控制](../matlab/) · [MATLAB 与 Simulink 对照](matlab/README.md) |
 | 机械工程 | CadQuery 参数化实体与装配，Open CASCADE 消隐投影与布尔干涉检查，ReportLab 与 openpyxl 导出计算书及工作簿 | [Rev B 源码](../homemate/cad/revb/) · [选型依据](cad/revb/README.md) |
 
@@ -58,10 +84,10 @@ flowchart TD
 | 方法 | 驱动职责 |
 | --- | --- |
 | `observe()` | 返回新鲜的 `Feedback(time_s, x, y, yaw, front_m)` |
-| `step(Velocity(linear, angular))` | 应用一次指令并返回下一帧测量。MuJoCo 每次推进 25 个 2 ms 物理步 |
+| `step(Velocity(linear, angular))` | 应用一次指令并返回下一帧测量。自主配送每次推进 50 个 1 ms 物理步，固定路线基线推进 25 个 2 ms 物理步 |
 | `stop()` | 下发零速度。到达、超时、异常或中断时由 `Drive.follow` 调用 |
 
-前进速度不超过 0.35 m/s，转向速度不超过 ±1.4 rad/s。前方 ±30° 扇区取 13 条射线，距底盘中心 0.30 m 内触发停车，制动仍需距离。时间戳停滞、传感器更新间隔过大、起点不符或超时都会结束行驶。到达判定要求实测位置距目标不超过 0.035 m。
+前进速度指令上限为 0.35 m/s，角速度指令限于 ±1.4 rad/s。前方 ±30° 扇区取 13 条射线，距底盘中心 0.30 m 内触发停车，制动仍需距离。时间戳停滞、传感器更新间隔过大、起点不符或超时都会结束行驶。到达判定要求实测位置距目标不超过 0.035 m。
 
 安装 [底盘依赖](../requirements-control.txt) 后，可在仓库根目录运行以下程序。
 
@@ -96,7 +122,7 @@ python -m homemate.control --block-door
 | `odom` | `nav_msgs/msg/Odometry` | 返回底盘位姿 |
 | `scan` | `sensor_msgs/msg/LaserScan` | 返回测距 |
 | `camera/image_raw` | `sensor_msgs/msg/Image` | 取杯前按需回传 RGB8 图像 |
-| `arm/joint_trajectory` | `trajectory_msgs/msg/JointTrajectory` | 六关节轨迹或夹爪开合目标 |
+| `arm/joint_trajectory` | `trajectory_msgs/msg/JointTrajectory` | 六关节轨迹。固定路线基线还通过该话题发送夹爪目标 |
 | `joint_states` | `sensor_msgs/msg/JointState` | 按请求回传六轴与两指的实测位置 |
 
 机械臂模式使用 MoveItPy 规划，MuJoCo 端控制器接收轨迹。尚未通过外部 `FollowJointTrajectory` 动作服务器驱动实机。
@@ -118,7 +144,7 @@ python -m homemate.control --rosbridge ws://127.0.0.1:9090
 | 主机接口 | 与配送仿真的衔接 |
 | --- | --- |
 | `cmd_vel`、`odom` | 消息类型与底盘仿真一致。里程计由轮编码器积分，未融合测距、IMU 或外部定位 |
-| `gripper/gap_mm`、`gripper/measured_mm` | 使用毫米表示两指总开口。仿真的关节轨迹需要另作转换 |
+| `gripper/gap_mm`、`gripper/measured_mm` | 自主配送使用相同的毫米开度接口。固定路线实验单独使用关节轨迹 |
 | `h743/status`、`h743/arm`、`h743/home`、`h743/stop`、`h743/reset` | 状态上报与显式操作分开。服务应答仅确认请求已安排，最终状态以反馈帧为准 |
 
 现有演示不会自动连接硬件。主控没有发布 `scan` 或图像，也没有提供六轴轨迹接口。已完成的[虚拟串口联调](../hardware/HM-H743/validation/README.md)验证了 ROS 消息、帧收发与控制状态机。接入真实底盘前仍需独立验证驱动器、传感器、急停和制动距离。

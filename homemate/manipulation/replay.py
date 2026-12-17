@@ -129,23 +129,9 @@ def compose(rgb, row, photo, report):
     return out
 
 
-def render(folder: Path, video: Path, stills: Path | None = None):
-    import mujoco as mj
-
-    report = json.loads((folder / "result.json").read_text())
-    if not report.get("manipulation", {}).get("placed") or not report["ok"]:
-        raise ValueError("The replay expects a completed physical mug delivery")
-    rows = [json.loads(line) for line in (folder / "trace.jsonl").read_text().splitlines()]
-    photo = Image.open(folder / "camera.png").resize((280, 280))
-    sim = build_sim(Apartment(), "mug")
-    cam = mj.MjvCamera()
-    mj.mjv_defaultCamera(cam)
-    options = mj.MjvOption()
-    options.flags[mj.mjtVisFlag.mjVIS_RANGEFINDER] = False
-    if stills:
-        stills.mkdir(parents=True, exist_ok=True)
+def encoder_command(video: Path):
     video.parent.mkdir(parents=True, exist_ok=True)
-    cmd = [
+    return [
         "ffmpeg",
         "-nostdin",
         "-loglevel",
@@ -176,9 +162,26 @@ def render(folder: Path, video: Path, stills: Path | None = None):
         "+faststart",
         str(video),
     ]
+
+
+def render(folder: Path, video: Path, stills: Path | None = None):
+    import mujoco as mj
+
+    report = json.loads((folder / "result.json").read_text())
+    if not report.get("manipulation", {}).get("placed") or not report["ok"]:
+        raise ValueError("The replay expects a completed physical mug delivery")
+    rows = [json.loads(line) for line in (folder / "trace.jsonl").read_text().splitlines()]
+    photo = Image.open(folder / "camera.png").resize((280, 280))
+    sim = build_sim(Apartment(), "mug")
+    cam = mj.MjvCamera()
+    mj.mjv_defaultCamera(cam)
+    options = mj.MjvOption()
+    options.flags[mj.mjtVisFlag.mjVIS_RANGEFINDER] = False
+    if stills:
+        stills.mkdir(parents=True, exist_ok=True)
     with (
         mj.Renderer(sim.model, width=888, height=544) as renderer,
-        subprocess.Popen(cmd, stdin=subprocess.PIPE) as encoder,
+        subprocess.Popen(encoder_command(video), stdin=subprocess.PIPE) as encoder,
     ):
         for phase, records in groupby(rows, key=lambda r: r["phase"]):
             batch = list(records)[:: PHASE[phase][2]]

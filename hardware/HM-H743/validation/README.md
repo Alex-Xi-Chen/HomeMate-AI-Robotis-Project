@@ -4,6 +4,12 @@
 
 证据分为电路工程检查、主机端 C 闭环、ROS 2 虚拟串口和独立模型四部分。全部运动数据来自软件。尚无实板时序、温升、负载或安全认证数据。
 
+## 与自主配送联调
+
+[自主找杯实验](../../../docs/autonomy/README.md)将固件中的 `control.c` 和 `wire.c` 接到 MuJoCo 的轮轴反馈与双指电机模型。仿真进程只在内存里交换协议帧。另用[整段任务回放](replay_mission.py)验证实际 ROS 2 串口桥，全部端口由脚本在本地分配。该脚本从录制文件恢复底盘速度及双指目标，持续续发两路话题，避免触发 150 ms 命令过期保护。
+
+在仓库根目录、已安装 pyserial 的 ROS 2 Jazzy 环境执行 `python hardware/HM-H743/validation/replay_mission.py docs/autonomy/episodes.zip`。本轮 2,582 条速度指令、4 次夹爪开合及正常停车记录见[串口实测数据](../../../docs/autonomy/results/serial-replay.json)。这里使用 Linux 虚拟串口和虚拟电机，未连接实板。
+
 ## 电路与构建
 
 - KiCad 9.0.2 重新生成两板 XML 网表，与归档逐项比对。两板的 ERC、DRC、原理图一致性均无违规，未连接焊盘为 0。主控有 44 条有效网络、194 个已连接端子，另有 55 个 MCU 未用引脚显式标记 NC。连接器共 54 个触点，包括与 HM-ENC4 逐一核对的 20 个 IDC 触点。见 [ERC](erc.txt)、[DRC](drc.txt)、[网表](netlist.xml)、[I/O 分配检查](io.json)。

@@ -1,0 +1,280 @@
+{
+  "scenario": "near",
+  "goal": "请找到白色咖啡杯，送到客厅桌上。",
+  "policy": "Qwen2.5-0.5B-Instruct/ONNX-int8",
+  "fixture": {
+    "mug": "side",
+    "cart": false,
+    "misses": 0,
+    "interlock": false,
+    "decoy": true,
+    "offset": 0.026
+  },
+  "status": "delivered",
+  "delivered": true,
+  "elapsed_s": 66.74999999995467,
+  "events": [
+    {
+      "step": 1,
+      "start_s": 0.1,
+      "end_s": 10.999999999999343,
+      "context": "Observation: no table inspected yet.",
+      "options": {
+        "visit_side": "Search the side table, 4 steps away.",
+        "visit_kitchen": "Search the kitchen table, 10 steps away."
+      },
+      "logits": {
+        "visit_side": 15.05228,
+        "visit_kitchen": 13.61012
+      },
+      "selector": "Qwen2.5-0.5B-Instruct/ONNX-int8",
+      "tool": "visit_side",
+      "observation": {
+        "event": "arrived",
+        "target": "side"
+      }
+    },
+    {
+      "step": 2,
+      "start_s": 10.999999999,
+      "end_s": 11.049999999999315,
+      "context": "Observation: visit_side: arrived side",
+      "options": {
+        "inspect": "Inspect the current worktop using the RGB camera."
+      },
+      "logits": {},
+      "selector": "guard",
+      "tool": "inspect",
+      "observation": {
+        "event": "seen",
+        "target": "side",
+        "image": "view-01.png",
+        "pose": {
+          "xy": [
+            4.825698763338831,
+            -2.910659490272518
+          ],
+          "pixel_edges": [
+            87,
+            246
+          ],
+          "range_m": 0.41703281313285945
+        },
+        "ok": true,
+        "label": "mug",
+        "scores": {
+          "mug": 0.9972556233406067,
+          "apple": 0.0008225969504565,
+          "empty": 0.0019217919325456023
+        },
+        "threshold": 0.8
+      }
+    },
+    {
+      "step": 3,
+      "start_s": 11.049999999,
+      "end_s": 29.750000000013376,
+      "context": "Observation: visit_side: arrived side | inspect: seen side mug",
+      "options": {
+        "grasp": "Use the current RGB target to grasp and verify lift.",
+        "inspect": "Double-check the target with a fresh image."
+      },
+      "logits": {
+        "grasp": 15.46093,
+        "inspect": 15.21626
+      },
+      "selector": "Qwen2.5-0.5B-Instruct/ONNX-int8",
+      "tool": "grasp",
+      "observation": {
+        "event": "lifted",
+        "commanded_xy": [
+          4.825698763338831,
+          -2.910659490272518
+        ],
+        "lift_m": 0.13909617802542718
+      }
+    },
+    {
+      "step": 4,
+      "start_s": 29.75,
+      "end_s": 44.34999999998734,
+      "context": "Observation: visit_side: arrived side | inspect: seen side mug | grasp: lifted",
+      "options": {
+        "transport": "Carry the verified mug to the living room."
+      },
+      "logits": {},
+      "selector": "guard",
+      "tool": "transport",
+      "observation": {
+        "event": "arrived",
+        "target": "drop"
+      }
+    },
+    {
+      "step": 5,
+      "start_s": 44.349999999,
+      "end_s": 66.74999999995467,
+      "context": "Observation: visit_side: arrived side | inspect: seen side mug | grasp: lifted | transport: arrived drop",
+      "options": {
+        "place": "Lower, release and verify the mug on the destination table."
+      },
+      "logits": {},
+      "selector": "guard",
+      "tool": "place",
+      "observation": {
+        "event": "placed",
+        "error_m": 0.0006392012217093732,
+        "tilt_deg": 0.014582354818271108,
+        "speed_m_s": 0.00011277059881114504,
+        "support_n": 1.5702186462521133,
+        "position": [
+          2.4006180133049098,
+          -2.309836789225879,
+          0.4349567041560125
+        ]
+      }
+    }
+  ],
+  "routes": [
+    {
+      "target": "side",
+      "path": [
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ]
+      ],
+      "avoided": [],
+      "outcome": "arrived"
+    },
+    {
+      "target": "drop",
+      "path": [
+        [
+          8,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "avoided": [],
+      "outcome": "arrived"
+    }
+  ],
+  "perception": [
+    {
+      "event": "seen",
+      "target": "side",
+      "image": "view-01.png",
+      "pose": {
+        "xy": [
+          4.825698763338831,
+          -2.910659490272518
+        ],
+        "pixel_edges": [
+          87,
+          246
+        ],
+        "range_m": 0.41703281313285945
+      },
+      "ok": true,
+      "label": "mug",
+      "scores": {
+        "mug": 0.9972556233406067,
+        "apple": 0.0008225969504565,
+        "empty": 0.0019217919325456023
+      },
+      "threshold": 0.8
+    }
+  ],
+  "localization_errors_m": [
+    0.0007250316859127953
+  ],
+  "grasps": [
+    {
+      "event": "lifted",
+      "commanded_xy": [
+        4.825698763338831,
+        -2.910659490272518
+      ],
+      "lift_m": 0.13909617802542718,
+      "injected_offset_m": 0.0
+    }
+  ],
+  "replans": 0,
+  "cart_contacts": 0,
+  "min_cart_to_base_center_m": null,
+  "mcu": {
+    "mode": "SIL",
+    "packets": 3336,
+    "ticks": 13338,
+    "crc_errors": 0,
+    "faults": 0,
+    "final_state": 0,
+    "stop_confirmed": true
+  },
+  "ros2": {
+    "cmd_vel": 1333,
+    "odom": 1334,
+    "scan": 1334,
+    "camera/image_raw": 1,
+    "arm/joint_trajectory": 9,
+    "joint_states": 18,
+    "gripper/gap_mm": 2,
+    "gripper/measured_mm": 1334,
+    "h743/status": 1334
+  },
+  "arm": {
+    "carry_samples": 292,
+    "placed": true,
+    "lift_m": 0.13909617802542718,
+    "min_pad_force_n": 9.925765430631667,
+    "max_tilt_deg": 0.42637962396008144,
+    "placement": {
+      "error_m": 0.0006392012217093732,
+      "tilt_deg": 0.014582354818271108,
+      "speed_m_s": 0.00011277059881114504,
+      "support_n": 1.5702186462521133,
+      "position": [
+        2.4006180133049098,
+        -2.309836789225879,
+        0.4349567041560125
+      ]
+    },
+    "segments": 9
+  }
+}

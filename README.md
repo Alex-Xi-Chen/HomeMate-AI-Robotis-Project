@@ -1,8 +1,31 @@
 # HomeMate · 家庭服务机器人
 
-HomeMate 从客厅驶向厨房，用车载相机确认台面上有杯子，夹起杯子并带回客厅，再把它放到桌面的圆标上。
+**“请找到白色咖啡杯，送到客厅桌上。”** HomeMate 先检查边桌，看到苹果后转向厨房。推车挡路时，它停车、复测并绕行。第一次抓空后，它松爪撤臂，用新图像重新定位，第二次夹起白杯，送回客厅。
 
-[观看 36 秒配送回放](docs/media/HomeMate-arm.mp4?raw=true) · [查看逐步截图与实验数据](docs/results/README.md) · [下载机械设计包](docs/cad/revb/HomeMate-RevB.zip?raw=true) · [三板控制系统](#三板控制系统) · [有限元分析](#有限元分析) · [肩座优化](#肩座优化) · [六轴控制仿真](#六轴控制仿真) · [快速运行](#快速运行)
+[播放或下载 66 秒演示](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-autonomy.mp4) · [逐帧看过程](docs/autonomy/README.md#演示中的关键时刻) · [源码](homemate/autonomy/) · [技术选型与复现](docs/autonomy/README.md) · [下载六组实验记录](docs/autonomy/episodes.zip?raw=true) · [快速运行](#快速运行)
+
+[![HomeMate 在 MuJoCo 中主动找杯、避开移动推车、识别抓空并重试，点击下载 MP4](docs/media/HomeMate-autonomy-preview.gif)](docs/media/HomeMate-autonomy.mp4?raw=true)
+
+*上方为加速预览。完整版是 1280 × 720 的 H.264 视频，可下载后用浏览器或本地播放器打开。视频由本轮 MuJoCo 轨迹、车载相机图像和传感器记录重建，右侧标出决策来源、规划路线、夹指力和桌面支撑力。*
+
+## 自主找物与失败恢复
+
+本地 **Qwen2.5 + 受约束的 ReAct** 根据工具返回的观察选择下一步，**CLIP** 比对相机画面和三条文字描述，几何定位估计杯身位置。ROS 2 Jazzy 传递速度、测距、图像、夹爪和关节消息，MoveIt 2 规划六轴轨迹。MuJoCo 与 **STM32H743 的 C 控制器** 同步运行，左右轮和双指受闭环控制。
+
+| 演示中的事件 | 机器人如何处理 | 本轮仿真结果 |
+| --- | --- | --- |
+| 两个候选台面 | 检查边桌，排除苹果，前往厨房 | 白杯相对得分从 0.011% 变为 99.81% |
+| 推车进入原路线 | 激光发现阻挡，等待 1 秒后重新规划 | 首次测距 0.529 m，绕行 1 次，推车接触记录为 0 |
+| 首次抓空 | 测试注入 72 mm 横向偏差，确认杯子仍在台面后撤回、重拍、重算轨迹 | 第二次抓取成功，杯底抬升 13.89 cm |
+| 运输与放置 | 498 个运输采样点检查双侧夹持，松爪后继续检查支撑与稳定性 | 单侧最小法向力 9.95 N，最大倾角 0.43°，落点偏差 1.22 mm |
+
+[六个场景](docs/autonomy/suite.json)均通过各自验收。三组完成配送，另三组验证目标缺失、连续两次抓空、驱动许可被撤销时的停止行为。[13 步决策与执行记录](docs/autonomy/results/recovery.json)中有 4 步由模型在多个合法动作间选择。模型不能直接发布电机指令。
+
+**验证范围**为已知公寓地图、两个标定台面和固定尺寸的白杯。H743 使用软件在环，主机编译并运行固件控制核心，另用 Linux 虚拟串口验证现有 ROS 2 桥。[整段指令回放](docs/autonomy/results/serial-replay.json)中虚拟车速出现约 13.8% 超调，仍需台架整定。三块 PCB 尚未上电，六轴机械臂仍在仿真中运行。以上数值不能作为实机精度或安全认证依据。
+
+## 机械设计与其他实验
+
+[固定路线配送回放](docs/media/HomeMate-arm.mp4?raw=true) · [实验数据](docs/results/README.md) · [下载机械设计包](docs/cad/revb/HomeMate-RevB.zip?raw=true) · [三板控制系统](#三板控制系统) · [有限元分析](#有限元分析) · [肩座优化](#肩座优化) · [六轴控制仿真](#六轴控制仿真)
 
 ![HomeMate Rev B 的两种姿态，左侧为空爪收纳，右侧为伸臂持杯](docs/images/revb-studio.jpg)
 
@@ -10,7 +33,7 @@ HomeMate 从客厅驶向厨房，用车载相机确认台面上有杯子，夹�
 
 HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二维家庭交互、三维具身智能仿真、移动机械臂设计和 MATLAB 闭环控制实验。**取杯、搬运和放置已经在 MuJoCo 中完成接触验证，硬件仍处于样机设计阶段。** 运行三维实验无需大模型 API 密钥。
 
-## 一次完整的配送
+## 固定路线配送基线
 
 [![机械臂下降、双指夹紧、抬升和放置的仿真动图，点击查看完整 MP4](docs/media/HomeMate-arm-preview.gif)](docs/media/HomeMate-arm.mp4?raw=true)
 
@@ -38,12 +61,13 @@ HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二�
 | 环节 | 技术 | 在项目中解决的问题 |
 | --- | --- | --- |
 | 家庭交互 | Python、Pygame、MockLLM，可选 Claude、OpenAI、LangGraph | 二维公寓中处理对话、情绪反馈、设备操作和多步任务 |
+| 三维任务决策 | 受约束的 ReAct、Qwen2.5-0.5B-Instruct INT8、ONNX Runtime | 按观察选择台面、等待、绕行、复看或抓取。限制重试次数，出现驱动故障时停止 |
 | 任务与导航 | 共享技能接口、代价地图、A* | 将目标设备转为可停靠的网格位置，保留路线拐点 |
 | 底盘控制 | MuJoCo、差速运动学、比例控制或 PPO | 根据位姿误差以 20 Hz 调整车速与转向，逐步核对里程计和前方距离 |
 | 策略训练 | Gymnasium、Stable-Baselines3、PyTorch、NumPy | 训练 65,536 步，导出轻量策略，用 CPU 在五个动作中选择 |
 | 视觉确认 | CLIP ViT-B/32、量化 ONNX、ONNX Runtime | 车载 RGB 图像与杯子、苹果、空台面三类文本匹配，杯子须排名第一且相对得分至少 80% |
 | 机械臂规划 | ROS 2 Jazzy、MoveIt 2、KDL、OMPL RRTConnect | 求六关节逆解、检查碰撞、规划带时间戳的关节轨迹 |
-| 操作与验收 | MuJoCo 2 ms 物理步长、位置电机、双指接触 | 模拟关节跟踪、夹持、搬运与松爪，检查杯子姿态和支撑力 |
+| 操作与验收 | MuJoCo 自主任务步长 1 ms、基线 2 ms、位置电机、双指接触 | 模拟关节跟踪、夹持、搬运与松爪，检查杯子姿态和支撑力 |
 | 六轴控制 | MATLAB R2025b、Simulink、ROS Toolbox、GNU Octave、MuJoCo | 计算空间与载荷，比较 PID、LQR 和受约束 MPC，核对经 ROS 2 返回的逐步状态 |
 | 机器人主控 | STM32H743VIT6、四路定时器正交计数、20 kHz PWM、C、ROS 2 Jazzy | 以 200 Hz 闭环控制左右轮和双指，向上位机回传里程计、开口与故障 |
 | 编码器接口 | KiCad 9、TPD2E2U06、74LVC2G17、IDC20 | 接收四组 5 V 霍尔编码器 A/B 信号，滤波、施密特整形并输出 3.3 V 逻辑 |
@@ -51,7 +75,7 @@ HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二�
 | 有限元分析 | Gmsh、scikit-fem、CHOLMOD、CalculiX、VTK | 用三维二次四面体计算 7 个承力件的位移与等效应力，比较不同网格和安装约束 |
 | 肩座优化 | 静力凝聚、牛顿迭代、库仑摩擦、Goodman 修正与 Miner 累积损伤 | 对比两版肩座的刚度、18 颗螺栓轴力、法兰压力与疲劳应力幅 |
 
-三维配送由 Python 编排任务顺序，PPO 负责局部行驶，CLIP 负责类别确认，MoveIt 2 负责机械臂轨迹。二维对话代理与三维实验共用技能接口。各模块的输入、输出和设计取舍见[系统架构与控制接口](docs/architecture.md)。
+[自主任务](docs/autonomy/README.md)使用 A* 和比例控制跟踪路线，结合激光测距重规划。下方 PPO 数据来自固定路线基线。各模块的输入、输出和设计取舍见[系统架构与控制接口](docs/architecture.md)。
 
 ### 车载相机看到了什么
 
@@ -211,26 +235,30 @@ HM-ENC4 把左右轮和两根夹指的八路 A/B 信号通过 IDC20 排线送到
 ```bash
 git clone https://github.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project.git
 cd HomeMate-AI-Robotis-Project
+python -m homemate.autonomy.verify docs/autonomy/episodes.zip
 python docs/results/verify.py
 python docs/fea/verify.py
 python docs/shoulder/verify.py
 python docs/matlab/verify.py
 ```
 
-[分环境测试记录](docs/results/README.md#二维交互与自动化测试)共覆盖 191 项测试，离线评测通过 20 个场景、109 条判据。下面三种方案可独立安装。使用相机识别的三维实验首次运行 `fetch` 时，需联网下载并校验约 156 MB 的量化 CLIP 模型与分词器。
+[分环境测试记录](docs/results/README.md#二维交互与自动化测试)覆盖早期的 191 项测试，离线评测通过 20 个场景、109 条判据。[自主任务测试](docs/autonomy/README.md#验证与边界)单独列出。下面三种方案可独立安装。使用相机识别的三维实验首次运行 `fetch` 时，需联网下载并校验约 156 MB 的量化 CLIP 模型与分词器。
 
-### 方案一 · 六轴抓取与放置
+### 方案一 · 自主找杯与六轴抓放
 
-在具有 EGL 支持的 Linux 上安装 Micromamba 后执行。此模式自动启用原生 ROS 2 仿真节点。
+在支持 EGL 的 Linux 上准备 Micromamba 和 C 编译器。此方案自动启用原生 ROS 2 仿真节点，首次运行还需下载约 519 MB 的 Qwen 模型和分词器。
 
 ```bash
 micromamba create -y -p "$PWD/runs/moveit" -f environment-moveit.yml
 micromamba run -p "$PWD/runs/moveit" python -m pip install -r requirements-embodied.txt pytest
 micromamba run -p "$PWD/runs/moveit" python -m homemate.embodied.fetch
-micromamba run -p "$PWD/runs/moveit" python -m homemate.embodied --arm --scene all
+micromamba run -p "$PWD/runs/moveit" python -m homemate.autonomy.qwen
+micromamba run -p "$PWD/runs/moveit" python -m homemate.autonomy --scenario all
 ```
 
-正常场景应输出 `delivered`，苹果与空台面为 `visual_rejection`，挡路场景为 `blocked`。批量测试四项均符合预期时退出码为 0。详见[机械臂实验、ROS 2 话题与回放](docs/manipulation/README.md)。
+只运行视频场景时用 `--scenario recovery`。六场景批量运行全部符合预期时返回 0，结果写入 `runs/autonomy/`。详见[环境配置、技术选型与视频重建](docs/autonomy/README.md#复现实验)。
+
+同一环境可执行 `python -m homemate.embodied --arm --scene all` 复现[固定路线四场景](docs/manipulation/README.md)。该入口遇到苹果或空台面时取消取杯，通道被挡时停车。
 
 ### 方案二 · 在 CPU 上体验三维导航与视觉
 

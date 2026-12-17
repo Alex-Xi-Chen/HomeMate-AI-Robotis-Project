@@ -2,26 +2,28 @@
 
 import json
 import os
-import pty
-import time
-
-from plant import Plant, compile_core, DT
-
-# Restrict bench traffic to the machine, with a per-process ROS namespace.
-os.environ.setdefault("ROS_DOMAIN_ID", "88")
-os.environ.pop("ROS_LOCALHOST_ONLY", None)
-os.environ["ROS_AUTOMATIC_DISCOVERY_RANGE"] = "LOCALHOST"
-import rclpy
-from rclpy.executors import SingleThreadedExecutor
-from geometry_msgs.msg import Twist
-from nav_msgs.msg import Odometry
-from std_msgs.msg import Float32, UInt32MultiArray
-from std_srvs.srv import Trigger
-from bridge import HMBridge
-from protocol import IDLE, ARMED, READY, FAULT
 
 
 def main():
+    # Keep pytest collection independent of ROS and avoid changing discovery on import.
+    import pty
+    import time
+
+    from plant import Plant, compile_core, DT
+
+    # Restrict bench traffic to the machine, with a per-process ROS namespace.
+    os.environ.setdefault("ROS_DOMAIN_ID", "88")
+    os.environ.pop("ROS_LOCALHOST_ONLY", None)
+    os.environ["ROS_AUTOMATIC_DISCOVERY_RANGE"] = "LOCALHOST"
+    import rclpy
+    from rclpy.executors import SingleThreadedExecutor
+    from geometry_msgs.msg import Twist
+    from nav_msgs.msg import Odometry
+    from std_msgs.msg import Float32, UInt32MultiArray
+    from std_srvs.srv import Trigger
+    from bridge import HMBridge
+    from protocol import IDLE, ARMED, READY, FAULT
+
     if not __debug__:
         raise RuntimeError("Assertions required")
     master, slave = pty.openpty()
