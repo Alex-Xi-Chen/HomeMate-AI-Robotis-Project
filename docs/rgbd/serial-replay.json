@@ -1,0 +1,36 @@
+{
+  "transport": "ROS 2 Jazzy / HMBridge / Linux PTY / C control.c + wire.c",
+  "source": "recovery/trace.jsonl",
+  "samples_20hz": 2437,
+  "elapsed_s": 121.882,
+  "max_publisher_lag_ms": 82.811,
+  "accepted_frames": 6079,
+  "status_received": 6100,
+  "odom_received": 6099,
+  "peak_speed_m_s": 0.398049,
+  "jaw_transitions": [
+    {
+      "start_sample": 773,
+      "target_mm": 91.9,
+      "reached_mm": 91.92500305175781
+    },
+    {
+      "start_sample": 936,
+      "target_mm": 126.0,
+      "reached_mm": 126.0
+    },
+    {
+      "start_sample": 1274,
+      "target_mm": 91.8,
+      "reached_mm": 91.80000305175781
+    },
+    {
+      "start_sample": 2167,
+      "target_mm": 126.0,
+      "reached_mm": 126.0
+    }
+  ],
+  "crc_errors": 0,
+  "faults": 0,
+  "idle_zero_output": true
+}

@@ -1,14 +1,32 @@
 # HomeMate · 家庭服务机器人
 
-**“请找到白色咖啡杯，送到客厅桌上。”** HomeMate 先检查边桌，看到苹果后转向厨房。推车挡路时，它停车、复测并绕行。第一次抓空后，它松爪撤臂，用新图像重新定位，第二次夹起白杯，送回客厅。
+**“请找到白色咖啡杯，送到客厅桌上。”** HomeMate 在边桌只看到了苹果。它绕过挡路的推车，在厨房台面上分出苹果和白杯，测量杯径与杯把方向。第一次抓空后，机器人松爪撤回，重新拍摄并调整夹爪，第二次夹起白杯，送到客厅。
 
-[播放或下载 66 秒演示](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-autonomy.mp4) · [逐帧看过程](docs/autonomy/README.md#演示中的关键时刻) · [源码](homemate/autonomy/) · [技术选型与复现](docs/autonomy/README.md) · [下载六组实验记录](docs/autonomy/episodes.zip?raw=true) · [快速运行](#快速运行)
+[直接下载 69 秒演示](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-RGBD.mp4) · [分步截图](docs/rgbd/README.md#配送演示) · [七项升级与技术选型](docs/rgbd/README.md#七项升级与技术选型) · [源码](homemate/rgbd/) · [训练记录](docs/rgbd/README.md#训练结果) · [四种方案对比](docs/rgbd/README.md#四种方案的对照实验) · [快速运行](#快速运行)
 
-[![HomeMate 在 MuJoCo 中主动找杯、避开移动推车、识别抓空并重试，点击下载 MP4](docs/media/HomeMate-autonomy-preview.gif)](docs/media/HomeMate-autonomy.mp4?raw=true)
+[![彩色图、深度图、旋转点云与机械臂配送的加速回放，点击下载完整版](docs/media/HomeMate-RGBD-preview.gif)](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-RGBD.mp4)
 
-*上方为加速预览。完整版是 1280 × 720 的 H.264 视频，可下载后用浏览器或本地播放器打开。视频由本轮 MuJoCo 轨迹、车载相机图像和传感器记录重建，右侧标出决策来源、规划路线、夹指力和桌面支撑力。*
+*视频根据 MuJoCo 轨迹、车载相机和接触记录重建。完整版为 H.264、1280 × 720、20 帧/秒，无声。若浏览器无法播放，可直接下载 MP4，或查看[逐步截图](docs/rgbd/frames/)。*
 
-## 自主找物与失败恢复
+## RGB-D 三维感知与自适应抓取
+
+HomeMate 移植了 [PointNet++ 优化项目](https://github.com/Alex-Xi-Chen/3D-Point-Cloud-Classification-with-Deep-Learning-PointNet-Optimization) 的 MSG 和 SSG 架构。Open3D 将深度图转成米制点云，经 ROS 2 传输。PointNet++ 判断物体形状，CLIP 匹配图像和描述，程序另行检查白色占比和杯把方向。MoveIt 2 规划六轴抓取轨迹，STM32H743 控制核心根据测量结果调整双指开口。
+
+![厨房台面的彩色图像、深度图和物体点云，机器人估计杯径 91.9 mm](docs/rgbd/frames/06-inspect.png)
+
+- **训练**使用机器人视角下的 684 份模拟点云。两种模型在 144 份留出点云上均分对 142 份，分类准确率为 **98.61%**。[训练曲线](docs/rgbd/training.png) · [数据集](docs/rgbd/training/visible.npz?raw=true) · [模型权重](homemate/rgbd/weights/)
+- **抓取**在相同的 23 组布置上分别运行四种方案。融合方案抓稳了 **14/15** 个白杯，对 **8/8** 个非目标场景均拒抓。一只 92 mm 杯子的[杯把与杯身被分成两个实例](docs/rgbd/failure.png)，机器人因此放弃抓取。[逐次结果](docs/rgbd/trials.csv) · [原始记录](docs/rgbd/paired.zip?raw=true)
+- **配送**的六个场景均符合验收条件，三次完成配送，三次按预期终止。视频中的白杯直径为 92 mm，第二次夹爪目标为 91.8 mm，杯底抬升 13.87 cm，落点水平偏差 0.66 mm。[决策与测量](docs/rgbd/recovery.json) · [六场景记录](docs/rgbd/delivery.zip?raw=true)
+
+![四种方案在白杯抓稳、误发指令、总体正确与感知延迟上的对照](docs/rgbd/comparison.png)
+
+**如何选择**　只处理已知白杯时，深度几何在本组试验中抓稳了全部 15 个目标，感知中位耗时 12.8 ms，但会夹起彩色杯和圆罐。需要从混放物品中选出白杯时，融合方案总体正确 22/23，耗时 100.3 ms。四个彩色杯由显式白色检查排除。保留白色和杯把检查时，移除 CLIP 后这组决定没有改变。[查看复算与失败分析](docs/rgbd/README.md#四种方案的对照实验)
+
+**验证边界**　目前面向已标定台面上的近直立圆柱杯，使用单视角模拟深度和已知地图。六轴机械臂与夹爪接触在 MuJoCo 中运行，H743 为软件在环，三块 PCB 尚未上电。虚拟串口回放曾中断一次，单独复测完成。[控制链路与限制](docs/rgbd/README.md#控制链路与限制)
+
+## 单目自主配送基线
+
+[播放或下载 66 秒演示](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-autonomy.mp4) · [逐帧看过程](docs/autonomy/README.md#演示中的关键时刻) · [源码](homemate/autonomy/) · [技术选型与复现](docs/autonomy/README.md) · [下载原版六组记录](docs/autonomy/episodes.zip?raw=true)
 
 本地 **Qwen2.5 + 受约束的 ReAct** 根据工具返回的观察选择下一步，**CLIP** 比对相机画面和三条文字描述，几何定位估计杯身位置。ROS 2 Jazzy 传递速度、测距、图像、夹爪和关节消息，MoveIt 2 规划六轴轨迹。MuJoCo 与 **STM32H743 的 C 控制器** 同步运行，左右轮和双指受闭环控制。
 
@@ -65,7 +83,9 @@ HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二�
 | 任务与导航 | 共享技能接口、代价地图、A* | 将目标设备转为可停靠的网格位置，保留路线拐点 |
 | 底盘控制 | MuJoCo、差速运动学、比例控制或 PPO | 根据位姿误差以 20 Hz 调整车速与转向，逐步核对里程计和前方距离 |
 | 策略训练 | Gymnasium、Stable-Baselines3、PyTorch、NumPy | 训练 65,536 步，导出轻量策略，用 CPU 在五个动作中选择 |
-| 视觉确认 | CLIP ViT-B/32、量化 ONNX、ONNX Runtime | 车载 RGB 图像与杯子、苹果、空台面三类文本匹配，杯子须排名第一且相对得分至少 80% |
+| RGB-D 与点云 | MuJoCo、Open3D、ROS 2 PointCloud2、PyTorch PointNet++ MSG / SSG | 按实例识别形状，拟合杯子中心、轴向和杯把，按实测直径设置开口 |
+| 多模态融合 | CLIP ViT-B/32、PointNet++、颜色与几何约束 | 联合两种类别得分，只对唯一满足抓取条件的白杯发出指令 |
+| 单目视觉基线 | CLIP ViT-B/32、量化 ONNX、ONNX Runtime | 车载 RGB 图像与杯子、苹果、空台面三类文本匹配，杯子须排名第一且相对得分至少 80% |
 | 机械臂规划 | ROS 2 Jazzy、MoveIt 2、KDL、OMPL RRTConnect | 求六关节逆解、检查碰撞、规划带时间戳的关节轨迹 |
 | 操作与验收 | MuJoCo 自主任务步长 1 ms、基线 2 ms、位置电机、双指接触 | 模拟关节跟踪、夹持、搬运与松爪，检查杯子姿态和支撑力 |
 | 六轴控制 | MATLAB R2025b、Simulink、ROS Toolbox、GNU Octave、MuJoCo | 计算空间与载荷，比较 PID、LQR 和受约束 MPC，核对经 ROS 2 返回的逐步状态 |
@@ -75,7 +95,7 @@ HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二�
 | 有限元分析 | Gmsh、scikit-fem、CHOLMOD、CalculiX、VTK | 用三维二次四面体计算 7 个承力件的位移与等效应力，比较不同网格和安装约束 |
 | 肩座优化 | 静力凝聚、牛顿迭代、库仑摩擦、Goodman 修正与 Miner 累积损伤 | 对比两版肩座的刚度、18 颗螺栓轴力、法兰压力与疲劳应力幅 |
 
-[自主任务](docs/autonomy/README.md)使用 A* 和比例控制跟踪路线，结合激光测距重规划。下方 PPO 数据来自固定路线基线。各模块的输入、输出和设计取舍见[系统架构与控制接口](docs/architecture.md)。
+[RGB-D 任务](docs/rgbd/README.md)和[单目自主任务](docs/autonomy/README.md)使用 A* 和比例控制跟踪路线，结合激光测距重规划。下方 PPO 数据来自固定路线基线。各模块的输入、输出和设计取舍见[系统架构与控制接口](docs/architecture.md)。
 
 ### 车载相机看到了什么
 
@@ -235,6 +255,8 @@ HM-ENC4 把左右轮和两根夹指的八路 A/B 信号通过 IDC20 排线送到
 ```bash
 git clone https://github.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project.git
 cd HomeMate-AI-Robotis-Project
+python -m homemate.rgbd.audit
+python -m homemate.autonomy.verify docs/rgbd/delivery.zip
 python -m homemate.autonomy.verify docs/autonomy/episodes.zip
 python docs/results/verify.py
 python docs/fea/verify.py
@@ -242,23 +264,24 @@ python docs/shoulder/verify.py
 python docs/matlab/verify.py
 ```
 
-[分环境测试记录](docs/results/README.md#二维交互与自动化测试)覆盖早期的 191 项测试，离线评测通过 20 个场景、109 条判据。[自主任务测试](docs/autonomy/README.md#验证与边界)单独列出。下面三种方案可独立安装。使用相机识别的三维实验首次运行 `fetch` 时，需联网下载并校验约 156 MB 的量化 CLIP 模型与分词器。
+[分环境测试记录](docs/results/README.md#二维交互与自动化测试)覆盖早期的 191 项测试，离线评测通过 20 个场景、109 条判据。[自主任务测试](docs/autonomy/README.md#验证与边界)和[三维感知回归](docs/rgbd/tests.txt)单独列出。下面三种方案可独立安装。使用相机识别的三维实验首次运行 `fetch` 时，需联网下载并校验约 156 MB 的量化 CLIP 模型与分词器。
 
-### 方案一 · 自主找杯与六轴抓放
+### 方案一 · RGB-D 自主找杯与六轴抓放
 
 在支持 EGL 的 Linux 上准备 Micromamba 和 C 编译器。此方案自动启用原生 ROS 2 仿真节点，首次运行还需下载约 519 MB 的 Qwen 模型和分词器。
 
 ```bash
 micromamba create -y -p "$PWD/runs/moveit" -f environment-moveit.yml
-micromamba run -p "$PWD/runs/moveit" python -m pip install -r requirements-embodied.txt pytest
-micromamba run -p "$PWD/runs/moveit" python -m homemate.embodied.fetch
-micromamba run -p "$PWD/runs/moveit" python -m homemate.autonomy.qwen
-micromamba run -p "$PWD/runs/moveit" python -m homemate.autonomy --scenario all
+PY="$PWD/runs/moveit/bin/python"
+"$PY" -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+"$PY" -m pip install -r requirements-rgbd.txt pytest
+export MUJOCO_GL=egl OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+"$PY" -m homemate.embodied.fetch
+"$PY" -m homemate.autonomy.qwen
+"$PY" -m homemate.rgbd --scenario recovery
 ```
 
-只运行视频场景时用 `--scenario recovery`。六场景批量运行全部符合预期时返回 0，结果写入 `runs/autonomy/`。详见[环境配置、技术选型与视频重建](docs/autonomy/README.md#复现实验)。
-
-同一环境可执行 `python -m homemate.embodied --arm --scene all` 复现[固定路线四场景](docs/manipulation/README.md)。该入口遇到苹果或空台面时取消取杯，通道被挡时停车。
+六场景批量验收使用 `--scenario all`，记录写入 `runs/rgbd/delivery/`。运行 `"$PY" -m homemate.rgbd.recheck` 可从发布的 RGB-D 帧和留出点云重新推理。原单目入口 `"$PY" -m homemate.autonomy --scenario all` 仍可使用。详见[复现实验](docs/rgbd/README.md#复现实验)。
 
 ### 方案二 · 在 CPU 上体验三维导航与视觉
 

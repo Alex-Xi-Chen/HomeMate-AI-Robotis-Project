@@ -113,6 +113,51 @@ def validate(folder, expected=None):
             ),
             "language_policy",
         )
+    if "camera/points" in data["ros2"]:
+        check(
+            all(
+                data["ros2"][name] == len(views)
+                for name in (
+                    "camera/depth/image_raw",
+                    "camera/camera_info",
+                    "camera/points",
+                )
+            ),
+            "rgbd_sync",
+        )
+        check(
+            all(
+                v["mode"] == "fusion"
+                and v["cloud_points"] > 0
+                and (folder / v["scan"]).is_file()
+                for v in views
+            ),
+            "pointcloud",
+        )
+        check(
+            all(
+                sum(c["accepted"] for c in v["instances"]) == 1
+                and any(
+                    c["pose"] == v["pose"]
+                    and c["accepted"]
+                    and c["white_fraction"] >= 0.60
+                    and c["pose"]["yaw_rad"] is not None
+                    and math.isclose(
+                        math.sqrt(c["pointnet"]["mug"] * c["clip"]["mug"]),
+                        v["scores"]["mug"],
+                    )
+                    for c in v["instances"]
+                )
+                for v in views
+                if v["event"] == "seen"
+            ),
+            "fusion_decision",
+        )
+        if data["fixture"]["clutter"]:
+            check(
+                any(len(v["instances"]) >= 2 and v["event"] == "seen" for v in views),
+                "instance_separation",
+            )
     attempts = [i for i, e in enumerate(events) if e["tool"] == "grasp"]
     check(
         len(attempts) == len(picks) <= 2
@@ -126,6 +171,15 @@ def validate(folder, expected=None):
         "fresh_grasp",
     )
     for i, pick in zip(attempts, picks):
+        if "camera/points" in data["ros2"]:
+            chosen = events[i - 1]["observation"]["pose"]
+            check(
+                84 <= pick["gap_mm"] <= 100
+                and pick["gap_mm"] == chosen["gap_mm"]
+                and pick["yaw_rad"] == chosen["yaw_rad"]
+                and abs(chosen["diameter_mm"] - data["fixture"]["diameter_mm"]) < 3,
+                "adaptive_grasp",
+            )
         if pick["event"] == "miss":
             f = pick["forces_n"]
             check(
@@ -283,6 +337,7 @@ if __name__ == "__main__":
                         "plans.json",
                         "result.json",
                         *[v["image"] for v in views],
+                        *[v["scan"] for v in views if "scan" in v],
                     ]:
                         if Path(file).name != file:
                             raise ValueError("Expected a filename")

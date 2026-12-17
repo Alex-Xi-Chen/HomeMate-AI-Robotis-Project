@@ -16,3 +16,6 @@ hardware/**/*.gbrjob binary linguist-generated=true
 hardware/*.zip binary linguist-generated=true
 hardware/**/firmware/release/*.elf binary linguist-generated=true
 hardware/**/firmware/release/*.bin binary linguist-generated=true
+docs/rgbd/*.zip binary linguist-generated=true
+docs/rgbd/**/*.npz binary linguist-generated=true
+homemate/rgbd/weights/*.npz binary

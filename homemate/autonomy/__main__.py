@@ -11,12 +11,21 @@ from .react import DEFAULT_GOAL, Rules
 from .scene import SCENARIOS
 
 
-def main():
+def main(*, rgbd=False):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--scenario", choices=[*SCENARIOS, "all"], default="recovery")
     ap.add_argument("--agent", choices=["qwen", "rules"], default="qwen")
     ap.add_argument("--goal", default=DEFAULT_GOAL)
-    ap.add_argument("--out", type=Path, default=Path("runs/autonomy"))
+    ap.add_argument(
+        "--out",
+        type=Path,
+        default=Path("runs/rgbd/delivery" if rgbd else "runs/autonomy"),
+    )
+    if rgbd:
+        ap.add_argument(
+            "--weights", type=Path, help="Directory of trained PointNet++ .npz files"
+        )
+        ap.add_argument("--variant", choices=["msg", "ssg"], default="msg")
     args = ap.parse_args()
     os.environ["ROS_AUTOMATIC_DISCOVERY_RANGE"] = "OFF"
     os.environ.setdefault("ROS_LOG_DIR", str(args.out.resolve() / "ros"))
@@ -33,14 +42,31 @@ def main():
     from .verify import validate
 
     policy = Qwen() if args.agent == "qwen" else Rules()
-    verify = CupVerifier()
+    detector = None
+    cases = SCENARIOS
+    if rgbd:
+        from ..rgbd.fixtures import deliveries
+        from ..rgbd.perception import Detector
+
+        cases = deliveries()
+        detector = Detector("fusion", variant=args.variant, weights=args.weights)
+    verify = CupVerifier() if detector is None else None
     suite = args.scenario == "all"
     planner = Planner()
     report = []
     try:
-        for name in SCENARIOS if suite else [args.scenario]:
+        for name in cases if suite else [args.scenario]:
             path = args.out / name
-            result = run(name, path, planner, verify, policy, args.goal)
+            result = run(
+                name,
+                path,
+                planner,
+                verify,
+                policy,
+                args.goal,
+                case=cases[name],
+                detector=detector,
+            )
             checked = validate(path)
             print(name, result["status"], checked, flush=True)
             report.append(checked)

@@ -2,6 +2,8 @@
 
 [返回首页](../../README.md) · [直接下载视频](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-autonomy.mp4) · [完整源代码](../../homemate/autonomy/) · [六场景数据包](episodes.zip?raw=true) · [验收结果](suite.json) · [复现实验](#复现实验)
 
+本页记录固定杯径的单目基线。新版本见 [RGB-D、PointNet++ 与自适应抓取](../rgbd/README.md)。
+
 给机器人一个目标，让它在已知公寓内判断杯子在哪里、路是否能走、刚才是否真的抓住了杯子。演示场景同时加入苹果、移动推车和一次偏离杯身的抓取。最终杯子在客厅桌面上独立站稳。
 
 [![自主找杯、避障、抓取重试及落桌的加速回放](../media/HomeMate-autonomy-preview.gif)](../media/HomeMate-autonomy.mp4?raw=true)

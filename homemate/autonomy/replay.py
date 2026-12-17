@@ -142,8 +142,10 @@ def minimap(draw, row, route):
     )
 
 
-def compose(rgb, row, event, route, pick, photo, last):
+def compose(rgb, row, event, route, pick, photo, last, *, fusion=False):
     title, caption = describe(row, event, pick, last)
+    if fusion and pick and row["phase"] == "approach" and not pick["injected_offset_m"]:
+        caption = f"按新点云调整夹爪至 {pick['gap_mm']:.1f} mm，手腕偏转 {math.degrees(pick['yaw_rad']):+.1f}°"
     out = Image.new("RGB", (1280, 720), BG)
     d = ImageDraw.Draw(out)
 
@@ -155,7 +157,9 @@ def compose(rgb, row, event, route, pick, photo, last):
     label(
         1254,
         38,
-        "ReAct    +    CLIP    +    ROS 2    +    MoveIt 2",
+        "RGB-D   /   CLIP   +   PointNet++   /   MoveIt 2"
+        if fusion
+        else "ReAct    +    CLIP    +    ROS 2    +    MoveIt 2",
         19,
         SOFT,
         True,
@@ -214,6 +218,7 @@ def render(folder, video, stills):
     report = json.loads((folder / "result.json").read_text())
     if not report["delivered"] or not validate(folder)["passed"]:
         raise ValueError("Expected a validated delivery")
+    fusion = report["perception"][0].get("mode") == "fusion"
     home = Apartment()
     case = Scenario(**report["fixture"])
     sim = ManipulatorBase(
@@ -259,6 +264,16 @@ def render(folder, video, stills):
                     photo = pic.resize((290, 290))
             for phase, records in groupby(group, key=lambda row: row["phase"]):
                 group_rows = list(records)
+                if fusion and phase == "inspect":
+                    from ..rgbd.panels import SensorPanel
+
+                    panel = SensorPanel(folder, group_rows[0], event)
+                    if stills:
+                        panel.frame(0.07).save(stills / f"{step:02d}-{phase}.png")
+                    if video:
+                        for k in range(68):
+                            pipe.stdin.write(panel.frame(k / 68).tobytes())
+                    continue
                 stride = (
                     1
                     if phase == "travel" and event["observation"]["event"] == "obstacle"
@@ -297,7 +312,14 @@ def render(folder, video, stills):
                     renderer.update_scene(sim.data, camera=cam, scene_option=options)
                     last = index == len(selected) - 1
                     frame = compose(
-                        renderer.render(), row, event, route, pick, photo, last
+                        renderer.render(),
+                        row,
+                        event,
+                        route,
+                        pick,
+                        photo,
+                        last,
+                        fusion=fusion,
                     )
                     if stills and index == still:
                         frame.save(stills / f"{step:02d}-{phase}.png")

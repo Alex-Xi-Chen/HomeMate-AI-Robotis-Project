@@ -1,0 +1,6 @@
+ROS 2 Jazzy / HMBridge / Linux PTY / C control.c + wire.c
+Input: docs/rgbd/delivery.zip, recovery
+A video render was running concurrently. The run aborted at the READY-state check.
+RuntimeError: Lost control at sample 2338, status=[0, 5843, 23392, 0, 1, 0], lag=0.08477062100428157
+Publisher lag is recorded in seconds. The feedback gap was not instrumented.
+The cause cannot be determined from this log alone.

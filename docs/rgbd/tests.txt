@@ -1,0 +1,29 @@
+$ runs/moveit/bin/python -m pytest -q -rs --tb=short
+...........................................................s............ [ 36%]
+........................................................................ [ 72%]
+.......................................................                  [100%]
+=============================== warnings summary ===============================
+tests/test_embodied.py::test_native_ros2_roundtrip
+  runs/moveit/lib/python3.12/site-packages/lark/utils.py:163: DeprecationWarning: module 'sre_parse' is deprecated
+    import sre_parse
+
+tests/test_embodied.py::test_native_ros2_roundtrip
+  runs/moveit/lib/python3.12/site-packages/lark/utils.py:164: DeprecationWarning: module 'sre_constants' is deprecated
+    import sre_constants
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_cad.py:8: could not import 'cadquery': No module named 'cadquery'
+SKIPPED [1] tests/test_cad_revb.py:8: could not import 'cadquery': No module named 'cadquery'
+SKIPPED [1] tests/test_fea.py:9: could not import 'cadquery': No module named 'cadquery'
+SKIPPED [1] tests/test_shoulder.py:7: could not import 'cadquery': No module named 'cadquery'
+SKIPPED [1] tests/test_embodied.py:127: could not import 'stable_baselines3': No module named 'stable_baselines3'
+198 passed, 5 skipped, 2 warnings in 74.33s (0:01:14)
+
+$ runs/cad/bin/python -m pytest -q tests/test_cad.py tests/test_cad_revb.py tests/test_fea.py tests/test_shoulder.py --tb=short
+.........................                                                [100%]
+25 passed in 29.69s
+
+$ .venv/bin/python -m pytest -q tests/test_embodied.py::test_training_environment_and_export --tb=short
+.                                                                        [100%]
+1 passed in 4.24s

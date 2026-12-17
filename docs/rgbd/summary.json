@@ -1,0 +1,62 @@
+{
+  "mono": {
+    "targets": 15,
+    "non_targets": 8,
+    "accepted_targets": 10,
+    "held_targets": 4,
+    "false_commands": 2,
+    "wrong_holds": 0,
+    "correct": 10,
+    "mean_xy_mm": 23.2097,
+    "mean_diameter_error_mm": 4.8,
+    "common_n": 9,
+    "paired_mean_xy_mm": 22.1587,
+    "median_ms": 56.95,
+    "p95_ms": 78.626
+  },
+  "depth": {
+    "targets": 15,
+    "non_targets": 8,
+    "accepted_targets": 15,
+    "held_targets": 15,
+    "false_commands": 6,
+    "wrong_holds": 6,
+    "correct": 17,
+    "mean_xy_mm": 0.434,
+    "mean_diameter_error_mm": 0.2782,
+    "common_n": 9,
+    "paired_mean_xy_mm": 0.3953,
+    "median_ms": 12.765,
+    "p95_ms": 15.91
+  },
+  "pointnet": {
+    "targets": 15,
+    "non_targets": 8,
+    "accepted_targets": 14,
+    "held_targets": 14,
+    "false_commands": 4,
+    "wrong_holds": 4,
+    "correct": 18,
+    "mean_xy_mm": 0.4291,
+    "mean_diameter_error_mm": 0.2669,
+    "common_n": 9,
+    "paired_mean_xy_mm": 0.3953,
+    "median_ms": 17.953,
+    "p95_ms": 25.884
+  },
+  "fusion": {
+    "targets": 15,
+    "non_targets": 8,
+    "accepted_targets": 14,
+    "held_targets": 14,
+    "false_commands": 0,
+    "wrong_holds": 0,
+    "correct": 22,
+    "mean_xy_mm": 0.4291,
+    "mean_diameter_error_mm": 0.2669,
+    "common_n": 9,
+    "paired_mean_xy_mm": 0.3953,
+    "median_ms": 100.339,
+    "p95_ms": 190.91
+  }
+}

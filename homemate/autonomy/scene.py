@@ -31,6 +31,12 @@ class Scenario:
     interlock: bool = False
     decoy: bool = True
     offset: float = 0.0
+    diameter_mm: float = 84.0
+    yaw_deg: float = 0.0
+    color: str = "white"
+    kind: str = "mug"
+    clutter: bool = False
+    handle_scale: float = 1.0
 
 
 SCENARIOS = {
@@ -68,6 +74,9 @@ def populate(root, case):
                 )
             ),
         )
+        from ..rgbd.fixtures import configure
+
+        configure(world, case, STATIONS[case.mug][1])
     if case.decoy:
         # The second free rigid object never supplies labels to the verifier.
         holder = ET.Element("worldbody")
@@ -78,8 +87,7 @@ def populate(root, case):
         xy = STATIONS["kitchen" if case.mug == "side" else "side"][1]
         apple.set("pos", vector((*xy, TABLE_Z + CUP_H + 0.0001)))
         world.append(apple)
-    # Add compliant liners. The C screw controller stops at 84 mm between
-    # carriers. A liner on each face establishes preload on the 84 mm mug.
+    # Each liner extends 5.5 mm past its carrier. The minimum carrier gap is 84 mm.
     for name in ("pad_a", "pad_b"):
         world.find(f".//geom[@name='{name}']").set("size", ".0145 .022 .065")
     if case.cart:
@@ -111,7 +119,7 @@ def populate(root, case):
 
 
 class Twin(ManipulatorBase):
-    def __init__(self, case: Scenario):
+    def __init__(self, case: Scenario, *, parked=False):
         self.case = case
         self.started = None
         self.cycles = 0
@@ -121,12 +129,20 @@ class Twin(ManipulatorBase):
         self.cart_contacts = 0
         self.closest_cart = None
         home = Apartment()
+
+        def reset(sim):
+            initialize(sim)
+            if parked:
+                # Bench evaluation starts facing the side table. Do not change
+                # any joint position after the initial gravity settling step.
+                sim.data.qpos[3:7] = [2**-0.5, 0, 0, -(2**-0.5)]
+
         super().__init__(
             home,
-            home.room("living_room").center,
+            STATIONS["side"][0] if parked else home.room("living_room").center,
             markers=((8, 4), (14, 4)),
             setup_scene=lambda root: populate(root, case),
-            initialize=initialize,
+            initialize=reset,
         )
         self.mcu = H743()
         self.axles = [self.data.joint(n) for n in ("left_axle", "right_axle")]

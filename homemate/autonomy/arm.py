@@ -5,7 +5,7 @@ from __future__ import annotations
 from ..control import Velocity
 from ..manipulation import ManipulationError
 from ..manipulation.model import HOME
-from ..manipulation.scene import PADS
+from ..manipulation.scene import CUP_H, PADS, TABLE_Z
 from ..manipulation.servo import CLEARANCE_Z, Servo, contacts, tilt
 from .firmware import JawTopics
 
@@ -16,10 +16,12 @@ class Arm(Servo):
         self.jaw = JawTopics(physics, base)
         self.last_width = self.jaw.feedback()
         self.missed_at = None
+        self.gap_mm = 84.0
+        self.pick_yaw = 0.0
 
     def grip(self, close):
         self.phase("close" if close else "release")
-        goal = 84 if close else 126
+        goal = self.gap_mm if close else 126
         self.jaw.set_gap(goal)
         steady = 0
         for _ in range(260):
@@ -30,12 +32,23 @@ class Arm(Servo):
                 return
         raise ManipulationError("gripper_timeout")
 
-    def try_pick(self, xy, support, *, bias=0.0):
+    def try_pick(self, xy, support, *, bias=0.0, pose=None):
+        pose = pose or {}
+        self.gap_mm = pose.get("gap_mm", 84.0)
+        self.pick_yaw = pose.get("yaw_rad") or 0.0
+        height = pose["xyz"][2] if "xyz" in pose else TABLE_Z + CUP_H
+        if not (
+            84 <= self.gap_mm <= 100
+            and abs(self.pick_yaw) <= 0.72
+            and 0.425 <= height <= 0.445
+            and pose.get("tilt_deg", 0) <= 5
+        ):
+            raise ManipulationError("unsafe_grasp_geometry")
         # A benchmark can perturb the commanded TCP. The outcome always
         # comes from the physical contacts, never from the perturbation flag.
         commanded = (xy[0] + bias, xy[1])
         try:
-            self.acquire(commanded, support)
+            self.acquire(commanded, support, yaw=self.pick_yaw, height=height)
         except ManipulationError as exc:
             if str(exc) != "grip_lost" or self.holding or not self.has_object:
                 raise
@@ -58,6 +71,6 @@ class Arm(Servo):
         if self.missed_at is None or self.holding:
             raise ManipulationError("unsafe_recovery")
         self.grip(False)
-        self.move("retreat", self.aim(self.missed_at, CLEARANCE_Z))
+        self.move("retreat", self.aim(self.missed_at, CLEARANCE_Z, yaw=self.pick_yaw))
         self.move("retract", self.planner.state(HOME))
         self.missed_at = None

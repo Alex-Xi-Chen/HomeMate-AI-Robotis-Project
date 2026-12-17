@@ -21,12 +21,16 @@ def read_commands(archive):
         trace = [json.loads(line) for line in z.open("recovery/trace.jsonl")]
     if not result["delivered"] or len(trace) != result["ros2"]["cmd_vel"] + 1:
         raise ValueError("Expected complete recovery recording")
+    # Earlier fixed-width recordings used 84 mm on every close.
+    targets = iter(pick.get("gap_mm", 84.0) for pick in result["grasps"])
     goal = 126.0
     for i, row in enumerate(trace[1:], 1):
         if abs(row["time_s"] - trace[0]["time_s"] - 0.05 * i) > 1e-5:
             raise ValueError("Unexpected sampling period")
-        if row["phase"] == "close":
-            goal = 84.0
+        if row["phase"] == "close" and trace[i - 1]["phase"] != "close":
+            goal = next(targets, None)
+            if goal is None or not 84.0 <= goal <= 100.0:
+                raise ValueError("Unexpected gripper setpoint")
         elif row["phase"] == "release":
             goal = 126.0
         cmd = row["cmd_vel"]

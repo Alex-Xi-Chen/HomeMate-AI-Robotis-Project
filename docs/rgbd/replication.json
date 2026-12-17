@@ -1,0 +1,55 @@
+{
+  "test": {
+    "msg": {
+      "accuracy": 0.9861111044883728,
+      "loss": 0.08186391741037369,
+      "confusion": [
+        [
+          46,
+          0,
+          2
+        ],
+        [
+          0,
+          48,
+          0
+        ],
+        [
+          0,
+          0,
+          48
+        ]
+      ]
+    },
+    "ssg": {
+      "accuracy": 0.9861111044883728,
+      "loss": 0.07343940436840057,
+      "confusion": [
+        [
+          46,
+          0,
+          2
+        ],
+        [
+          0,
+          48,
+          0
+        ],
+        [
+          0,
+          0,
+          48
+        ]
+      ]
+    }
+  },
+  "reproduced_decisions": 92,
+  "pose_changes_after_blanking_depth_and_pointnet_colors": [],
+  "changed_decisions_without_white_gate": [
+    "blue-80",
+    "red-80",
+    "blue-92",
+    "red-92"
+  ],
+  "changed_decisions_using_pointnet_with_white_and_yaw_gates": []
+}

@@ -1,0 +1,21 @@
+{
+  "visible.npz": {
+    "bytes": 1758149,
+    "original_sha256": "4fa5db04920faa4b7520c0a78c16093afc21f30835d90981d72753603a59f836",
+    "rebuilt_sha256": "4fa5db04920faa4b7520c0a78c16093afc21f30835d90981d72753603a59f836"
+  },
+  "msg.npz": {
+    "bytes": 370342,
+    "original_sha256": "671572da77c78021fe9f694db3c833300509f22e3f0578e0f269f62352c42e3d",
+    "rebuilt_sha256": "671572da77c78021fe9f694db3c833300509f22e3f0578e0f269f62352c42e3d",
+    "training_log_equal_excluding_seconds": true,
+    "selected_epoch": 15
+  },
+  "ssg.npz": {
+    "bytes": 413532,
+    "original_sha256": "f3f71c0ac93dd2b6e75afbfb2de4a27c6841ea24c68f50d2e0d1e8f8e90fc74c",
+    "rebuilt_sha256": "f3f71c0ac93dd2b6e75afbfb2de4a27c6841ea24c68f50d2e0d1e8f8e90fc74c",
+    "training_log_equal_excluding_seconds": true,
+    "selected_epoch": 9
+  }
+}

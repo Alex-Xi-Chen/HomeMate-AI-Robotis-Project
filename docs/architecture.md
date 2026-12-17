@@ -2,11 +2,15 @@
 
 [项目首页](../README.md) · [机械臂运行手册](manipulation/README.md) · [训练与视觉](embodied/README.md) · [实验记录](results/README.md)
 
-HomeMate 有三个入口。二维应用处理对话，固定路线基线评估导航与接触，自主配送根据传感器反馈选择工具。三者共用公寓地图，两个三维入口复用差速底盘、视觉校验、机械臂规划与接触验收。机械设计单独生成，修改 CAD 参数不会自动改写控制器。
+HomeMate 包含三类应用。二维应用处理对话，固定路线基线评估导航与接触，自主配送根据传感器反馈选择工具。三者共用公寓地图，各个三维入口复用差速底盘、视觉校验、机械臂规划与接触验收。机械设计单独生成，修改 CAD 参数不会自动改写控制器。
 
 ## 自主配送
 
-`python -m homemate.autonomy` 启动[自主找杯任务](autonomy/README.md)。[任务状态](../homemate/autonomy/react.py)限制可用动作，[本地 Qwen](../homemate/autonomy/qwen.py)在多个选项间选择。每个工具返回观察值后重新评估下一步。主机编译 [H743 控制核心](../hardware/HM-H743/firmware/)，在 MuJoCo 步进期间读取编码器并更新轮速和夹爪。主回路不打开串口。
+`python -m homemate.rgbd` 启动[多模态自主配送](rgbd/README.md)。MuJoCo 在同一姿态采集 RGB 与米制深度，Open3D 反投影到相机光学坐标系。ROS 2 传输同步的 `camera/image_raw`、`camera/depth/image_raw`、`camera/camera_info`、`camera/points`。订阅端校验时间戳、内参与点云布局，用里程计和标定外参转到台面附近，体素降采样并分离实例。
+
+[三维感知](../homemate/rgbd/perception.py)分别保留实例的米制坐标和供分类的 256 点样本。PointNet++ 处理形状，CLIP 处理像素，两个得分和白色、杯把及可达范围检查共同决定是否允许抓取。[位姿估计](../homemate/rgbd/pose.py)给出中心与旋转矩阵，腕部跟随偏航角，夹爪控制器使用受行程限制的开口。抓空后丢弃旧位姿。
+
+`python -m homemate.autonomy` 保留[单目自主配送基线](autonomy/README.md)。两条路径共用决策和执行代码。[任务状态](../homemate/autonomy/react.py)限制可用动作，[本地 Qwen](../homemate/autonomy/qwen.py)在多个选项间选择。每个工具返回观察值后重新评估下一步。主机编译 [H743 控制核心](../hardware/HM-H743/firmware/)，在 MuJoCo 步进期间读取编码器并更新轮速和夹爪。主回路不打开串口。
 
 ```mermaid
 flowchart TD
@@ -15,7 +19,10 @@ flowchart TD
     C --> D["A* 与 ROS 2 里程计、激光"]
     D -->|挡路| E["停车并回报阻挡格"]
     E --> A
-    D -->|停稳| F["RGB → CLIP 分类 → 杯身几何定位"]
+    D -->|单目基线| F["RGB → CLIP 分类 → 固定杯径定位"]
+    D -->|RGB-D| M["Open3D → PointCloud2 → 实例分割"]
+    M --> N["CLIP 与 PointNet++ 融合、位姿与开口估计"]
+    N --> A
     F --> A
     B --> G["MoveIt 2 规划六轴轨迹"]
     G --> H["夹持、抬升与松爪验收"]
@@ -28,7 +35,7 @@ flowchart TD
     K -->|故障| L["停机并锁存"]
 ```
 
-[六场景结果](autonomy/suite.json) · [ROS 2 与 H743 接口](autonomy/README.md#控制链路) · [视频与截图](autonomy/README.md#演示中的关键时刻)
+[三维感知结果](rgbd/suite.json) · [四种方案对照](rgbd/summary.json) · [单目六场景结果](autonomy/suite.json) · [ROS 2 与 H743 接口](autonomy/README.md#控制链路) · [视频与截图](autonomy/README.md#演示中的关键时刻)
 
 ## 二维交互与固定路线配送
 

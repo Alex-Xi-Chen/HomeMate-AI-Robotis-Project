@@ -27,9 +27,16 @@ def dump(path, value):
 
 
 class Episode:
-    def __init__(self, sim, base, physics, planner, verifier, directory, stream):
+    def __init__(
+        self, sim, base, physics, planner, verifier, directory, stream, *, detector=None
+    ):
         self.sim, self.base, self.physics = sim, base, physics
         self.verify, self.directory, self.stream = verifier, directory, stream
+        self.detector = detector
+        if detector is not None:
+            from ..rgbd.transport import RGBDTopics
+
+            self.camera = RGBDTopics(base, physics)
         self.phase = "start"
         self.scans = []
         self.picks = []
@@ -75,12 +82,23 @@ class Episode:
     def inspect(self, station):
         self.set_phase("inspect")
         state = self.base.step(Velocity())
-        self.physics.publish_image()
-        rgb = self.base.image()
         name = f"view-{len(self.scans) + 1:02d}.png"
+        centre = STATIONS[station][1]
+        if self.detector is None:
+            self.physics.publish_image()
+            rgb = self.base.image()
+            detection = self.verify(rgb)
+            pose = locate(rgb, state, centre) if detection["ok"] else None
+        else:
+            import numpy as np
+
+            rgb, depth, xyz, colors = self.camera.read()
+            detection = self.detector.detect(rgb, xyz, colors, state, centre)
+            pose = detection.pop("pose")
+            scan = name.replace(".png", ".npz")
+            np.savez_compressed(self.directory / scan, depth=depth, xyz=xyz, rgb=colors)
+            detection.update(scan=scan, cloud_points=len(xyz))
         Image.fromarray(rgb).save(self.directory / name)
-        detection = self.verify(rgb)
-        pose = locate(rgb, state, STATIONS[station][1]) if detection["ok"] else None
         observation = {
             "event": "seen" if pose else "rejected",
             "target": station,
@@ -105,8 +123,17 @@ class Episode:
         if tool == "grasp":
             bias = 0.072 if task.attempts < self.sim.case.misses else 0.0
             self.arm.jaw.feedback()
-            result = self.arm.try_pick(task.target["xy"], task.at + "_top", bias=bias)
-            self.picks.append({**result, "injected_offset_m": bias})
+            result = self.arm.try_pick(
+                task.target["xy"], task.at + "_top", bias=bias, pose=task.target
+            )
+            self.picks.append(
+                {
+                    **result,
+                    "gap_mm": self.arm.gap_mm,
+                    "yaw_rad": self.arm.pick_yaw,
+                    "injected_offset_m": bias,
+                }
+            )
             return result
         if tool == "recover":
             self.arm.clear_miss()
@@ -156,11 +183,21 @@ class Episode:
         task.status = "action_limit"
 
 
-def run(name: str, directory: Path, planner, verify, policy, goal: str):
+def run(
+    name: str,
+    directory: Path,
+    planner,
+    verify,
+    policy,
+    goal: str,
+    *,
+    case=None,
+    detector=None,
+):
     from ..embodied.ros2 import ros2_simulation
 
     task = Task(goal)
-    case = SCENARIOS[name]
+    case = case or SCENARIOS[name]
     directory.mkdir(parents=True, exist_ok=True)
     sim = Twin(case)
     events = []
@@ -168,7 +205,9 @@ def run(name: str, directory: Path, planner, verify, policy, goal: str):
         (directory / "trace.jsonl").open("w", encoding="utf-8") as stream,
         ros2_simulation(sim) as (base, physics),
     ):
-        episode = Episode(sim, base, physics, planner, verify, directory, stream)
+        episode = Episode(
+            sim, base, physics, planner, verify, directory, stream, detector=detector
+        )
         episode.loop(task, policy, events)
     arm, nav = episode.arm, episode.nav
     # Ground truth used only AFTER shutdown for the evaluation, not for control.

@@ -57,13 +57,13 @@ def verified_placement(sim):
         or any(n in forces for n in PADS)
     ):
         raise ManipulationError("unstable_placement")
-    return dict(
-        error_m=error,
-        tilt_deg=tilt(cup),
-        speed_m_s=float(speed),
-        support_n=forces["delivery_top"],
-        position=cup.xpos.tolist(),
-    )
+    return {
+        "error_m": error,
+        "tilt_deg": tilt(cup),
+        "speed_m_s": float(speed),
+        "support_n": forces["delivery_top"],
+        "position": cup.xpos.tolist(),
+    }
 
 
 class Servo:
@@ -122,7 +122,7 @@ class Servo:
         times, positions = decode(msg)
         if list(msg.joint_names) != NAMES or max(abs(positions[0] - measured)) > 0.01:
             raise ManipulationError("unexpected_plan_start")
-        self.plans.append(dict(phase=name, times=times.tolist(), positions=positions.tolist()))
+        self.plans.append({"phase": name, "times": times.tolist(), "positions": positions.tolist()})
         self.play(msg)
         error = float(max(abs(self.topics.read()[:6] - positions[-1])))
         self.plans[-1]["final_error_rad"] = error
@@ -140,27 +140,30 @@ class Servo:
         )
         self.play(JointTrajectory(joint_names=list(PADS), points=[start, end]))
 
-    def aim(self, xy, height):
+    def aim(self, xy, height, *, yaw=0.0):
         base = self.sim.data.body("base")
         inv = base.xmat.reshape(3, 3).T
         x, y, z = inv @ (np.array([*xy, height]) - base.xpos)
-        # Close along world Y, clear of the handle which points along -X.
+        # At zero yaw the handle points along -X. Rotate the closing axis with it.
         level = np.array([[0.0, 1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]])
+        if yaw:
+            c, s = math.cos(yaw), math.sin(yaw)
+            level = np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]]) @ level
         return self.planner.solve(x, y, z, inv @ level)
 
     def pickup(self):
         self.acquire(KITCHEN, "kitchen_top")
 
-    def acquire(self, target, support):
+    def acquire(self, target, support, *, yaw=0.0, height=TABLE_Z + CUP_H):
         """Plan from the current parked pose to the selected worktop."""
         if not self.has_object:
             raise ManipulationError("empty_grasp")
-        self.move("approach", self.aim(target, CLEARANCE_Z))
-        self.move("descend", self.aim(target, TABLE_Z + CUP_H))
+        self.move("approach", self.aim(target, CLEARANCE_Z, yaw=yaw))
+        self.move("descend", self.aim(target, height, yaw=yaw))
         self.grip(True)
         require_grip(self.sim, contacts(self.sim))
         self.holding = True
-        self.move("lift", self.aim(target, CLEARANCE_Z))
+        self.move("lift", self.aim(target, CLEARANCE_Z, yaw=yaw))
         lift = float(self.sim.data.body("cup").xpos[2] - CUP_H - TABLE_Z)
         if lift < 0.1 or support in contacts(self.sim):
             raise ManipulationError("lift_failed")
