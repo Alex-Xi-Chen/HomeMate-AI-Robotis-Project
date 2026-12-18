@@ -1,6 +1,6 @@
 # HomeMate · 家庭服务机器人
 
-[软硬件项目经历与关键指标（简历版）](docs/resume.md)
+**简历项目经历**　[具身智能算法](docs/resume-embodied-ai.md) · [机械设计与机电控制](docs/resume-mechatronics.md) · [软硬件综合版](docs/resume.md)
 
 ## Llama 双问调度与并发推理优化
 

@@ -2,6 +2,8 @@
 
 [GitHub 项目](https://github.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project) · [66 秒仿真演示](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-Calibrated.mp4)
 
+**按岗位查看**　[具身智能算法](resume-embodied-ai.md) · [机械设计与机电控制](resume-mechatronics.md)
+
 ## 项目经历
 
 **核心工具**　Python、C/C++、PyTorch、ROS 2、MuJoCo、MoveIt 2、CadQuery、Gmsh、CalculiX、MATLAB/Simulink、KiCad、STM32H743
