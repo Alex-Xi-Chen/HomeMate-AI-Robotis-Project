@@ -2,10 +2,11 @@
 
 [项目首页](../../README.md) · [系统架构](../architecture.md) · [复现机械臂实验](../manipulation/README.md) · [底盘对照](#底盘对照) · [机械设计](../cad/revb/README.md) · [六轴闭环控制](../matlab/README.md)
 
-下面的画面与数据来自软件仿真。希望先看抓取效果时，可以直接看动图或逐帧截图。下表的十一个 MP4 文件都采用 H.264 编码，分辨率为 1280 × 720。若 GitHub 只显示文件名，点击 **Download raw file** 保存后用本地播放器打开。
+下面的画面与数据来自软件仿真。希望先看抓取效果时，可以直接看动图或逐帧截图。下表的十二个 MP4 文件都采用 H.264 编码，分辨率为 1280 × 720。若 GitHub 只显示文件名，点击 **Download raw file** 保存后用本地播放器打开。
 
 | 视频 | 时长 | 主要内容 |
 | --- | --- | --- |
+| [Llama 双问校准与并发推理](../media/HomeMate-Calibrated.mp4?raw=true) | 66 秒 | [换问法、数据拟合、窄道后沿与混放取杯、六请求时间线和三组端到端测速](../calibrated/README.md) |
 | [调度优化与台面后沿抓取](../media/HomeMate-Adaptive.mp4?raw=true) | 66 秒 | [相同输入测速、调换顺序、停靠复核、夹爪路径和后沿取杯全程](../adaptive/README.md) |
 | [智能技能调度](../media/HomeMate-Dispatch.mp4?raw=true) | 70 秒 | [加急和轻拿轻放、同一任务换场景、推车绕行、后沿停机与三组对照](../dispatch/README.md) |
 | [主管与抓取策略](../media/HomeMate-Imitation.mp4?raw=true) | 60 秒 | [Llama 与 Qwen 选点，SmolVLA、Diffusion Policy 和 MoveIt 2 同步抓取、运送及放置](../imitation/README.md) |
@@ -17,6 +18,8 @@
 | [六轴机械臂配送](../media/HomeMate-arm.mp4?raw=true) | 35.9 秒 | 驶向厨房、确认杯子、夹紧、抬升、返回、落桌和撤臂 |
 | [轻量版具身实验](../media/HomeMate-embodied.mp4?raw=true) | 32.7 秒 | PPO 导航、相机输入、CLIP 判断与库存交接 |
 | [三维底盘控制](../media/HomeMate-3D-control.mp4?raw=true) | 18.7 秒 | 差速底盘行驶和反馈控制 |
+
+[双问校准对照](../calibrated/README.md)在 18 个新布局重跑 36 对任务，两版均抓稳并送达 30 次，正确拒抓 6 次。三进程同时接收 6 个请求时，端到端推理中位耗时从 6.132 秒降到 3.428 秒。主要收益来自预先计算 72 种合法摘要的原始分数。[逐次计时](../calibrated/timing.csv)包括排队、传输和感知，不含物理运动。
 
 [调度优化前后对照](../adaptive/README.md)重跑 24 对任务，后沿的两次拦截都变为正确送达。单线程预热后同输入选技能中位耗时下降 44.6%，交换注册顺序后 0/20 次改变选择。另有 8 次后沿配送和 4 次路径诊断。[逐次数据](../adaptive/trials.csv) · [后挡板间隙](../adaptive/paths.png) · [计时样本](../adaptive/profile.json)
 

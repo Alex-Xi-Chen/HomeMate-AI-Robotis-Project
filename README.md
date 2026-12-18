@@ -1,6 +1,29 @@
 # HomeMate · 家庭服务机器人
 
-## 台面后沿取杯与 Llama 调度优化
+## Llama 双问调度与并发推理优化
+
+**同一批 36 项任务，两版均完成 30 次配送和 6 次正确拒抓。** 三个进程同时收到六个请求时，从提交传感器数据到收到动作或拒抓结果，新版中位耗时从 6.132 秒降到 3.428 秒，降低 **44.1%**。替换英文问法后，改选技能的次数从 13 次减少到 4 次。
+
+[下载 66 秒中文演示 MP4](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-Calibrated.mp4) · [完整技术报告与复现步骤](docs/calibrated/README.md) · [代码](homemate/calibrated/) · [72 次闭环结果](docs/calibrated/trials.csv) · [216 次并发计时](docs/calibrated/timing.csv) · [验证记录](docs/calibrated/tests.txt)
+
+[![点击下载视频，查看暮色混放与后沿窄道的两次厨房配送](docs/media/HomeMate-Calibrated-preview.gif)](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-Calibrated.mp4)
+
+| 同一套 18 个新布局 | 上一版单问调度 | 新版双问校准 |
+| --- | ---: | ---: |
+| 任务成功率，含正确拒抓 | 36/36，100% | 36/36，100% |
+| 白杯抓取成功率 | 30/30，100% | 30/30，100% |
+| 更换措辞后改变选择 | 13/30 | **4/30** |
+| 端到端推理中位耗时 | 6.132 秒 | **3.428 秒** |
+| 端到端推理 P95 | 11.296 秒 | **6.221 秒** |
+| 吞吐量 | 0.592 请求/秒 | **1.053 请求/秒** |
+
+Llama 3.2-3B 分别判断“是否需要小心”和“能否快速抓取”。两问分差抵消共同的肯定偏好，使用历史双策略的实测动作生成时间和夹指峰值力[拟合门槛](docs/calibrated/README.md#数据怎样取代手调耗时权重)。新增不对称窄道、后沿遮挡、复杂光照、混放和相似容器。MuJoCo、ROS 2、MoveIt 2 和 STM32H743 软件在环均参与闭环实验，尚未接入实机。
+
+**主要提速来自预计算有限输入的模型分数。** 72 种摘要的双问分数一次构建约 263 秒。接单后仍根据相机观测调度并实时生成动作。只预计算旧版分数、保留原选择规则，中位耗时已降至 3.734 秒。[并发测速](docs/calibrated/README.md#端到端推理速度)每组 72 次，含排队、传输和感知，排除预热、采集和机器人运动。逐次在线双问仍需约 10–12 秒。改写问法仍影响部分轻拿任务，分组留出的综合损失高于旧版，尚未证实可以更好地保护易碎物品。[措辞消融](docs/calibrated/README.md#换种说法的消融) · [窄道取杯截图](docs/calibrated/lift.png) · [六请求时间线](docs/calibrated/queue.png)
+
+**Built with Llama** · [模型来源与许可](docs/imitation/README.md#来源与许可)
+
+## 上一版实验 · 台面后沿取杯与 Llama 调度优化
 
 **原来在台面后沿停机的两次任务，现在都能把白杯送到客厅桌上。** 机器人先根据激光测距前移 47.27 mm，停稳后用第二视角重新测量杯心。下探和抬升时改走腕部直线路径，保留模型预测的关键姿态和原有安全检查。
 
@@ -23,7 +46,7 @@
 
 **Built with Llama** · [模型来源与许可](docs/imitation/README.md#来源与许可)
 
-## 上一版对照实验 · Llama 自动选择与两种固定策略
+## 历史对照实验 · Llama 自动选择与两种固定策略
 
 **同一只白杯，加急配送时选 Diffusion Policy，轻拿轻放时选 SmolVLA。** 这是边桌单杯场景的实测选择。厨房有推车、遮挡和多个物体时，机器人先停车绕行，再换视角复核。即使要求加急，这次主管也选择了 SmolVLA。两种技能都只负责抓取，机械臂指令由独立安全检查把关。
 
@@ -210,7 +233,7 @@ HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二�
 | 环节 | 技术 | 在项目中解决的问题 |
 | --- | --- | --- |
 | 家庭交互 | Python、Pygame、MockLLM，可选 Claude、OpenAI、LangGraph | 二维公寓中处理对话、情绪反馈、设备操作和多步任务 |
-| 智能技能调度 | [Llama 语义判断](homemate/adaptive/manager.py)、RGB-D 摘要、[可达性复核](homemate/adaptive/docking.py) | 结合请求与观测评分，按技能标识选择抓取模型。必要时先低速靠近、停车复拍，再检查抓取轨迹 |
+| 智能技能调度 | [Llama 双问](homemate/calibrated/router.py)、[实测成本校准](homemate/calibrated/fit.py)、RGB-D 摘要、[可达性复核](homemate/adaptive/docking.py) | 结合请求与观测评分，按技能标识选择抓取模型。必要时先低速靠近、停车复拍，再检查抓取轨迹 |
 | 主管与动作学习 | Llama 3.2-3B Q4_K_M、SmolVLA、Diffusion Policy | 主管在合法工具中选点，两类策略根据当前 RGB-D 几何信息、图像和关节反馈预测抓取姿态与开度 |
 | 多智能体协作 | LangGraph、SQLite、ROS 2 Action 和服务、Nav2 NavFn | 共享观察和取物历史，复核疑似目标，给每次动作签发单次许可 |
 | 三维任务决策 | 受约束的 ReAct、Qwen2.5-0.5B-Instruct INT8、ONNX Runtime | 按观察选择台面、等待、绕行、复看或抓取。限制重试次数，出现驱动故障时停止 |
@@ -405,6 +428,19 @@ python docs/matlab/verify.py
 [分环境测试记录](docs/results/README.md#二维交互与自动化测试)覆盖早期的 191 项测试，离线评测通过 20 个场景、109 条判据。[自主任务测试](docs/autonomy/README.md#验证与边界)和[三维感知回归](docs/rgbd/tests.txt)单独列出。下面的三维实验和二维应用可分别安装。使用相机识别的三维实验首次运行 `fetch` 时，需联网下载并校验约 156 MB 的量化 CLIP 模型与分词器。
 
 ### 智能技能调度快速入口
+
+在仓库根目录使用 Python 3.12 和 NumPy，运行 `python -m homemate.calibrated.report` 即可离线复算 72 次闭环任务与 216 个并发请求。按[环境与基础模型](docs/imitation/README.md#安装环境和基础权重)准备后，下面的命令分别运行窄道后沿配送、直接调用 Llama 双问和并发测速。复跑请为仿真更换输出目录。
+
+```bash
+PY="$PWD/runs/moveit/bin/python"
+"$PY" -m homemate.calibrated --mode auto --layout shelf --request all --out runs/demo-shelf
+"$PY" -m homemate.calibrated.online --mode auto --layout dusk --request express --out runs/demo-direct
+"$PY" -m homemate.calibrated.parallel
+```
+
+并发测速使用三个常驻进程，需足够的 CPU 内存，会重写本地并发记录。重新计时后用 `"$PY" -m homemate.calibrated.report --write` 更新对应报表。[完整步骤](docs/calibrated/README.md#复现实验)包含评分验证、拟合、闭环对照、独立复核和视频生成。
+
+### 上一版后沿抓取入口
 
 在仓库根目录用 Python 3.12 和 NumPy 运行 `python -m homemate.adaptive.report` 可离线复算前后对比。重新仿真请先按[环境和模型安装说明](docs/imitation/README.md#安装环境和基础权重)完成准备。下面的示例执行两次后沿配送和一次混放加急任务。复跑请更换输出目录。固定策略可用 `--mode smolvla` 或 `--mode diffusion`。
 

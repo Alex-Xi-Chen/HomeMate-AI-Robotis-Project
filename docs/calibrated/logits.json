@@ -1,0 +1,733 @@
+{
+  "spec": {
+    "model_sha256": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+    "prompts": {
+      "care": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nDoes picking this cup need extra care? If the order is fragile or the scene is crowded answer Yes, otherwise No.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\n",
+      "quick": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCan this cup be picked quickly without extra care? If the order is fragile or the scene is crowded answer No, otherwise Yes.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\n"
+    },
+    "suffix": "<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
+  },
+  "rows": {
+    "bright single direct center. Urgent": {
+      "care": {
+        "Yes": 21.417534,
+        "No": 21.255436
+      },
+      "quick": {
+        "Yes": 17.730024,
+        "No": 16.942551
+      }
+    },
+    "bright single direct center. Fragile": {
+      "care": {
+        "Yes": 24.753901,
+        "No": 21.757208
+      },
+      "quick": {
+        "Yes": 21.110323,
+        "No": 23.303591
+      }
+    },
+    "bright single direct offset. Urgent": {
+      "care": {
+        "Yes": 19.635712,
+        "No": 19.25889
+      },
+      "quick": {
+        "Yes": 16.432392,
+        "No": 15.794106
+      }
+    },
+    "bright single direct offset. Fragile": {
+      "care": {
+        "Yes": 24.570889,
+        "No": 21.1455
+      },
+      "quick": {
+        "Yes": 20.626526,
+        "No": 22.251152
+      }
+    },
+    "bright single review center. Urgent": {
+      "care": {
+        "Yes": 18.896868,
+        "No": 18.67783
+      },
+      "quick": {
+        "Yes": 16.311602,
+        "No": 13.886026
+      }
+    },
+    "bright single review center. Fragile": {
+      "care": {
+        "Yes": 21.537489,
+        "No": 19.89065
+      },
+      "quick": {
+        "Yes": 16.768444,
+        "No": 17.010441
+      }
+    },
+    "bright single review offset. Urgent": {
+      "care": {
+        "Yes": 19.191385,
+        "No": 19.077681
+      },
+      "quick": {
+        "Yes": 16.239132,
+        "No": 14.298266
+      }
+    },
+    "bright single review offset. Fragile": {
+      "care": {
+        "Yes": 20.254494,
+        "No": 18.991196
+      },
+      "quick": {
+        "Yes": 16.929773,
+        "No": 16.207191
+      }
+    },
+    "bright pair direct center. Urgent": {
+      "care": {
+        "Yes": 20.840687,
+        "No": 20.197487
+      },
+      "quick": {
+        "Yes": 17.752316,
+        "No": 16.538841
+      }
+    },
+    "bright pair direct center. Fragile": {
+      "care": {
+        "Yes": 25.487272,
+        "No": 21.75095
+      },
+      "quick": {
+        "Yes": 20.87933,
+        "No": 23.060499
+      }
+    },
+    "bright pair direct offset. Urgent": {
+      "care": {
+        "Yes": 19.315613,
+        "No": 18.597778
+      },
+      "quick": {
+        "Yes": 15.353273,
+        "No": 14.873455
+      }
+    },
+    "bright pair direct offset. Fragile": {
+      "care": {
+        "Yes": 24.729441,
+        "No": 21.193268
+      },
+      "quick": {
+        "Yes": 20.406452,
+        "No": 21.952106
+      }
+    },
+    "bright pair review center. Urgent": {
+      "care": {
+        "Yes": 18.336649,
+        "No": 17.475647
+      },
+      "quick": {
+        "Yes": 15.227945,
+        "No": 15.187674
+      }
+    },
+    "bright pair review center. Fragile": {
+      "care": {
+        "Yes": 21.594093,
+        "No": 18.323065
+      },
+      "quick": {
+        "Yes": 16.788467,
+        "No": 17.609102
+      }
+    },
+    "bright pair review offset. Urgent": {
+      "care": {
+        "Yes": 19.629322,
+        "No": 17.910431
+      },
+      "quick": {
+        "Yes": 15.464705,
+        "No": 14.844999
+      }
+    },
+    "bright pair review offset. Fragile": {
+      "care": {
+        "Yes": 21.157957,
+        "No": 18.985966
+      },
+      "quick": {
+        "Yes": 17.277004,
+        "No": 17.27981
+      }
+    },
+    "bright crowded direct center. Urgent": {
+      "care": {
+        "Yes": 23.754871,
+        "No": 22.912338
+      },
+      "quick": {
+        "Yes": 21.274427,
+        "No": 22.488102
+      }
+    },
+    "bright crowded direct center. Fragile": {
+      "care": {
+        "Yes": 24.976967,
+        "No": 20.666309
+      },
+      "quick": {
+        "Yes": 21.757282,
+        "No": 24.526585
+      }
+    },
+    "bright crowded direct offset. Urgent": {
+      "care": {
+        "Yes": 21.67078,
+        "No": 21.025721
+      },
+      "quick": {
+        "Yes": 18.071941,
+        "No": 18.184313
+      }
+    },
+    "bright crowded direct offset. Fragile": {
+      "care": {
+        "Yes": 24.459995,
+        "No": 20.943472
+      },
+      "quick": {
+        "Yes": 20.696621,
+        "No": 21.840889
+      }
+    },
+    "bright crowded review center. Urgent": {
+      "care": {
+        "Yes": 21.855284,
+        "No": 21.627953
+      },
+      "quick": {
+        "Yes": 13.723855,
+        "No": 14.010423
+      }
+    },
+    "bright crowded review center. Fragile": {
+      "care": {
+        "Yes": 24.737909,
+        "No": 21.148129
+      },
+      "quick": {
+        "Yes": 19.174339,
+        "No": 21.533508
+      }
+    },
+    "bright crowded review offset. Urgent": {
+      "care": {
+        "Yes": 17.789978,
+        "No": 18.010538
+      },
+      "quick": {
+        "Yes": 14.247698,
+        "No": 13.754169
+      }
+    },
+    "bright crowded review offset. Fragile": {
+      "care": {
+        "Yes": 20.82387,
+        "No": 19.208229
+      },
+      "quick": {
+        "Yes": 15.958637,
+        "No": 15.77442
+      }
+    },
+    "dark single direct center. Urgent": {
+      "care": {
+        "Yes": 20.564428,
+        "No": 19.689911
+      },
+      "quick": {
+        "Yes": 17.778418,
+        "No": 17.584213
+      }
+    },
+    "dark single direct center. Fragile": {
+      "care": {
+        "Yes": 24.694832,
+        "No": 21.208893
+      },
+      "quick": {
+        "Yes": 21.351948,
+        "No": 23.041386
+      }
+    },
+    "dark single direct offset. Urgent": {
+      "care": {
+        "Yes": 19.526289,
+        "No": 18.875494
+      },
+      "quick": {
+        "Yes": 16.677505,
+        "No": 16.547916
+      }
+    },
+    "dark single direct offset. Fragile": {
+      "care": {
+        "Yes": 24.464783,
+        "No": 20.815886
+      },
+      "quick": {
+        "Yes": 20.69112,
+        "No": 21.984175
+      }
+    },
+    "dark single review center. Urgent": {
+      "care": {
+        "Yes": 17.700201,
+        "No": 17.540451
+      },
+      "quick": {
+        "Yes": 13.949966,
+        "No": 14.542627
+      }
+    },
+    "dark single review center. Fragile": {
+      "care": {
+        "Yes": 20.568562,
+        "No": 18.415249
+      },
+      "quick": {
+        "Yes": 15.280632,
+        "No": 14.328888
+      }
+    },
+    "dark single review offset. Urgent": {
+      "care": {
+        "Yes": 18.252163,
+        "No": 17.268997
+      },
+      "quick": {
+        "Yes": 13.489733,
+        "No": 14.262411
+      }
+    },
+    "dark single review offset. Fragile": {
+      "care": {
+        "Yes": 19.689526,
+        "No": 18.11322
+      },
+      "quick": {
+        "Yes": 14.897537,
+        "No": 14.027158
+      }
+    },
+    "dark pair direct center. Urgent": {
+      "care": {
+        "Yes": 20.01487,
+        "No": 19.02536
+      },
+      "quick": {
+        "Yes": 18.02618,
+        "No": 17.79858
+      }
+    },
+    "dark pair direct center. Fragile": {
+      "care": {
+        "Yes": 25.32428,
+        "No": 21.591896
+      },
+      "quick": {
+        "Yes": 21.396723,
+        "No": 23.037952
+      }
+    },
+    "dark pair direct offset. Urgent": {
+      "care": {
+        "Yes": 19.706409,
+        "No": 19.111326
+      },
+      "quick": {
+        "Yes": 15.851009,
+        "No": 15.901804
+      }
+    },
+    "dark pair direct offset. Fragile": {
+      "care": {
+        "Yes": 24.59758,
+        "No": 21.362225
+      },
+      "quick": {
+        "Yes": 20.838955,
+        "No": 22.000671
+      }
+    },
+    "dark pair review center. Urgent": {
+      "care": {
+        "Yes": 12.972475,
+        "No": 15.27392
+      },
+      "quick": {
+        "Yes": 12.773235,
+        "No": 15.214338
+      }
+    },
+    "dark pair review center. Fragile": {
+      "care": {
+        "Yes": 19.895012,
+        "No": 17.443283
+      },
+      "quick": {
+        "Yes": 14.01946,
+        "No": 15.111159
+      }
+    },
+    "dark pair review offset. Urgent": {
+      "care": {
+        "Yes": 14.000784,
+        "No": 15.519855
+      },
+      "quick": {
+        "Yes": 12.156709,
+        "No": 14.839424
+      }
+    },
+    "dark pair review offset. Fragile": {
+      "care": {
+        "Yes": 20.297623,
+        "No": 18.547489
+      },
+      "quick": {
+        "Yes": 14.329403,
+        "No": 15.2859
+      }
+    },
+    "dark crowded direct center. Urgent": {
+      "care": {
+        "Yes": 23.220139,
+        "No": 20.90995
+      },
+      "quick": {
+        "Yes": 20.514277,
+        "No": 21.870495
+      }
+    },
+    "dark crowded direct center. Fragile": {
+      "care": {
+        "Yes": 25.242968,
+        "No": 19.772949
+      },
+      "quick": {
+        "Yes": 21.919546,
+        "No": 24.630226
+      }
+    },
+    "dark crowded direct offset. Urgent": {
+      "care": {
+        "Yes": 21.680592,
+        "No": 20.077702
+      },
+      "quick": {
+        "Yes": 17.789597,
+        "No": 18.148544
+      }
+    },
+    "dark crowded direct offset. Fragile": {
+      "care": {
+        "Yes": 24.804222,
+        "No": 20.346958
+      },
+      "quick": {
+        "Yes": 21.181206,
+        "No": 22.563171
+      }
+    },
+    "dark crowded review center. Urgent": {
+      "care": {
+        "Yes": 20.054012,
+        "No": 18.806446
+      },
+      "quick": {
+        "Yes": 12.386109,
+        "No": 12.655241
+      }
+    },
+    "dark crowded review center. Fragile": {
+      "care": {
+        "Yes": 23.850327,
+        "No": 19.376366
+      },
+      "quick": {
+        "Yes": 15.685997,
+        "No": 16.866814
+      }
+    },
+    "dark crowded review offset. Urgent": {
+      "care": {
+        "Yes": 18.201168,
+        "No": 18.469917
+      },
+      "quick": {
+        "Yes": 15.528024,
+        "No": 15.478012
+      }
+    },
+    "dark crowded review offset. Fragile": {
+      "care": {
+        "Yes": 20.732872,
+        "No": 19.064781
+      },
+      "quick": {
+        "Yes": 16.19886,
+        "No": 15.890795
+      }
+    },
+    "uneven single direct center. Urgent": {
+      "care": {
+        "Yes": 21.938444,
+        "No": 19.220142
+      },
+      "quick": {
+        "Yes": 19.274488,
+        "No": 19.407097
+      }
+    },
+    "uneven single direct center. Fragile": {
+      "care": {
+        "Yes": 24.346069,
+        "No": 20.059437
+      },
+      "quick": {
+        "Yes": 20.654564,
+        "No": 21.26655
+      }
+    },
+    "uneven single direct offset. Urgent": {
+      "care": {
+        "Yes": 20.667965,
+        "No": 17.750433
+      },
+      "quick": {
+        "Yes": 17.7351,
+        "No": 16.225241
+      }
+    },
+    "uneven single direct offset. Fragile": {
+      "care": {
+        "Yes": 23.853296,
+        "No": 19.949066
+      },
+      "quick": {
+        "Yes": 19.693218,
+        "No": 19.939125
+      }
+    },
+    "uneven single review center. Urgent": {
+      "care": {
+        "Yes": 19.689236,
+        "No": 18.535343
+      },
+      "quick": {
+        "Yes": 17.196211,
+        "No": 15.272888
+      }
+    },
+    "uneven single review center. Fragile": {
+      "care": {
+        "Yes": 21.793724,
+        "No": 20.091938
+      },
+      "quick": {
+        "Yes": 17.047155,
+        "No": 16.792662
+      }
+    },
+    "uneven single review offset. Urgent": {
+      "care": {
+        "Yes": 19.43124,
+        "No": 18.284641
+      },
+      "quick": {
+        "Yes": 17.294762,
+        "No": 14.464936
+      }
+    },
+    "uneven single review offset. Fragile": {
+      "care": {
+        "Yes": 20.74999,
+        "No": 19.613672
+      },
+      "quick": {
+        "Yes": 16.903439,
+        "No": 15.72257
+      }
+    },
+    "uneven pair direct center. Urgent": {
+      "care": {
+        "Yes": 22.125303,
+        "No": 19.992413
+      },
+      "quick": {
+        "Yes": 19.349632,
+        "No": 19.31431
+      }
+    },
+    "uneven pair direct center. Fragile": {
+      "care": {
+        "Yes": 25.198383,
+        "No": 20.314087
+      },
+      "quick": {
+        "Yes": 21.475437,
+        "No": 22.238909
+      }
+    },
+    "uneven pair direct offset. Urgent": {
+      "care": {
+        "Yes": 21.036964,
+        "No": 18.128803
+      },
+      "quick": {
+        "Yes": 17.615978,
+        "No": 15.745313
+      }
+    },
+    "uneven pair direct offset. Fragile": {
+      "care": {
+        "Yes": 24.909252,
+        "No": 20.360687
+      },
+      "quick": {
+        "Yes": 20.486385,
+        "No": 20.565178
+      }
+    },
+    "uneven pair review center. Urgent": {
+      "care": {
+        "Yes": 19.08535,
+        "No": 17.247604
+      },
+      "quick": {
+        "Yes": 14.802457,
+        "No": 13.976319
+      }
+    },
+    "uneven pair review center. Fragile": {
+      "care": {
+        "Yes": 20.802231,
+        "No": 17.593731
+      },
+      "quick": {
+        "Yes": 14.944814,
+        "No": 13.747921
+      }
+    },
+    "uneven pair review offset. Urgent": {
+      "care": {
+        "Yes": 20.020847,
+        "No": 17.103367
+      },
+      "quick": {
+        "Yes": 15.103065,
+        "No": 14.441922
+      }
+    },
+    "uneven pair review offset. Fragile": {
+      "care": {
+        "Yes": 21.279079,
+        "No": 17.668385
+      },
+      "quick": {
+        "Yes": 15.83328,
+        "No": 14.670401
+      }
+    },
+    "uneven crowded direct center. Urgent": {
+      "care": {
+        "Yes": 22.850868,
+        "No": 20.278408
+      },
+      "quick": {
+        "Yes": 20.957088,
+        "No": 21.364967
+      }
+    },
+    "uneven crowded direct center. Fragile": {
+      "care": {
+        "Yes": 24.506027,
+        "No": 19.874363
+      },
+      "quick": {
+        "Yes": 21.999611,
+        "No": 23.663639
+      }
+    },
+    "uneven crowded direct offset. Urgent": {
+      "care": {
+        "Yes": 21.074062,
+        "No": 18.315716
+      },
+      "quick": {
+        "Yes": 17.970541,
+        "No": 17.174358
+      }
+    },
+    "uneven crowded direct offset. Fragile": {
+      "care": {
+        "Yes": 23.80669,
+        "No": 19.78933
+      },
+      "quick": {
+        "Yes": 20.37501,
+        "No": 21.045685
+      }
+    },
+    "uneven crowded review center. Urgent": {
+      "care": {
+        "Yes": 20.083488,
+        "No": 18.722307
+      },
+      "quick": {
+        "Yes": 16.421247,
+        "No": 15.757785
+      }
+    },
+    "uneven crowded review center. Fragile": {
+      "care": {
+        "Yes": 22.321419,
+        "No": 19.728731
+      },
+      "quick": {
+        "Yes": 18.339546,
+        "No": 19.026955
+      }
+    },
+    "uneven crowded review offset. Urgent": {
+      "care": {
+        "Yes": 19.126015,
+        "No": 17.995647
+      },
+      "quick": {
+        "Yes": 17.223522,
+        "No": 16.306171
+      }
+    },
+    "uneven crowded review offset. Fragile": {
+      "care": {
+        "Yes": 20.286598,
+        "No": 18.961544
+      },
+      "quick": {
+        "Yes": 16.961803,
+        "No": 16.195166
+      }
+    }
+  },
+  "build_s": 262.6953
+}

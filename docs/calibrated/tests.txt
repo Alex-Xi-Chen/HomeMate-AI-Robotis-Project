@@ -1,0 +1,79 @@
+HomeMate 双问调度与并发推理验证
+===============================
+
+环境
+----
+Linux x86-64，Intel Xeon Platinum 8573C，CPU 配额 4 核，内存上限 32 GiB
+Python 3.12.16，NumPy 2.5.5，MuJoCo 3.17.0，EGL，ROS 2 Jazzy，MoveIt 2
+PyTorch 2.8.0+cpu，Open3D CPU 0.20.0，ONNX Runtime 1.32.0
+LangGraph 1.0.10，llama-cpp-python 0.3.38，LeRobot 0.4.4，transformers 4.57.1
+Llama 3.2-3B-Instruct Q4_K_M，全程使用 CPU 推理，STM32H743 C 固件软件在环
+复用上一版感知、SmolVLA 和 Diffusion Policy 权重，未连接实机
+
+分数与校准
+----------
+python -m homemate.calibrated.bank
+72 个合法输入乘 2 个模型问题，144 次真实打分，含载入 262.6953 秒
+python -m homemate.calibrated.fit
+旧实验 9 个布局、18 对相同观测，门槛 0.92287375，等效换算 0.000240446747 N/ms
+旧版 8/18、拟合内 14/18、按场景摘要分组留出 11/18 选中对应代价较低的策略
+归一化损失依次为 0.421965、0.080337、0.486331，留出损失高于旧版
+python -m homemate.calibrated.probe
+替换措辞后对 16 个不同摘要各计算两问，30 次选择的改选次数为 13、11、6、4
+依次是单问固定门槛、单问拟合、双问固定门槛、双问拟合。仅前后两种规则运行整机对照
+人工对 Yes 分数加入相同正负偏移时，旧版 14/60 改选，新版 0/60
+新算法反转候选注册顺序后，机制测试 72 个输入均未改选
+
+闭环、原生复核与配对
+--------------------
+python -m homemate.calibrated.baseline --mode auto --layout all --request all --shards 3 --shard N
+python -m homemate.calibrated --mode auto --layout all --request all --shards 3 --shard N
+两组分别使用三个分片，N 为 0、1、2，对应 ROS_DOMAIN_ID 95、96、97
+python -m homemate.calibrated.online --mode auto --layout dusk --request all
+python -m homemate.calibrated.archive both
+python -m homemate.calibrated.archive live
+python -m homemate.calibrated.report --write
+两组均为任务 36/36，抓稳 30/30，送达 30/30，拒抓 6/6，重规划 21 次，零推车接触
+每组 86 帧对应输入的 NPZ 文件逐字节相同。选择改变 9/30，任务结果改变 0/36
+在线双问额外 2 次均送达，选技能耗时 11512.607 和 10405.193 ms，不计入上表
+两次的原始模型分数绝对偏差小于 0.005，动作与预计算组一致，atol 1e-5、rtol 1e-6
+python -m homemate.calibrated.recheck
+before 36 trials 86 frames 107 routes 120 pad distance checks
+after 36 trials 86 frames 107 routes 120 pad distance checks
+live 2 trials 6 frames 8 routes 8 pad distance checks
+Distinct sensor checks 39
+合计检查 178 条相机记录，去重后做 39 次原生感知核对，222 条路线及 248 次轨迹间隙检查
+
+并发回放
+--------
+python -m homemate.calibrated.parallel
+三个常驻工作进程，各模型线程数配置为 1，每批提交 6 个任务，轮换三种方法执行顺序
+每组 12 批、72 次返回、60 次生成动作、12 次拒抓、172 帧重新感知。总计 216 次推理
+逐请求检查配对次序、进程、时间戳因果关系、识别位姿、动作许可、技能选择和 4×7 输出
+端到端从提交观测前到主进程收到结果，含排队、传输、预热选点查询、感知、选择和动作预测
+不含采集、模型加载、预计算建表、轨迹规划和运动
+旧版在线单问         中位 6132.3346 ms    P95 11295.7498 ms    0.59218 请求/秒
+旧版预计算           中位 3734.0140 ms    P95  6852.4274 ms    0.95697 请求/秒
+新版双问校准         中位 3427.5002 ms    P95  6220.9244 ms    1.05285 请求/秒
+两轮配对后新版 66/72 更快，排在进程队列第二位的请求 36/36 更快
+
+回归测试
+--------
+python -m pytest -q --tb=short tests/test_calibrated.py
+16 passed
+python -m pytest -q --tb=short tests/test_adaptive.py tests/test_dispatch.py tests/test_imitation.py tests/test_team.py tests/test_manipulation.py hardware/HM-H743/validation
+77 passed，第三方 Lark 报告两项 Python 正则表达式模块弃用警告
+python -m pytest -q -rs --tb=short tests/test_control.py tests/test_mujoco_control.py tests/test_autonomy.py tests/test_rgbd.py tests/test_cross.py tests/test_ablation.py
+60 passed
+上述三组共 153 项通过，0 跳过，0 失败。仅统计本次相关范围
+Ruff 检查和格式检查覆盖新增的 17 个 Python 文件，全部通过
+导出暂存区内容检查本次和前四套校验清单，核对 903 个 Markdown 本地链接和锚点，全部通过
+
+离线复算与媒体
+--------------
+Python 3.12 仅加载标准库与 NumPy，python -S -m homemate.calibrated.report 复算通过
+python -m homemate.calibrated.replay
+python -m homemate.calibrated.video
+根据 dusk-express 和 shelf-delicate 两条轨迹按阶段取样，逐侧核对结果与轨迹哈希
+并排回放 440 帧。全片 1320 帧，20 fps，66 秒，1280 × 720，H.264，yuv420p，静音
+GIF 预览 58 帧，800 × 450，6.44 秒。两种文件均用 FFmpeg -v error -xerror 完整解码通过
