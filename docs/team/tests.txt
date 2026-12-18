@@ -1,0 +1,55 @@
+HomeMate 单机器人多智能体实验验证记录
+
+环境
+Linux x86-64，Python 3.12.16，ROS 2 Jazzy，MoveIt 2.12.4，Nav2 NavFn 1.3.13。
+MuJoCo 3.17.0，LangGraph 1.0.10，Open3D CPU 0.20.0，PyTorch 2.8.0+cpu。
+ONNX 1.19.1，ONNX Runtime 1.32.0，NumPy 2.5.5，Pillow 13.0.0。
+底盘和夹爪使用 H743 C 控制器软件在环，机械臂轨迹由 MoveIt 2 在仿真中执行。未接实机。
+
+一、仓库回归
+runs/moveit/bin/python -m pytest -q -rs --tb=short tests hardware/HM-H743/validation
+225 passed, 5 skipped, 2 warnings in 120.42s
+主环境缺少 cadquery，跳过四个 CAD 与有限元模块的收集。
+一个训练环境测试因缺少 stable_baselines3 跳过。
+两条弃用警告来自 ROS 2 使用的 lark 引用 sre_parse、sre_constants。
+
+二、分环境补跑
+runs/cad/bin/python -m pytest -q tests/test_cad.py tests/test_cad_revb.py tests/test_fea.py tests/test_shoulder.py
+25 passed in 36.96s
+.venv/bin/python -m pytest -q tests/test_embodied.py::test_training_environment_and_export
+1 passed in 5.31s
+
+三、新增测试单独复查
+runs/moveit/bin/python -m pytest -q tests/test_team.py --tb=short
+14 passed in 4.77s
+这 14 项已包含在主环境回归中。覆盖归档核查、误送评分、伪造反馈、任务记忆隔离和失效、
+搜索范围、调度图、跨视角物体一致性、越权工具、许可内容绑定、互斥、撤销、重放、
+抓取限制、NavFn 不可达路径、相机外参与数据损坏。
+
+四、闭环记录及重新推理
+python -m homemate.team.report
+runs/moveit/bin/python -m homemate.team.report --infer
+四组共 40 次仿真，230 次动作，70 帧 RGB-D，35 次 Qwen 多选，83 次路径规划，
+264 段 MoveIt 轨迹，50,491 个里程计采样，0 次推车接触，0 个控制器 CRC 错误。
+A、B、C 各 8/10 达标，正确送达 5/6，无目标误抓 1/2。
+D 组 10/10 达标，正确送达 6/6，无目标误抓 0/2。
+冷启动另测一轮，15 个动作，5 帧 RGB-D，1 次 Qwen 多选，4 次规划，13 段轨迹，
+2,414 个里程计采样。推车绕行一次，抓空一次，重新定位后送达。仿真时长 120.75 秒。
+强化观测与授权检查后，再次以空数据库运行 D 组全部 10 个场景。
+10/10 终态及工具顺序与原 D 组一致。另有 20 帧 RGB-D，2 次 Qwen 多选，20 次路径规划。
+核查 51 次运行的动作、控制反馈、物理接触、停机、颜色、位姿和执行序列。
+对 95 帧输入重建点云及融合结果，复算 38 次语言多选和 107 次 NavFn 可达性。
+CPU 并行负载与 OMPL 路径具有波动，复算不要求墙钟时间相同。
+
+五、额外相似物体静态检查
+python -m homemate.team.probe
+runs/moveit/bin/python -m homemate.team.probe --infer
+20 对共 40 个新布局，12 次触发第二视角。52 帧全部通过模型复算。
+正面观测与按需复核分别接纳 19/20、20/20 只白杯，罐子误接纳均为 0/20。
+这里未执行机械抓取，不能作为新的配送或误抓样本。
+
+六、媒体
+ffprobe 核对 MP4 为 H.264、1280 × 720、yuv420p、20 fps、1345 帧、67.25 秒。
+ffmpeg -v error -xerror -i docs/media/HomeMate-MultiAgent.mp4 -f null -
+ffmpeg -v error -xerror -i docs/media/HomeMate-MultiAgent-preview.gif -f null -
+MP4 与 GIF 均完整解码通过。回放使用 cold.zip 的 qpos 和推车轨迹，数据页引用原始观测。

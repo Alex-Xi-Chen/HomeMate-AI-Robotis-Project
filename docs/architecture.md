@@ -6,6 +6,32 @@ HomeMate 包含三类应用。二维应用处理对话，固定路线基线评�
 
 ## 自主配送
 
+### 单机器人多智能体协作
+
+`python -m homemate.team` 默认运行 D 组。一次 ReAct 决策调用一次 LangGraph，领域角色依据上一动作的观测和当前合法工具提出建议。主管处理多选，安全角色独立核验许可。除仿真执行器外的角色均不直接写入底盘或机械臂。详见[角色与接口](team/README.md#六个智能体怎样协作)和[分组对照](team/README.md#四组对照)。
+
+```mermaid
+flowchart LR
+    W[(SQLite 观测与历史)] --> N[导航]
+    N --> P[感知]
+    P --> M[操作]
+    M --> R[反思]
+    R --> Q[主管与受限 ReAct]
+    Q --> S{安全许可}
+    S -->|通过| X[单一执行器]
+    S -->|拒绝| H[停止]
+    X --> V[导航和双视角 RGB-D]
+    X --> A[MoveIt 2 和夹爪]
+    V --> T[MuJoCo 与 H743 软件在环]
+    A --> T
+    T -->|本轮观测| W
+    T -->|新鲜状态| S
+```
+
+仿真使用独立 ROS 2 命名空间。`team/proposal` 为消息，`team/authorize` 为服务，`compute_path_to_pose` 为 Nav2 的路径规划 Action。自定义服务端用 HomeMate A* 生成路径，NavFn 检查可达性。切换相机或撤回夹爪后，执行器清除可抓位姿。下一次抓取必须有当前台面的最新测量。安全停机由独立的 H743 控制器状态和原有执行监控共同约束。
+
+### 视觉和操作基线
+
 `python -m homemate.cross` 启动[交叉注意力配送](cross/README.md)。`python -m homemate.rgbd` 保留[原版分数融合](rgbd/README.md)。MuJoCo 在同一姿态采集 RGB 与米制深度，Open3D 反投影到相机光学坐标系。ROS 2 传输同步的 `camera/image_raw`、`camera/depth/image_raw`、`camera/camera_info`、`camera/points`。订阅端校验时间戳、内参与点云布局，用里程计和标定外参转到台面附近，体素降采样并分离实例。
 
 [空间对齐与消融](ablation/README.md)沿用 CLIP 和 PointNet++，用里程计、相机内参和图像裁剪参数将局部点群中心投影到 7 × 7 图像块网格。两组融合头均用距离偏置。分别在各自模态内做自注意力或交换两路键和值，最后取三个随机种子模型的平均类别概率。接口见 [AlignedDetector](../homemate/ablation/perception.py)，两组共享颜色、位姿与唯一候选检查。

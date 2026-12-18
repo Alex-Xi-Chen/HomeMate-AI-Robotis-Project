@@ -92,7 +92,9 @@ class Episode:
         else:
             import numpy as np
 
-            rgb, depth, xyz, colors = self.camera.read()
+            rgb, depth, xyz, colors = self.camera.read(
+                camera=getattr(self.detector, "camera", "front_rgb")
+            )
             detection = self.detector.detect(rgb, xyz, colors, state, centre)
             pose = detection.pop("pose")
             scan = name.replace(".png", ".npz")
@@ -193,6 +195,7 @@ def run(
     *,
     case=None,
     detector=None,
+    episode_factory=Episode,
 ):
     from ..embodied.ros2 import ros2_simulation
 
@@ -205,7 +208,7 @@ def run(
         (directory / "trace.jsonl").open("w", encoding="utf-8") as stream,
         ros2_simulation(sim) as (base, physics),
     ):
-        episode = Episode(
+        episode = episode_factory(
             sim, base, physics, planner, verify, directory, stream, detector=detector
         )
         episode.loop(task, policy, events)

@@ -1,0 +1,376 @@
+{
+  "seed": 609251,
+  "reviewed": 12,
+  "accepted": {
+    "mug": {
+      "front": 19,
+      "review": 20
+    },
+    "can": {
+      "front": 0,
+      "review": 0
+    }
+  },
+  "trials": [
+    {
+      "name": "clean-0-mug",
+      "kind": "mug",
+      "front": true,
+      "review": true,
+      "trigger": null,
+      "before": 0.9801901777585348,
+      "after": 0.9801901777585348
+    },
+    {
+      "name": "clean-0-can",
+      "kind": "can",
+      "front": false,
+      "review": false,
+      "trigger": null,
+      "before": 0.005658296247323354,
+      "after": 0.005658296247323354
+    },
+    {
+      "name": "clean-1-mug",
+      "kind": "mug",
+      "front": true,
+      "review": true,
+      "trigger": null,
+      "before": 0.9809992909431458,
+      "after": 0.9809992909431458
+    },
+    {
+      "name": "clean-1-can",
+      "kind": "can",
+      "front": false,
+      "review": false,
+      "trigger": null,
+      "before": 0.004406100915124019,
+      "after": 0.004406100915124019
+    },
+    {
+      "name": "clean-2-mug",
+      "kind": "mug",
+      "front": true,
+      "review": true,
+      "trigger": null,
+      "before": 0.9837587674458822,
+      "after": 0.9837587674458822
+    },
+    {
+      "name": "clean-2-can",
+      "kind": "can",
+      "front": false,
+      "review": false,
+      "trigger": null,
+      "before": 0.0050750744218627615,
+      "after": 0.0050750744218627615
+    },
+    {
+      "name": "clean-3-mug",
+      "kind": "mug",
+      "front": true,
+      "review": true,
+      "trigger": null,
+      "before": 0.9825847148895264,
+      "after": 0.9825847148895264
+    },
+    {
+      "name": "clean-3-can",
+      "kind": "can",
+      "front": false,
+      "review": false,
+      "trigger": null,
+      "before": 0.00793994621684154,
+      "after": 0.00793994621684154
+    },
+    {
+      "name": "occlusion-0-mug",
+      "kind": "mug",
+      "front": true,
+      "review": true,
+      "trigger": "competing_instances",
+      "before": 0.9812986254692078,
+      "after": 0.9798122644424438
+    },
+    {
+      "name": "occlusion-0-can",
+      "kind": "can",
+      "front": false,
+      "review": false,
+      "trigger": null,
+      "before": 0.21472304066022238,
+      "after": 0.21472304066022238
+    },
+    {
+      "name": "occlusion-1-mug",
+      "kind": "mug",
+      "front": true,
+      "review": true,
+      "trigger": null,
+      "before": 0.9815791447957357,
+      "after": 0.9815791447957357
+    },
+    {
+      "name": "occlusion-1-can",
+      "kind": "can",
+      "front": false,
+      "review": false,
+      "trigger": null,
+      "before": 0.12617645661036173,
+      "after": 0.12617645661036173
+    },
+    {
+      "name": "occlusion-2-mug",
+      "kind": "mug",
+      "front": true,
+      "review": true,
+      "trigger": null,
+      "before": 0.9842259486516317,
+      "after": 0.9842259486516317
+    },
+    {
+      "name": "occlusion-2-can",
+      "kind": "can",
+      "front": false,
+      "review": false,
+      "trigger": null,
+      "before": 0.062298708905776344,
+      "after": 0.062298708905776344
+    },
+    {
+      "name": "occlusion-3-mug",
+      "kind": "mug",
+      "front": true,
+      "review": true,
+      "trigger": null,
+      "before": 0.9836224714914957,
+      "after": 0.9836224714914957
+    },
+    {
+      "name": "occlusion-3-can",
+      "kind": "can",
+      "front": false,
+      "review": false,
+      "trigger": "uncertain_geometry_or_color",
+      "before": 0.5833825170993805,
+      "after": 0.014545054795841375
+    },
+    {
+      "name": "lighting-0-mug",
+      "kind": "mug",
+      "front": false,
+      "review": true,
+      "trigger": "uncertain_geometry_or_color",
+      "before": 0.9764731923739115,
+      "after": 0.9620778759320577
+    },
+    {
+      "name": "lighting-0-can",
+      "kind": "can",
+      "front": false,
+      "review": false,
+      "trigger": null,
+      "before": 0.029093564798434574,
+      "after": 0.029093564798434574
+    },
+    {
+      "name": "lighting-1-mug",
+      "kind": "mug",
+      "front": true,
+      "review": true,
+      "trigger": null,
+      "before": 0.9813682436943054,
+      "after": 0.9813682436943054
+    },
+    {
+      "name": "lighting-1-can",
+      "kind": "can",
+      "front": false,
+      "review": false,
+      "trigger": null,
+      "before": 0.17450183629989624,
+      "after": 0.17450183629989624
+    },
+    {
+      "name": "lighting-2-mug",
+      "kind": "mug",
+      "front": true,
+      "review": true,
+      "trigger": null,
+      "before": 0.984659473101298,
+      "after": 0.984659473101298
+    },
+    {
+      "name": "lighting-2-can",
+      "kind": "can",
+      "front": false,
+      "review": false,
+      "trigger": null,
+      "before": 0.035572523872057595,
+      "after": 0.035572523872057595
+    },
+    {
+      "name": "lighting-3-mug",
+      "kind": "mug",
+      "front": true,
+      "review": true,
+      "trigger": null,
+      "before": 0.9810785452524821,
+      "after": 0.9810785452524821
+    },
+    {
+      "name": "lighting-3-can",
+      "kind": "can",
+      "front": false,
+      "review": false,
+      "trigger": null,
+      "before": 0.05814527409772078,
+      "after": 0.05814527409772078
+    },
+    {
+      "name": "clutter-0-mug",
+      "kind": "mug",
+      "front": true,
+      "review": true,
+      "trigger": "competing_instances",
+      "before": 0.9790092706680298,
+      "after": 0.9168807864189148
+    },
+    {
+      "name": "clutter-0-can",
+      "kind": "can",
+      "front": false,
+      "review": false,
+      "trigger": null,
+      "before": 0.07091320926944415,
+      "after": 0.07091320926944415
+    },
+    {
+      "name": "clutter-1-mug",
+      "kind": "mug",
+      "front": true,
+      "review": true,
+      "trigger": "competing_instances",
+      "before": 0.9863998095194498,
+      "after": 0.9832987984021505
+    },
+    {
+      "name": "clutter-1-can",
+      "kind": "can",
+      "front": false,
+      "review": false,
+      "trigger": "uncertain_geometry_or_color",
+      "before": 0.5321561992168427,
+      "after": 0.4532030721505483
+    },
+    {
+      "name": "clutter-2-mug",
+      "kind": "mug",
+      "front": true,
+      "review": true,
+      "trigger": "competing_instances",
+      "before": 0.9841376543045044,
+      "after": 0.9602929751078287
+    },
+    {
+      "name": "clutter-2-can",
+      "kind": "can",
+      "front": false,
+      "review": false,
+      "trigger": "uncertain_geometry_or_color",
+      "before": 0.7366503477096558,
+      "after": 0.05710762366652489
+    },
+    {
+      "name": "clutter-3-mug",
+      "kind": "mug",
+      "front": true,
+      "review": true,
+      "trigger": "competing_instances",
+      "before": 0.9862538576126099,
+      "after": 0.9597998857498169
+    },
+    {
+      "name": "clutter-3-can",
+      "kind": "can",
+      "front": false,
+      "review": false,
+      "trigger": null,
+      "before": 0.3713323324918747,
+      "after": 0.3713323324918747
+    },
+    {
+      "name": "combined-0-mug",
+      "kind": "mug",
+      "front": true,
+      "review": true,
+      "trigger": null,
+      "before": 0.9661147395769755,
+      "after": 0.9661147395769755
+    },
+    {
+      "name": "combined-0-can",
+      "kind": "can",
+      "front": false,
+      "review": false,
+      "trigger": null,
+      "before": 0.16370020806789398,
+      "after": 0.16370020806789398
+    },
+    {
+      "name": "combined-1-mug",
+      "kind": "mug",
+      "front": true,
+      "review": true,
+      "trigger": "competing_instances",
+      "before": 0.9884503682454427,
+      "after": 0.9593932429949442
+    },
+    {
+      "name": "combined-1-can",
+      "kind": "can",
+      "front": false,
+      "review": false,
+      "trigger": null,
+      "before": 0.4913354218006134,
+      "after": 0.4913354218006134
+    },
+    {
+      "name": "combined-2-mug",
+      "kind": "mug",
+      "front": true,
+      "review": true,
+      "trigger": "competing_instances",
+      "before": 0.9854321082433065,
+      "after": 0.9682290951410929
+    },
+    {
+      "name": "combined-2-can",
+      "kind": "can",
+      "front": false,
+      "review": false,
+      "trigger": null,
+      "before": 0.027433206016818684,
+      "after": 0.027433206016818684
+    },
+    {
+      "name": "combined-3-mug",
+      "kind": "mug",
+      "front": true,
+      "review": true,
+      "trigger": "low_confidence",
+      "before": 0.9394982655843099,
+      "after": 0.9819019039471945
+    },
+    {
+      "name": "combined-3-can",
+      "kind": "can",
+      "front": false,
+      "review": false,
+      "trigger": null,
+      "before": 0.774286945660909,
+      "after": 0.774286945660909
+    }
+  ]
+}

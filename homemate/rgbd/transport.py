@@ -19,10 +19,10 @@ def pack(xyz, rgb):
     return data.tobytes()
 
 
-def unpack(msg):
+def unpack(msg, *, frame=FRAME):
     fields = tuple((f.name, f.offset, f.datatype) for f in msg.fields)
     if (
-        msg.header.frame_id != FRAME
+        msg.header.frame_id != frame
         or msg.is_bigendian
         or msg.height != 1
         or fields != LAYOUT
@@ -72,7 +72,7 @@ class RGBDTopics:
             5,
         )
 
-    def read(self):
+    def read(self, *, camera="front_rgb"):
         import mujoco as mj
         from rclpy.time import Time
         from sensor_msgs.msg import CameraInfo, Image, PointCloud2, PointField
@@ -80,9 +80,10 @@ class RGBDTopics:
 
         self.data.clear()
         sim = self.physics.sim
-        header = Header(frame_id=FRAME, stamp=Time(seconds=sim.data.time).to_msg())
+        frame = camera + "_optical"
+        header = Header(frame_id=frame, stamp=Time(seconds=sim.data.time).to_msg())
         with mj.Renderer(sim.model, width=SIDE, height=SIDE) as renderer:
-            rgb, depth = capture(sim, renderer)
+            rgb, depth = capture(sim, renderer, camera=camera)
         xyz, colors = project(rgb, depth)
         self.physics.camera.publish(
             Image(
@@ -153,5 +154,5 @@ class RGBDTopics:
         return (
             self.base.image(),
             np.frombuffer(d.data, dtype="<f4").reshape(SIDE, SIDE),
-            *unpack(self.data["camera/points"]),
+            *unpack(self.data["camera/points"], frame=frame),
         )

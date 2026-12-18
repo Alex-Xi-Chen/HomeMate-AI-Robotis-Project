@@ -16,12 +16,12 @@ LABELS = ("mug", "apple", "can")
 POINTS = 256
 
 
-def capture(sim, renderer):
+def capture(sim, renderer, *, camera="front_rgb"):
     import mujoco as mj
 
     options = mj.MjvOption()
     options.flags[mj.mjtVisFlag.mjVIS_RANGEFINDER] = False
-    renderer.update_scene(sim.data, camera="front_rgb", scene_option=options)
+    renderer.update_scene(sim.data, camera=camera, scene_option=options)
     rgb = renderer.render().copy()
     renderer.enable_depth_rendering()
     try:
@@ -59,6 +59,8 @@ def project(rgb, depth):
 
 
 def to_world(xyz, odom):
+    if hasattr(odom, "optical_to_world"):
+        return odom.optical_to_world(xyz)
     c, s = math.cos(odom.yaw), math.sin(odom.yaw)
     centre = [odom.x + 0.12 * c - 0.096 * s, odom.y + 0.12 * s + 0.096 * c, 0.434]
     angle = odom.yaw - math.atan(0.24)

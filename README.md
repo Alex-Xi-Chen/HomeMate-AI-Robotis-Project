@@ -1,5 +1,24 @@
 # HomeMate · 家庭服务机器人
 
+## 六个智能体如何协作送一只白杯
+
+**“请找到白色咖啡杯，送到客厅桌上。”** 一台机器人由导航、感知、操作、反思、主管和安全六个软件智能体协作控制。它会在遇到推车时绕行，抓空后重新定位，遇到像杯子的密封罐时换个角度再判断。下面的结果来自 **MuJoCo、ROS 2、MoveIt 2 和 STM32H743 软件在环**，还没有实机测试。
+
+[下载 67 秒中文演示 MP4](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-MultiAgent.mp4) · [抓取截图](docs/team/lift.png) · [六个角色](docs/team/agents.png) · [完整源码](homemate/team/) · [技术选型与对照分析](docs/team/README.md) · [40 次记录](docs/team/trials.csv) · [复现实验](docs/team/README.md#复现步骤)
+
+[![查看绕行、抓空重试和放置白杯的完整视频](docs/media/HomeMate-MultiAgent-preview.gif)](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-MultiAgent.mp4)
+
+| 对照组 | 任务达标 | 白杯正确送达 | 无目标误抓 | Qwen 调用次数 | 共同送达任务的平均仿真用时 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A 单智能体 ReAct | 8/10 | 5/6 | 1/2 | 20 | 83.44 秒 |
+| B 多智能体分工 | 8/10 | 5/6 | 1/2 | 10 | 83.25 秒 |
+| C 分工和共享记忆 | 8/10 | 5/6 | 1/2 | 3 | 87.51 秒 |
+| D 加入反思和换视角复核 | **10/10** | **6/6** | **0/2** | **2** | 87.76 秒 |
+
+十个场景包括六次白杯配送、两次无目标拒抓、一次连续抓空后撤回和一次驱动联锁停机。**改变结果的两次复核**分别避免了[把密封罐当成杯子](docs/team/latch.png)，以及找回[暖光下漏掉的白杯](docs/team/warm.png)。只有两个无目标场景，不能据此推断实际家庭中的误抓率。
+
+LangGraph 负责调度。主管只在多个合法工具之间调用本地 Qwen，安全智能体统一授权。SQLite 记忆可以优先搜索上次取杯的台面，杯子换位置后也会[增加行程](docs/team/memory.png)。四组共同送达的五个任务里，D 组平均比 A 组多用 4.32 秒。[独立复测与运行成本](docs/team/README.md#时间和资源) · [测试记录](docs/team/tests.txt)
+
 ## 交叉注意力能提高抓取成功率吗？
 
 **这次消融实验没有检出独立提升。** 在同一批 80 个白杯布局上，控制运动规划的随机性后，两组模型均抓稳 **71 只白杯，成功率 88.75%**。抓稳率差值为 0.00 个百分点，保守 95% 区间为 −5.33 到 +5.33 个百分点。测试采用 MuJoCo、ROS 2、MoveIt 2 和 STM32H743 软件在环，尚无实机数据。
@@ -126,6 +145,7 @@ HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二�
 | 环节 | 技术 | 在项目中解决的问题 |
 | --- | --- | --- |
 | 家庭交互 | Python、Pygame、MockLLM，可选 Claude、OpenAI、LangGraph | 二维公寓中处理对话、情绪反馈、设备操作和多步任务 |
+| 多智能体协作 | LangGraph、SQLite、ROS 2 Action 和服务、Nav2 NavFn | 共享观察和取物历史，复核疑似目标，给每次动作签发单次许可 |
 | 三维任务决策 | 受约束的 ReAct、Qwen2.5-0.5B-Instruct INT8、ONNX Runtime | 按观察选择台面、等待、绕行、复看或抓取。限制重试次数，出现驱动故障时停止 |
 | 任务与导航 | 共享技能接口、代价地图、A* | 将目标设备转为可停靠的网格位置，保留路线拐点 |
 | 底盘控制 | MuJoCo、差速运动学、比例控制或 PPO | 根据位姿误差以 20 Hz 调整车速与转向，逐步核对里程计和前方距离 |
@@ -315,7 +335,17 @@ python docs/shoulder/verify.py
 python docs/matlab/verify.py
 ```
 
-[分环境测试记录](docs/results/README.md#二维交互与自动化测试)覆盖早期的 191 项测试，离线评测通过 20 个场景、109 条判据。[自主任务测试](docs/autonomy/README.md#验证与边界)和[三维感知回归](docs/rgbd/tests.txt)单独列出。下面三种方案可独立安装。使用相机识别的三维实验首次运行 `fetch` 时，需联网下载并校验约 156 MB 的量化 CLIP 模型与分词器。
+[分环境测试记录](docs/results/README.md#二维交互与自动化测试)覆盖早期的 191 项测试，离线评测通过 20 个场景、109 条判据。[自主任务测试](docs/autonomy/README.md#验证与边界)和[三维感知回归](docs/rgbd/tests.txt)单独列出。下面的三维实验和二维应用可分别安装。使用相机识别的三维实验首次运行 `fetch` 时，需联网下载并校验约 156 MB 的量化 CLIP 模型与分词器。
+
+### 多智能体快速入口
+
+在 Python 3.12 和 NumPy 环境中运行 `python -m homemate.team.report` 和 `python -m homemate.team.probe` 可以复核已发布的闭环记录和静态识别。要在 Linux 上重新仿真，按[完整安装步骤](docs/team/README.md#复现步骤)创建含 Nav2 的 MoveIt 环境，并下载和校验 CLIP 与 Qwen。下面的命令也适用于刚完成方案一的环境。
+
+```bash
+PY="$PWD/runs/moveit/bin/python"
+"$PY" -m pip install -r requirements-team.txt
+"$PY" -m homemate.team --mode D --scenario recovery --out runs/team-demo
+```
 
 ### 方案一 · 交叉注意力与六轴自适应抓放
 
