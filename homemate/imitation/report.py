@@ -91,6 +91,7 @@ def checked_widths(r, rows, plans, arm):
                 and not segments
                 and e["observation"]["detail"]
                 in {
+                    "forearm_pad_clearance",
                     "inconsistent_width",
                     "unsafe_endpoint",
                     "joint_limits",
@@ -147,14 +148,14 @@ def checked_widths(r, rows, plans, arm):
     return gaps
 
 
-def evaluate(z, group, name, case, seen):
+def evaluate(z, group, name, case, seen, *, goal=GOAL):
     head, arm = group.split("-")
     r, rows, plans = records(z, name)
     t = r["team"]
     require(
         r["scenario"] == name
         and r["fixture"] == asdict(case)
-        and r["goal"] == GOAL
+        and r["goal"] == goal
         and (
             t["mode"],
             t["head"],
@@ -171,7 +172,7 @@ def evaluate(z, group, name, case, seen):
     motion(r, rows, plans)
     gaps = checked_widths(r, rows, plans, arm)
     source = replay(r, rows, db["facts"], predicted_gaps=gaps)
-    tasksha = hashlib.sha256(GOAL.encode()).hexdigest()
+    tasksha = hashlib.sha256(goal.encode()).hexdigest()
     require(
         len(db["facts"]) == len(r["events"])
         and all(f[0] == 1 for f in db["facts"])
@@ -220,7 +221,7 @@ def evaluate(z, group, name, case, seen):
         "selection_ms": round(decisions[0]["decision_ms"], 3),
         "generate_ms": round(sum(c["compute_ms"] for c in calls), 3) if calls else None,
         "guard_ms": round(sum(c["guard_ms"] for c in calls), 3)
-        if calls and arm != "moveit"
+        if calls and arm != "moveit" and all("guard_ms" in c for c in calls)
         else None,
         "lift_mm": round(1000 * r["arm"]["lift_m"], 3) if r["delivered"] else None,
         "placement_mm": round(1000 * r["arm"]["placement"]["error_m"], 3)

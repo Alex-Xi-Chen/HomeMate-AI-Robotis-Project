@@ -6,6 +6,26 @@ HomeMate 包含三类应用。二维应用处理对话，固定路线基线评�
 
 ## 自主配送
 
+### Llama 自动选择抓取技能
+
+[技能调度入口](../homemate/dispatch/__main__.py)在同一台机器人上复用六个智能体和同一份 Llama 3.2-3B-Instruct 权重。主管先选搜索地点。只有目标复核通过、底盘停稳、拿到单次抓取许可后，[选择器](../homemate/dispatch/manager.py)才根据配送偏好和相机观测，在两种学习策略之间选择一次。只执行获选策略。固定模式保留相同的搜索、复核、规划、控制和验收过程。
+
+```mermaid
+flowchart LR
+    A[配送偏好] --> C[Llama 技能选择]
+    B[已许可的 RGB-D 观测摘要] --> C
+    C -->|A| D[Diffusion Policy]
+    C -->|B| E[SmolVLA]
+    F[最新图像、杯子几何量和关节状态] --> D
+    F --> E
+    D --> G[末端、开度、前臂与夹指间隙、碰撞检查]
+    E --> G
+    G -->|通过| H[ROS 2 轨迹和 H743 夹爪闭环]
+    G -->|越界| I[停止并记录原因]
+```
+
+[MuJoCo 间隙检查](../homemate/imitation/motion.py)在独立状态中扫描每段学习轨迹的离散关节位置，补查原 MoveIt 2 简化模型忽略的前臂与夹指。指令发送前必须留出至少 1 mm。这是特定部件的附加检查，不能保证连续碰撞安全。[12 个布局的三组实验及局限](dispatch/README.md) · [原始选择和控制记录](dispatch/auto.zip)
+
 ### Llama 主管与学习型抓取
 
 [模仿学习入口](../homemate/imitation/__main__.py)复用六个角色，默认 Llama 3.2-3B-Instruct 与 SmolVLA，分别用 `--head` 和 `--arm` 切换主管与抓取方法。原 `homemate.team` 保留 Qwen 默认配置，可传 `--policy llama`。历史基线的抓取与新实验的规划对照都走 MoveIt 2。

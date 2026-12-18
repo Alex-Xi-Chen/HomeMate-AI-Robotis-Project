@@ -28,3 +28,5 @@ homemate/ablation/weights/*.npz binary
 docs/team/*.zip binary linguist-generated=true
 docs/imitation/*.zip binary linguist-generated=true
 docs/imitation/weights/*.safetensors binary linguist-generated=true
+docs/dispatch/*.zip binary linguist-generated=true
+docs/dispatch/before/*.zip binary linguist-generated=true

@@ -1,5 +1,25 @@
 # HomeMate · 家庭服务机器人
 
+## Llama 3.2-3B 根据任务和场景选择抓取技能
+
+**同一只白杯，加急配送时选 Diffusion Policy，轻拿轻放时选 SmolVLA。** 这是边桌单杯场景的实测选择。厨房有推车、遮挡和多个物体时，机器人先停车绕行，再换视角复核。即使要求加急，这次主管也选择了 SmolVLA。两种技能都只负责抓取，机械臂指令由独立安全检查把关。
+
+[下载 70 秒中文演示 MP4](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-Dispatch.mp4) · [调度代码](homemate/dispatch/) · [技术选型与分析](docs/dispatch/README.md) · [任务切换截图](docs/dispatch/selector.png) · [全部 72 条结果](docs/dispatch/trials.csv) · [验证记录](docs/dispatch/tests.txt) · [复现实验](docs/dispatch/README.md#复现实验)
+
+[![边桌白杯抓取，点击下载含厨房绕行、运送和放置的完整视频](docs/media/HomeMate-Dispatch-preview.gif)](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-Dispatch.mp4)
+
+| 抓取策略 | 任务成功率 | 白杯抓取成功率 | 无目标正确拒抓 | 选择技能与预测动作的中位耗时 |
+| --- | ---: | ---: | ---: | ---: |
+| Llama 自动调度 | 22/24，91.67% | 18/20，90% | 4/4 | 3,029.89 ms |
+| 固定 SmolVLA | 22/24，91.67% | 18/20，90% | 4/4 | 894.69 ms |
+| 固定 Diffusion Policy | 22/24，91.67% | 18/20，90% | 4/4 | 8.59 ms |
+
+**自动组能切换技能，这批测试中没有提高成功率。** 12 个布局各执行两种要求，三组都送达 18 次。每组另有 2 次在厨房台面后沿被[末端位置或前臂与夹指间隙检查](docs/dispatch/README.md#后沿取杯为什么失败)拦截，计入抓取失败。实际伸爪后的抓稳率均为 18/18。环境为 MuJoCo、ROS 2、MoveIt 2 和 STM32H743 软件在环，尚无实机测试。
+
+自动组调用 Diffusion Policy 8 次、SmolVLA 12 次。相同画面下有 8/10 个白杯布局会随任务要求改变选择。[交换选项顺序](docs/dispatch/README.md#哪些情况会改变选择)后，有 2/20 次选择反转。两次都出现在复杂场景的加急任务中。测速采用同一批 20 个输入、CPU 单线程、模型预热，排除感知、运动检查和执行。仅 Llama 选技能的中位耗时就有 2.184 秒。[测速明细](docs/dispatch/README.md#推理速度) · [夹持力与倾角](docs/dispatch/README.md#轻拿轻放有改变实际动作吗)
+
+**Built with Llama** · [模型来源与许可](docs/imitation/README.md#来源与许可)
+
 ## 让六轴机械臂从示教中学会取杯
 
 **HomeMate 现在可以用 Llama 3.2-3B-Instruct 选择搜索地点，用 SmolVLA 或 Diffusion Policy 生成抓取动作。** 原来的 Qwen 和 MoveIt 2 都能独立切换。机器人靠双指摩擦力抬起白杯，在客厅桌上放稳后松爪。实验运行在 MuJoCo、ROS 2 和 STM32H743 软件在环环境中，尚未接入实机。
@@ -167,6 +187,7 @@ HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二�
 | 环节 | 技术 | 在项目中解决的问题 |
 | --- | --- | --- |
 | 家庭交互 | Python、Pygame、MockLLM，可选 Claude、OpenAI、LangGraph | 二维公寓中处理对话、情绪反馈、设备操作和多步任务 |
+| 智能技能调度 | [Llama 受限二选一](homemate/dispatch/manager.py)、RGB-D 观测摘要 | 根据配送偏好、光照、物体数量、相机视角与横向位置选择学习策略。运动指令另经安全检查 |
 | 主管与动作学习 | Llama 3.2-3B Q4_K_M、SmolVLA、Diffusion Policy | 主管在合法工具中选点，两类策略根据当前 RGB-D 几何信息、图像和关节反馈预测抓取姿态与开度 |
 | 多智能体协作 | LangGraph、SQLite、ROS 2 Action 和服务、Nav2 NavFn | 共享观察和取物历史，复核疑似目标，给每次动作签发单次许可 |
 | 三维任务决策 | 受约束的 ReAct、Qwen2.5-0.5B-Instruct INT8、ONNX Runtime | 按观察选择台面、等待、绕行、复看或抓取。限制重试次数，出现驱动故障时停止 |
@@ -359,6 +380,16 @@ python docs/matlab/verify.py
 ```
 
 [分环境测试记录](docs/results/README.md#二维交互与自动化测试)覆盖早期的 191 项测试，离线评测通过 20 个场景、109 条判据。[自主任务测试](docs/autonomy/README.md#验证与边界)和[三维感知回归](docs/rgbd/tests.txt)单独列出。下面的三维实验和二维应用可分别安装。使用相机识别的三维实验首次运行 `fetch` 时，需联网下载并校验约 156 MB 的量化 CLIP 模型与分词器。
+
+### 智能技能调度快速入口
+
+在 Python 3.12 和 NumPy 环境下运行 `python -m homemate.dispatch.report` 可离线复算三组结果。重新仿真请先按[环境和模型安装说明](docs/imitation/README.md#安装环境和基础权重)完成准备。下面两个例子分别在厨房混放和边桌单杯布局中选技能。将 `--mode auto` 换成 `--mode smolvla` 或 `--mode diffusion` 可运行固定策略。
+
+```bash
+PY="$PWD/runs/moveit/bin/python"
+"$PY" -m homemate.dispatch --mode auto --layout market --request express --out runs/demo-market
+"$PY" -m homemate.dispatch --mode auto --layout clear --request delicate --out runs/demo-clear
+```
 
 ### 主管与抓取策略快速入口
 

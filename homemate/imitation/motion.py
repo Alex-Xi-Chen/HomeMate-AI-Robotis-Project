@@ -12,6 +12,39 @@ from ..manipulation.model import HOME, JOINTS, NAMES
 from ..manipulation.servo import CLEARANCE_Z
 from .protocol import PHASES
 
+PAD_MARGIN_M = 0.001
+
+
+def pad_clearance(sim, positions):
+    """Measure the capsule-to-pad gap on a copy of the parked MuJoCo world."""
+    import mujoco as mj
+
+    model = sim.model
+    shadow = mj.MjData(model)
+    shadow.qpos[:] = sim.data.qpos
+    shadow.mocap_pos[:] = sim.data.mocap_pos
+    link = model.body("forearm").id
+    capsules = [
+        i
+        for i in range(model.ngeom)
+        if model.geom_bodyid[i] == link
+        and model.geom_type[i] == mj.mjtGeom.mjGEOM_CAPSULE
+    ]
+    if len(capsules) != 1:
+        raise ManipulationError("unknown_forearm_geometry")
+    pads = [model.geom(n).id for n in ("pad_a", "pad_b")]
+    indices = [model.joint(n).qposadr[0] for n in NAMES]
+    minimum = 0.20
+    for q in positions:
+        shadow.qpos[indices] = q
+        mj.mj_fwdPosition(model, shadow)
+        for pad in pads:
+            distance = mj.mj_geomDistance(model, shadow, capsules[0], pad, 0.20, None)
+            if not math.isfinite(distance):
+                raise ManipulationError("invalid_clearance")
+            minimum = min(minimum, distance)
+    return minimum
+
 
 def validated(prediction, measured_gap):
     a = np.asarray(prediction, dtype=float)
@@ -92,6 +125,11 @@ class Motion:
         q0 = arm.topics.read()[:6]
         start = time.perf_counter()
         times, positions = spline(q0, self.q[self.step])
+        distance = pad_clearance(arm.sim, positions)
+        self.log.setdefault("pad_clearance_mm", []).append(distance * 1000)
+        if distance < PAD_MARGIN_M:
+            self.log["guard_ms"] += (time.perf_counter() - start) * 1000
+            raise ManipulationError("forearm_pad_clearance")
         arm.planner.update_scene(arm.sim)
         with arm.planner.node.get_planning_scene_monitor().read_only() as scene:
             if any(

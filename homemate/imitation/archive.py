@@ -29,12 +29,14 @@ def pick_input(z, name, data, call):
     return rgb, data["perception"][index], call["joints"]
 
 
-def save(group, folder=OUT / "trials"):
+def save(group, folder=OUT / "trials", *, names=None, root=ROOT):
+    names = tuple(tests() if names is None else names)
+    root.mkdir(parents=True, exist_ok=True)
     base = (folder / group).resolve()
-    temp = ROOT / (group + ".tmp")
+    temp = root / (group + ".tmp")
     with ZipFile(temp, "w", compression=ZIP_DEFLATED) as z:
-        pack(z, base, tests())
-        for name in tests():
+        pack(z, base, names)
+        for name in names:
             db = sqlite3.connect(
                 (base / name / "world.sqlite").as_uri() + "?mode=ro", uri=True
             )
@@ -50,7 +52,7 @@ def save(group, folder=OUT / "trials"):
             finally:
                 db.close()
             z.writestr(name + "/world.json", json.dumps(journal, allow_nan=False))
-    temp.replace(ROOT / (group + ".zip"))
+    temp.replace(root / (group + ".zip"))
     print("Archived", group, flush=True)
 
 

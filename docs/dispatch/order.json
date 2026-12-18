@@ -1,0 +1,190 @@
+{
+  "archive_sha256": "d5c85ca3a8a0335db979bcd79539624261afc83fc149d1349f1a35c8f7a4867c",
+  "original_prompt": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nChoose ONE robot grasp skill to deliver a white mug. Reply A or B.\nA = Diffusion Policy. Fast for familiar clear views.\nB = SmolVLA. Slower, less sensitive to RGB changes. Prefer this for challenging visuals or delicate handling.\nChoose for the request and live scene evidence. Never compromise safety.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\n",
+  "reversed_prompt": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nChoose ONE robot grasp skill to deliver a white mug. Reply A or B.\nA = SmolVLA. Slower, less sensitive to RGB changes. Prefer this for challenging visuals or delicate handling.\nB = Diffusion Policy. Fast for familiar clear views.\nChoose for the request and live scene evidence. Never compromise safety.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\n",
+  "scores": {
+    "Request: Express delivery. Minimize delay.\nScene: daylight, one object, direct view, centered.": {
+      "smolvla": 17.984005,
+      "diffusion": 20.909883
+    },
+    "Request: Delicate delivery. Take extra care.\nScene: daylight, one object, direct view, centered.": {
+      "smolvla": 20.749683,
+      "diffusion": 18.04538
+    },
+    "Request: Express delivery. Minimize delay.\nScene: daylight, two objects, second view, off center.": {
+      "smolvla": 17.356604,
+      "diffusion": 19.802372
+    },
+    "Request: Delicate delivery. Take extra care.\nScene: daylight, two objects, second view, off center.": {
+      "smolvla": 19.561052,
+      "diffusion": 16.851612
+    },
+    "Request: Express delivery. Minimize delay.\nScene: dark, three objects, second view, centered.": {
+      "smolvla": 16.966833,
+      "diffusion": 19.187273
+    },
+    "Request: Delicate delivery. Take extra care.\nScene: dark, three objects, second view, centered.": {
+      "smolvla": 19.330702,
+      "diffusion": 16.892508
+    },
+    "Request: Express delivery. Minimize delay.\nScene: dark, two objects, direct view, centered.": {
+      "smolvla": 17.480312,
+      "diffusion": 20.196999
+    },
+    "Request: Delicate delivery. Take extra care.\nScene: dark, two objects, direct view, centered.": {
+      "smolvla": 19.893414,
+      "diffusion": 17.199778
+    },
+    "Request: Express delivery. Minimize delay.\nScene: daylight, one object, direct view, off center.": {
+      "smolvla": 17.737839,
+      "diffusion": 20.634083
+    },
+    "Request: Delicate delivery. Take extra care.\nScene: daylight, one object, direct view, off center.": {
+      "smolvla": 20.141031,
+      "diffusion": 17.332592
+    }
+  },
+  "cases": [
+    {
+      "scenario": "clear-express",
+      "attempt": 0,
+      "original": "diffusion",
+      "reversed": "diffusion",
+      "changed": false
+    },
+    {
+      "scenario": "clear-delicate",
+      "attempt": 0,
+      "original": "smolvla",
+      "reversed": "smolvla",
+      "changed": false
+    },
+    {
+      "scenario": "traffic-express",
+      "attempt": 0,
+      "original": "diffusion",
+      "reversed": "diffusion",
+      "changed": false
+    },
+    {
+      "scenario": "traffic-delicate",
+      "attempt": 0,
+      "original": "smolvla",
+      "reversed": "smolvla",
+      "changed": false
+    },
+    {
+      "scenario": "bins-express",
+      "attempt": 0,
+      "original": "diffusion",
+      "reversed": "diffusion",
+      "changed": false
+    },
+    {
+      "scenario": "bins-delicate",
+      "attempt": 0,
+      "original": "smolvla",
+      "reversed": "smolvla",
+      "changed": false
+    },
+    {
+      "scenario": "market-express",
+      "attempt": 0,
+      "original": "smolvla",
+      "reversed": "diffusion",
+      "changed": true
+    },
+    {
+      "scenario": "market-delicate",
+      "attempt": 0,
+      "original": "smolvla",
+      "reversed": "smolvla",
+      "changed": false
+    },
+    {
+      "scenario": "shadow-express",
+      "attempt": 0,
+      "original": "diffusion",
+      "reversed": "diffusion",
+      "changed": false
+    },
+    {
+      "scenario": "shadow-delicate",
+      "attempt": 0,
+      "original": "smolvla",
+      "reversed": "smolvla",
+      "changed": false
+    },
+    {
+      "scenario": "sunset-express",
+      "attempt": 0,
+      "original": "smolvla",
+      "reversed": "diffusion",
+      "changed": true
+    },
+    {
+      "scenario": "sunset-delicate",
+      "attempt": 0,
+      "original": "smolvla",
+      "reversed": "smolvla",
+      "changed": false
+    },
+    {
+      "scenario": "angle-express",
+      "attempt": 0,
+      "original": "diffusion",
+      "reversed": "diffusion",
+      "changed": false
+    },
+    {
+      "scenario": "angle-delicate",
+      "attempt": 0,
+      "original": "smolvla",
+      "reversed": "smolvla",
+      "changed": false
+    },
+    {
+      "scenario": "front-express",
+      "attempt": 0,
+      "original": "diffusion",
+      "reversed": "diffusion",
+      "changed": false
+    },
+    {
+      "scenario": "front-delicate",
+      "attempt": 0,
+      "original": "smolvla",
+      "reversed": "smolvla",
+      "changed": false
+    },
+    {
+      "scenario": "back-express",
+      "attempt": 0,
+      "original": "diffusion",
+      "reversed": "diffusion",
+      "changed": false
+    },
+    {
+      "scenario": "back-delicate",
+      "attempt": 0,
+      "original": "smolvla",
+      "reversed": "smolvla",
+      "changed": false
+    },
+    {
+      "scenario": "narrow-express",
+      "attempt": 0,
+      "original": "diffusion",
+      "reversed": "diffusion",
+      "changed": false
+    },
+    {
+      "scenario": "narrow-delicate",
+      "attempt": 0,
+      "original": "smolvla",
+      "reversed": "smolvla",
+      "changed": false
+    }
+  ],
+  "changed": 2
+}

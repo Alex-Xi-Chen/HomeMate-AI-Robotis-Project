@@ -1,0 +1,93 @@
+HomeMate 智能技能调度验证记录
+=============================
+
+平台和边界
+----------
+Linux x86-64，Intel Xeon Platinum 8573C，CPU 配额 4 核，未使用 GPU
+Python 3.12.16，MuJoCo 3.17.0，ROS 2 Jazzy，MoveIt 2，EGL
+PyTorch 2.8.0+cpu，NumPy 2.5.5，Open3D CPU 0.20.0，ONNX Runtime 1.32.0
+LangGraph 1.0.10，llama-cpp-python 0.3.38，LeRobot 0.4.4，transformers 4.57.1
+Llama 3.2-3B-Instruct Q4_K_M 与两种动作模型均使用已有权重
+底盘和夹爪使用 H743 固件软件在环，未连接实机，未完成真实硬件安全验证
+
+闭环运行
+--------
+python -m homemate.dispatch --mode all --request all --layout all --shards 4 --shard N
+N 依次取 0、1、2、3，分别使用 ROS_DOMAIN_ID 81、82、83、84
+四份任务各完成 18 项，按布局分片，三种模式按场景轮换执行顺序
+python -m homemate.dispatch.archive
+python -m homemate.dispatch.report --write
+
+闭环任务 72 项，468 次工具执行，138 帧感知输入，186 段导航路径
+视角切换 30 次，重规划 24 次，推车接触 0 次
+六轴轨迹 486 段，ROS 与固件反馈采样 93,663 组，全部确认停机
+每种模式完成 18 次配送和 4 次正确拒抓，另 2 次在下发机械臂指令前停止
+20 项白杯任务各有一次技能预测，18 次实际伸爪，18 次首次抓稳
+所有组按场景配对的观测摘要完全一致。获选模型的输出与对应固定组一致
+自动组 8 次选择 Diffusion Policy，12 次选择 SmolVLA
+任务要求改变时，10 对相同输入中 8 对改变了选择
+
+失败复核
+--------
+python -m homemate.dispatch.clearance
+修复前 6 条原始记录与修复后对应样本比较，模型输出与传感器摘要一致
+3 次原始跟踪失败的最终状态均复现前臂与 pad_b 接触
+3 次后沿预测被末端位置检查拒绝，3 次被新的前臂与指垫距离检查拒绝
+根据 216 段已执行和 3 段未下发的名义轨迹重新计算 219 段间隙，均通过
+名义最小距离 −4.15068 mm。放行轨迹的最小距离 2.7533 mm
+
+模型与计时
+----------
+python -m homemate.dispatch.order
+交换两个选项及对应说明，对 10 条不同提示重新评分。20 次中有 2 次选择反转
+两次均发生在同一条加急提示上。该项只重算评分，未做额外物理试验
+
+python -m homemate.dispatch.profile
+同一进程轮换三组推理顺序，复用 20 份输入，单线程，每种模型预热一次
+共 60 份正式计时，逐次核对选择和动作预测。原始值和分位数见 profile.json
+自动选择与动作预测的合计中位数 3029.8903 ms
+固定 SmolVLA 中位数 894.6921 ms，固定 Diffusion Policy 中位数 8.5896 ms
+计时不含模型加载、搜索导航、公共感知、运动检查或物理运动
+
+python -m homemate.dispatch.recheck
+Reducing the number of VLM layers to 16 ...
+diffusion 46 frames 62 routes 0 skill selections 20 predictions
+smolvla 46 frames 62 routes 0 skill selections 20 predictions
+auto 46 frames 62 routes 20 skill selections 20 predictions
+Distinct sensor checks 20
+感知复核按完整 NPZ 与移除耗时字段后的观测记录去重
+每次抓取都重新计算模型动作，逐个比对预测。所有调度分数误差小于 0.005
+所有路径用 NavFn 重新核对可达性和代价
+
+自动化测试
+----------
+MoveIt 环境
+python -m pytest -q -rs --tb=short tests --ignore=tests/test_dispatch.py hardware/HM-H743/validation
+241 项通过，5 项跳过。四个模块依赖 CadQuery，一个训练测试依赖 Stable-Baselines3
+另有 lark 对 sre_parse 和 sre_constants 的两条弃用警告
+
+python -m pytest -q tests/test_dispatch.py
+19 项通过，覆盖模型决策、错误输入、固定模式、选项顺序、轨迹和完整数据复算
+
+CadQuery 环境
+python -m pytest -q tests/test_cad.py tests/test_cad_revb.py tests/test_fea.py tests/test_shoulder.py
+25 项通过
+
+PPO 环境
+python -m pytest -q tests/test_embodied.py::test_training_environment_and_export
+1 项通过
+
+分环境合计 286 项通过。Ruff 对新增代码、测试与三个修改过的共享模块检查通过
+
+离线复算与视频
+--------------
+从 Git 索引导出干净工作树，在仅加载标准库和 NumPy 2.3.5 的 Python 3.12 中运行
+python -m homemate.dispatch.report
+python -m homemate.imitation.report
+两套归档分别通过任务、轨迹和统计复算。旧版独立抓空恢复记录通过
+
+python -m homemate.dispatch.replay --live
+python -m homemate.dispatch.video
+两段自动组回放的结果与轨迹内容摘要已和 auto.zip 核对
+视频 1280 × 720，20 fps，H.264 High，yuv420p，1,400 帧，70.00 秒，无音轨
+FFmpeg 使用 -v error -xerror 对完整 MP4 和预览 GIF 逐帧解码，均返回 0
