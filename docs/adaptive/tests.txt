@@ -1,0 +1,96 @@
+HomeMate 台面后沿配送与技能调度验证
+===================================
+
+环境
+----
+Linux x86-64，Intel Xeon Platinum 8573C，配额 4 核，无 GPU 推理
+Python 3.12.16，NumPy 2.5.5，MuJoCo 3.17.0，EGL，ROS 2 Jazzy，MoveIt 2
+PyTorch 2.8.0+cpu，Open3D CPU 0.20.0，ONNX Runtime 1.32.0
+LangGraph 1.0.10，llama-cpp-python 0.3.38，LeRobot 0.4.4，transformers 4.57.1
+Llama 3.2-3B-Instruct Q4_K_M，本地单线程，传感器与抓取权重未重训
+STM32H743 C 固件软件在环，未进行实物试验
+
+闭环对照
+--------
+python -m homemate.dispatch --mode auto --layout all --request all --out runs/adaptive/base
+旧版为 a4c44c3 的自动组行为，单进程，ROS_DOMAIN_ID 73
+python -m homemate.adaptive --mode auto --layout all --request all --shards 3 --shard N
+新版 N 分别取 0、1、2，ROS_DOMAIN_ID 分别为 76、77、78
+python -m homemate.adaptive.archive both
+两版使用同一组台面和任务要求，旧版重跑核对 docs/dispatch/auto.zip 的状态、选择与每份相机输入
+每次独立启动并重置记忆。归档包括工具事件、反馈、运动轨迹、相机原始数据和世界记录
+原 24 项的首个搜索目标及新增视角前的 RGB-D 摘要全部一致
+旧版成功 22/24，抓稳 18/20，正确拒抓 4/4
+新版成功 24/24，抓稳 20/20，正确拒抓 4/4
+额外 4 个布局独立统计，8/8 抓稳并送达
+无推车接触，原任务重规划次数 8 与 9，额外任务重规划 6 次
+
+后沿诊断
+--------
+原有几何与间隙检查持续启用
+固定两种策略各测 back-express，同样的靠近和重新测量，比较原关节插值与腕部直线插值
+各自 3 个相机文件逐字节一致，预测姿态绝对公差 1e-6
+原关节插值的 2 次诊断均在下探前被拦截，只下发了接近段
+改变插值后 2 次送达，详见 pilot 和 straight 归档
+后沿正式任务均前移 47.2687 mm，最小激光读数 343.0389 mm
+加急任务末端最大误差 1.4816 mm，前臂与夹指最小间隙 11.6719 mm
+轻拿任务末端最大误差 1.1213 mm，前臂与夹指最小间隙 11.8406 mm
+另用 URDF 复算后挡板前平面与夹爪包络间隙，轨迹点和最小值见 summary.json
+
+原生复核
+--------
+python -m homemate.adaptive.recheck
+before 24 trials 46 frames 62 routes 73 pad distance checks
+after 32 trials 68 frames 91 routes 112 pad distance checks
+Distinct sensor checks 29
+仅在压缩输入、位姿、检测记录等完全相同且只差耗时时重复使用感知复核结果
+在 MuJoCo 中重新扫描轨迹点，184 段已下发动作与 1 段被拦截动作的间隙均与记录一致
+按每次导航重算 NavFn，核对机器人决策和世界记录
+
+推理对照
+--------
+python -m homemate.adaptive.order
+同样的 20 份输入，两版各重算反向顺序 20 次
+旧版 market-express、sunset-express 改选，2/20。新版调换注册顺序后 0/20 改选
+python -m homemate.adaptive.profile
+单进程串行、各模型预热一次，交替两版先后，按原始输入各测 20 次
+复拍后 2 份新观测另测，42 次决策和动作均已记录
+每次重新计算动态部分，未缓存技能选择和姿态
+选技能中位耗时 2011.0855 / 1113.5448 ms，选技能和动作预测合计中位耗时 2900.5687 / 2089.0549 ms
+python -m homemate.adaptive.uncached
+同一批 20 份输入，各版本预热一次，每个样本先重置上下文
+前缀长度 76 / 34 个词元。全提示中位耗时 6831.9469 / 3525.3270 ms
+无复用时的获选技能与复用前缀时相同，分数差均小于 0.005
+闭环多进程原始时间另存于 trials.csv，统计条件见 README
+
+自动化测试
+----------
+python -m pytest -q --tb=short tests/test_adaptive.py
+17 passed
+python -m pytest -q -rs --tb=short tests/test_team.py tests/test_dispatch.py tests/test_imitation.py tests/test_manipulation.py hardware/HM-H743/validation
+60 passed，lark 的 sre_parse 与 sre_constants 弃用警告 2 条
+python -m pytest -q -rs --tb=short tests/test_control.py tests/test_mujoco_control.py tests/test_autonomy.py tests/test_rgbd.py tests/test_cross.py tests/test_ablation.py
+60 passed
+三组共 137 项通过，0 失败，0 跳过。仅统计上述测试范围
+Ruff 检查和格式检查覆盖本次变更的 23 个 Python 文件，全部通过
+
+最终回归
+--------
+python -m homemate.adaptive --mode auto --layout back --request all --out runs/adaptive/check
+为低速前移补充里程计一致性与 50 ms 反馈周期检查后，用最终程序再次运行后沿的加急和轻拿
+两次均完成，前移与复拍记录、获选技能、动作预测和末端误差均与正式归档一致
+仿真结束时间分别为 94.90 和 145.75 秒，均确认控制器停机。此复测不累加进主表
+
+离线复算与媒体
+--------------
+从暂存内容导出不含 runs 的工作树，Python 3.12 仅加载标准库与 NumPy 2.3.5
+python -S -m homemate.adaptive.report
+python -S -m homemate.dispatch.report
+python -S -m homemate.imitation.report
+三套归档均复算通过
+python -m homemate.adaptive.replay
+python -m homemate.adaptive.video
+从 after/auto.zip 取出 back-express，使用结果与轨迹 SHA-256 核对回放来源
+物理回放 480 帧，全片 1,320 帧，20 fps，66.00 秒，1280 × 720，H.264，yuv420p，静音
+预览 GIF 57 帧，800 × 450，6.33 秒
+FFmpeg -v error -xerror 完整解码 MP4 和 GIF 均返回 0

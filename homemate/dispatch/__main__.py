@@ -14,7 +14,7 @@ from ..imitation.__main__ import Comparison, TimedPlanner
 from ..rgbd.benchmark import setup
 from ..team.memory import World
 from .manager import LETTERS, Manager, dispatch
-from .scenes import GOALS, MODES, REQUESTS, RUNS, layouts, trials
+from .scenes import GOALS, MODES, REQUESTS, RUNS, trials
 
 
 class RoutedEpisode(Comparison):
@@ -28,11 +28,13 @@ class RoutedEpisode(Comparison):
             self.report["navigation_hits"].append(self.policy.nav_hit)
         return result
 
+    select_skill = staticmethod(dispatch)
+
     def execute(self, tool, task):
         if tool != "grasp":
             return super().execute(tool, task)
         # TeamEpisode has checked the one-shot permit, current target and stationary base.
-        choice = dispatch(
+        choice = self.select_skill(
             self.report["controller"],
             self.policy,
             task.goal,
@@ -47,7 +49,18 @@ class RoutedEpisode(Comparison):
             self.picker = None
 
 
-def episode(name, case, intent, mode, folder, planner, supervisor, camera, skills):
+def episode(
+    name,
+    case,
+    intent,
+    mode,
+    folder,
+    planner,
+    supervisor,
+    camera,
+    skills,
+    episode_class=RoutedEpisode,
+):
     if (folder / "world.sqlite").exists():
         raise FileExistsError(f"Use a new --out. Existing trial: {folder}")
     goal = GOALS[intent]
@@ -61,7 +74,7 @@ def episode(name, case, intent, mode, folder, planner, supervisor, camera, skill
     }
     memory = World(folder / "world.sqlite", goal)
     factory = partial(
-        RoutedEpisode, mode="D", world=memory, report=detail, skills=skills
+        episode_class, mode="D", world=memory, report=detail, skills=skills
     )
     start = time.perf_counter()
     try:
@@ -99,12 +112,24 @@ def episode(name, case, intent, mode, folder, planner, supervisor, camera, skill
     )
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(
+    *,
+    manager_class=Manager,
+    episode_class=RoutedEpisode,
+    output=RUNS,
+    cases=None,
+    description=__doc__,
+):
+    cases = trials() if cases is None else cases
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--mode", choices=[*MODES, "all"], default="auto")
-    parser.add_argument("--layout", choices=[*layouts(), "all"], default="market")
+    parser.add_argument(
+        "--layout",
+        choices=[*dict.fromkeys(n.split("-")[0] for n in cases), "all"],
+        default="market",
+    )
     parser.add_argument("--request", choices=[*REQUESTS, "all"], default="express")
-    parser.add_argument("--out", type=Path, default=RUNS)
+    parser.add_argument("--out", type=Path, default=output)
     parser.add_argument("--shard", type=int, default=0)
     parser.add_argument("--shards", type=int, default=1)
     args = parser.parse_args()
@@ -128,10 +153,10 @@ def main():
     navfn()
     camera = Camera()
     skills = {p: Picker(p) for p in LETTERS if args.mode in ("all", "auto", p)}
-    supervisor = Manager()
+    supervisor = manager_class()
     planner = TimedPlanner(Planner())
     try:
-        for i, (name, (case, intent)) in enumerate(trials().items()):
+        for i, (name, (case, intent)) in enumerate(cases.items()):
             if (i // len(REQUESTS)) % args.shards != args.shard:
                 continue
             if args.layout not in ("all", name.split("-")[0]) or args.request not in (
@@ -154,6 +179,7 @@ def main():
                     supervisor,
                     camera,
                     skills,
+                    episode_class,
                 )
     finally:
         planner.close()

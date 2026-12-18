@@ -2,10 +2,11 @@
 
 [项目首页](../../README.md) · [系统架构](../architecture.md) · [复现机械臂实验](../manipulation/README.md) · [底盘对照](#底盘对照) · [机械设计](../cad/revb/README.md) · [六轴闭环控制](../matlab/README.md)
 
-下面的画面与数据来自软件仿真。希望先看抓取效果时，可以直接看动图或逐帧截图。下表的十个 MP4 文件都采用 H.264 编码，分辨率为 1280 × 720。若 GitHub 只显示文件名，点击 **Download raw file** 保存后用本地播放器打开。
+下面的画面与数据来自软件仿真。希望先看抓取效果时，可以直接看动图或逐帧截图。下表的十一个 MP4 文件都采用 H.264 编码，分辨率为 1280 × 720。若 GitHub 只显示文件名，点击 **Download raw file** 保存后用本地播放器打开。
 
 | 视频 | 时长 | 主要内容 |
 | --- | --- | --- |
+| [调度优化与台面后沿抓取](../media/HomeMate-Adaptive.mp4?raw=true) | 66 秒 | [相同输入测速、调换顺序、停靠复核、夹爪路径和后沿取杯全程](../adaptive/README.md) |
 | [智能技能调度](../media/HomeMate-Dispatch.mp4?raw=true) | 70 秒 | [加急和轻拿轻放、同一任务换场景、推车绕行、后沿停机与三组对照](../dispatch/README.md) |
 | [主管与抓取策略](../media/HomeMate-Imitation.mp4?raw=true) | 60 秒 | [Llama 与 Qwen 选点，SmolVLA、Diffusion Policy 和 MoveIt 2 同步抓取、运送及放置](../imitation/README.md) |
 | [多智能体协作](../media/HomeMate-MultiAgent.mp4?raw=true) | 67.25 秒 | [推车绕行、抓空恢复、换视角复核与四组对照](../team/README.md) |
@@ -17,7 +18,9 @@
 | [轻量版具身实验](../media/HomeMate-embodied.mp4?raw=true) | 32.7 秒 | PPO 导航、相机输入、CLIP 判断与库存交接 |
 | [三维底盘控制](../media/HomeMate-3D-control.mp4?raw=true) | 18.7 秒 | 差速底盘行驶和反馈控制 |
 
-[智能调度实验](../dispatch/README.md)记录了 72 次仿真。三组各送达 18 次并正确拒抓 4 次，另外 2 次在伸臂前被拦截。自动组按任务和场景选择不同技能，未观察到成功率提高。[逐次结果](../dispatch/trials.csv) · [单线程推理耗时](../dispatch/profile.json) · [失败复盘](../dispatch/safety.png)
+[调度优化前后对照](../adaptive/README.md)重跑 24 对任务，后沿的两次拦截都变为正确送达。单线程预热后同输入选技能中位耗时下降 44.6%，交换注册顺序后 0/20 次改变选择。另有 8 次后沿配送和 4 次路径诊断。[逐次数据](../adaptive/trials.csv) · [后挡板间隙](../adaptive/paths.png) · [计时样本](../adaptive/profile.json)
+
+[上一版智能调度实验](../dispatch/README.md)记录了 72 次仿真。三组各送达 18 次并正确拒抓 4 次，另外 2 次在伸臂前被拦截。自动组按任务和场景选择不同技能，未观察到成功率提高。[逐次结果](../dispatch/trials.csv) · [单线程推理耗时](../dispatch/profile.json) · [失败复盘](../dispatch/safety.png)
 
 [模仿学习实验](../imitation/README.md)使用 61 条训练示教和 15 条验证示教。六组均完成 10 次送达、2 次拒抓。CPU 上 Diffusion Policy 预测动作最快，Qwen 选点最快，先搜边桌的 Llama 在这批布局里平均行程更短。[72 次原始统计](../imitation/trials.csv) · [独立计时](../imitation/profile.json)
 

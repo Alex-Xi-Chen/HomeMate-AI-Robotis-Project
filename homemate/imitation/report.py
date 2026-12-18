@@ -23,7 +23,7 @@ from ..team.scenes import cases
 from .archive import GROUPS, records
 from .assets import sha
 from .data import arrays
-from .motion import spline, validated
+from .motion import pick_path, validated
 from .protocol import GOAL, PHASES, ROOT, SEEDS, tests
 from .supervisor import LlamaSupervisor
 
@@ -131,7 +131,12 @@ def checked_widths(r, rows, plans, arm):
                 "prediction checks",
             )
             for j, seg in enumerate(segments):
-                times, knots = spline(np.array(seg["positions"][0]), q[j])
+                times, knots = pick_path(
+                    np.array(seg["positions"][0]),
+                    q[j],
+                    seg["phase"],
+                    call.get("radial", False),
+                )
                 require(
                     seg["source"] == "learned"
                     and np.allclose(seg["times"], times)

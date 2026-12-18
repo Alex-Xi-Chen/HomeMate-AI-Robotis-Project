@@ -70,6 +70,57 @@ def spline(q0, q1):
     return np.arange(steps + 1) * 0.025, positions
 
 
+def radial_path(q0, q1):
+    """Join two wrist centres in the arm plane, keeping the learned endpoints."""
+    from ..manipulation.model import FORE, UPPER
+
+    angles = np.stack((q0, q1))
+    a = angles[:, 1]
+    b = a + angles[:, 2]
+    radius = UPPER * np.cos(a) + FORE * np.cos(b)
+    height = -UPPER * np.sin(a) - FORE * np.sin(b)
+    times, _ = spline(q0, q1)
+    steps = len(times) - 1
+    for _ in range(8):
+        u = np.linspace(0.0, 1.0, steps + 1)
+        w = u**3 * (10 - 15 * u + 6 * u**2)
+        x = radius[0] + w * (radius[1] - radius[0])
+        z = height[0] + w * (height[1] - height[0])
+        cosine = (x * x + z * z - UPPER**2 - FORE**2) / (2 * UPPER * FORE)
+        if np.any(abs(cosine) > 1) or np.any(x <= 0):
+            raise ManipulationError("unreachable_wrist_path")
+        elbow = np.arccos(cosine)
+        shoulder = -np.arctan2(z, x) - np.arctan2(
+            FORE * np.sin(elbow), UPPER + FORE * cosine
+        )
+        q = q0 + w[:, None] * (q1 - q0)
+        # Preserve commanded total pitch while changing shoulder and elbow.
+        q[:, 4] += q[:, 1] + q[:, 2] - shoulder - elbow
+        q[:, 1] = shoulder
+        q[:, 2] = elbow
+        if not np.isfinite(q).all() or not np.allclose(
+            q[[0, -1]], angles, atol=1e-8, rtol=0
+        ):
+            raise ManipulationError("wrist_path_branch")
+        q[0], q[-1] = q0, q1
+        for j, joint in enumerate(JOINTS):
+            if q[:, j].min() < joint[4] or q[:, j].max() > joint[5]:
+                raise ManipulationError("joint_limits")
+        v = np.diff(q, axis=0) / 0.025
+        acc = np.diff(v, axis=0) / 0.025
+        scale = max(np.max(abs(v)) / 1.4, math.sqrt(np.max(abs(acc)) / 1.85))
+        if scale <= 1:
+            return np.arange(steps + 1) * 0.025, q
+        steps = math.ceil(steps * scale * 1.02)
+    raise ManipulationError("wrist_path_time_limit")
+
+
+def pick_path(q0, q1, phase, radial):
+    if radial and phase in ("descend", "lift"):
+        return radial_path(q0, q1)
+    return spline(q0, q1)
+
+
 def message(times, positions):
     from builtin_interfaces.msg import Duration
     from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
@@ -89,11 +140,14 @@ def message(times, positions):
 class Motion:
     """Learned pick only. The planning scene may veto, but never replace, a trajectory."""
 
-    def __init__(self, arm, frame, prediction, log):
+    def __init__(self, arm, frame, prediction, log, *, radial=False):
         import mujoco as mj
 
         self.arm = arm
         self.log = log
+        self.radial = radial
+        if radial:
+            log["radial"] = True
         start = time.perf_counter()
         self.q, self.gap = validated(prediction, frame["pose"]["gap_mm"])
         self.step = 0
@@ -124,7 +178,7 @@ class Motion:
         arm.phase(phase)
         q0 = arm.topics.read()[:6]
         start = time.perf_counter()
-        times, positions = spline(q0, self.q[self.step])
+        times, positions = pick_path(q0, self.q[self.step], phase, self.radial)
         distance = pad_clearance(arm.sim, positions)
         self.log.setdefault("pad_clearance_mm", []).append(distance * 1000)
         if distance < PAD_MARGIN_M:

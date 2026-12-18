@@ -1,0 +1,1149 @@
+{
+  "archive": "d5c85ca3a8a0335db979bcd79539624261afc83fc149d1349f1a35c8f7a4867c",
+  "order": [
+    "smolvla",
+    "diffusion"
+  ],
+  "items": [
+    {
+      "name": "clear-express",
+      "index": 0,
+      "legacy": true,
+      "decision": {
+        "selected": "diffusion",
+        "route_ms": 8550.196418999916,
+        "scan": "view-01.npz",
+        "evidence": {
+          "brightness": 144.2,
+          "contrast": 48.3,
+          "instances": 1,
+          "view": "front_rgb",
+          "lateral_mm": -4.3
+        },
+        "content": "Request: Express delivery. Minimize delay.\nScene: daylight, one object, direct view, centered.",
+        "scores": {
+          "smolvla": 17.984005,
+          "diffusion": 20.909883
+        },
+        "prefix_hit": false,
+        "dynamic_tokens": 26
+      }
+    },
+    {
+      "name": "clear-delicate",
+      "index": 0,
+      "legacy": true,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 2656.343571000093,
+        "scan": "view-01.npz",
+        "evidence": {
+          "brightness": 144.2,
+          "contrast": 48.3,
+          "instances": 1,
+          "view": "front_rgb",
+          "lateral_mm": -4.3
+        },
+        "content": "Request: Delicate delivery. Take extra care.\nScene: daylight, one object, direct view, centered.",
+        "scores": {
+          "smolvla": 20.749683,
+          "diffusion": 18.04538
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 27
+      }
+    },
+    {
+      "name": "traffic-express",
+      "index": 0,
+      "legacy": true,
+      "decision": {
+        "selected": "diffusion",
+        "route_ms": 2589.7284059999492,
+        "scan": "view-02.npz",
+        "evidence": {
+          "brightness": 145.4,
+          "contrast": 50.0,
+          "instances": 1,
+          "view": "front_rgb",
+          "lateral_mm": 15.8
+        },
+        "content": "Request: Express delivery. Minimize delay.\nScene: daylight, one object, direct view, centered.",
+        "scores": {
+          "smolvla": 17.984005,
+          "diffusion": 20.909883
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 26
+      }
+    },
+    {
+      "name": "traffic-delicate",
+      "index": 0,
+      "legacy": true,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 2602.8937420001057,
+        "scan": "view-02.npz",
+        "evidence": {
+          "brightness": 145.4,
+          "contrast": 50.0,
+          "instances": 1,
+          "view": "front_rgb",
+          "lateral_mm": 15.8
+        },
+        "content": "Request: Delicate delivery. Take extra care.\nScene: daylight, one object, direct view, centered.",
+        "scores": {
+          "smolvla": 20.749683,
+          "diffusion": 18.04538
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 27
+      }
+    },
+    {
+      "name": "bins-express",
+      "index": 0,
+      "legacy": true,
+      "decision": {
+        "selected": "diffusion",
+        "route_ms": 3077.516902999946,
+        "scan": "view-02.npz",
+        "evidence": {
+          "brightness": 140.5,
+          "contrast": 56.7,
+          "instances": 2,
+          "view": "review_rgb",
+          "lateral_mm": 21.9
+        },
+        "content": "Request: Express delivery. Minimize delay.\nScene: daylight, two objects, second view, off center.",
+        "scores": {
+          "smolvla": 17.356604,
+          "diffusion": 19.802372
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 27
+      }
+    },
+    {
+      "name": "bins-delicate",
+      "index": 0,
+      "legacy": true,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 2987.3937620000106,
+        "scan": "view-02.npz",
+        "evidence": {
+          "brightness": 140.5,
+          "contrast": 56.7,
+          "instances": 2,
+          "view": "review_rgb",
+          "lateral_mm": 21.9
+        },
+        "content": "Request: Delicate delivery. Take extra care.\nScene: daylight, two objects, second view, off center.",
+        "scores": {
+          "smolvla": 19.561052,
+          "diffusion": 16.851612
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 28
+      }
+    },
+    {
+      "name": "market-express",
+      "index": 0,
+      "legacy": true,
+      "decision": {
+        "selected": "diffusion",
+        "route_ms": 2586.5820230000054,
+        "scan": "view-03.npz",
+        "evidence": {
+          "brightness": 81.2,
+          "contrast": 28.7,
+          "instances": 3,
+          "view": "review_rgb",
+          "lateral_mm": 9.1
+        },
+        "content": "Request: Express delivery. Minimize delay.\nScene: dark, three objects, second view, centered.",
+        "scores": {
+          "smolvla": 16.966833,
+          "diffusion": 19.187273
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 26
+      }
+    },
+    {
+      "name": "market-delicate",
+      "index": 0,
+      "legacy": true,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 5379.326251000066,
+        "scan": "view-03.npz",
+        "evidence": {
+          "brightness": 81.2,
+          "contrast": 28.7,
+          "instances": 3,
+          "view": "review_rgb",
+          "lateral_mm": 9.1
+        },
+        "content": "Request: Delicate delivery. Take extra care.\nScene: dark, three objects, second view, centered.",
+        "scores": {
+          "smolvla": 19.330702,
+          "diffusion": 16.892508
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 27
+      }
+    },
+    {
+      "name": "shadow-express",
+      "index": 0,
+      "legacy": true,
+      "decision": {
+        "selected": "diffusion",
+        "route_ms": 2569.4119989999535,
+        "scan": "view-01.npz",
+        "evidence": {
+          "brightness": 81.2,
+          "contrast": 28.1,
+          "instances": 2,
+          "view": "front_rgb",
+          "lateral_mm": -12.4
+        },
+        "content": "Request: Express delivery. Minimize delay.\nScene: dark, two objects, direct view, centered.",
+        "scores": {
+          "smolvla": 17.480312,
+          "diffusion": 20.196999
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 26
+      }
+    },
+    {
+      "name": "shadow-delicate",
+      "index": 0,
+      "legacy": true,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 2628.08282900005,
+        "scan": "view-01.npz",
+        "evidence": {
+          "brightness": 81.2,
+          "contrast": 28.1,
+          "instances": 2,
+          "view": "front_rgb",
+          "lateral_mm": -12.4
+        },
+        "content": "Request: Delicate delivery. Take extra care.\nScene: dark, two objects, direct view, centered.",
+        "scores": {
+          "smolvla": 19.893414,
+          "diffusion": 17.199778
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 27
+      }
+    },
+    {
+      "name": "sunset-express",
+      "index": 0,
+      "legacy": true,
+      "decision": {
+        "selected": "diffusion",
+        "route_ms": 2529.8655420000387,
+        "scan": "view-02.npz",
+        "evidence": {
+          "brightness": 100.8,
+          "contrast": 39.7,
+          "instances": 3,
+          "view": "review_rgb",
+          "lateral_mm": 11.0
+        },
+        "content": "Request: Express delivery. Minimize delay.\nScene: dark, three objects, second view, centered.",
+        "scores": {
+          "smolvla": 16.966833,
+          "diffusion": 19.187273
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 26
+      }
+    },
+    {
+      "name": "sunset-delicate",
+      "index": 0,
+      "legacy": true,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 2635.293168999965,
+        "scan": "view-02.npz",
+        "evidence": {
+          "brightness": 100.8,
+          "contrast": 39.7,
+          "instances": 3,
+          "view": "review_rgb",
+          "lateral_mm": 11.0
+        },
+        "content": "Request: Delicate delivery. Take extra care.\nScene: dark, three objects, second view, centered.",
+        "scores": {
+          "smolvla": 19.330702,
+          "diffusion": 16.892508
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 27
+      }
+    },
+    {
+      "name": "angle-express",
+      "index": 0,
+      "legacy": true,
+      "decision": {
+        "selected": "diffusion",
+        "route_ms": 2640.6372399999327,
+        "scan": "view-03.npz",
+        "evidence": {
+          "brightness": 135.2,
+          "contrast": 55.0,
+          "instances": 2,
+          "view": "review_rgb",
+          "lateral_mm": 26.9
+        },
+        "content": "Request: Express delivery. Minimize delay.\nScene: daylight, two objects, second view, off center.",
+        "scores": {
+          "smolvla": 17.356604,
+          "diffusion": 19.802372
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 27
+      }
+    },
+    {
+      "name": "angle-delicate",
+      "index": 0,
+      "legacy": true,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 2631.444870999985,
+        "scan": "view-03.npz",
+        "evidence": {
+          "brightness": 135.2,
+          "contrast": 55.0,
+          "instances": 2,
+          "view": "review_rgb",
+          "lateral_mm": 26.9
+        },
+        "content": "Request: Delicate delivery. Take extra care.\nScene: daylight, two objects, second view, off center.",
+        "scores": {
+          "smolvla": 19.561052,
+          "diffusion": 16.851612
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 28
+      }
+    },
+    {
+      "name": "front-express",
+      "index": 0,
+      "legacy": true,
+      "decision": {
+        "selected": "diffusion",
+        "route_ms": 2871.7965299999832,
+        "scan": "view-02.npz",
+        "evidence": {
+          "brightness": 141.7,
+          "contrast": 57.4,
+          "instances": 2,
+          "view": "review_rgb",
+          "lateral_mm": 21.6
+        },
+        "content": "Request: Express delivery. Minimize delay.\nScene: daylight, two objects, second view, off center.",
+        "scores": {
+          "smolvla": 17.356604,
+          "diffusion": 19.802372
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 27
+      }
+    },
+    {
+      "name": "front-delicate",
+      "index": 0,
+      "legacy": true,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 3099.3029750000005,
+        "scan": "view-02.npz",
+        "evidence": {
+          "brightness": 141.7,
+          "contrast": 57.4,
+          "instances": 2,
+          "view": "review_rgb",
+          "lateral_mm": 21.6
+        },
+        "content": "Request: Delicate delivery. Take extra care.\nScene: daylight, two objects, second view, off center.",
+        "scores": {
+          "smolvla": 19.561052,
+          "diffusion": 16.851612
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 28
+      }
+    },
+    {
+      "name": "back-express",
+      "index": 0,
+      "legacy": true,
+      "decision": {
+        "selected": "diffusion",
+        "route_ms": 4191.705566999985,
+        "scan": "view-02.npz",
+        "evidence": {
+          "brightness": 143.1,
+          "contrast": 48.0,
+          "instances": 1,
+          "view": "front_rgb",
+          "lateral_mm": 19.2
+        },
+        "content": "Request: Express delivery. Minimize delay.\nScene: daylight, one object, direct view, off center.",
+        "scores": {
+          "smolvla": 17.737839,
+          "diffusion": 20.634083
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 27
+      }
+    },
+    {
+      "name": "back-delicate",
+      "index": 0,
+      "legacy": true,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 4212.608715000101,
+        "scan": "view-02.npz",
+        "evidence": {
+          "brightness": 143.1,
+          "contrast": 48.0,
+          "instances": 1,
+          "view": "front_rgb",
+          "lateral_mm": 19.2
+        },
+        "content": "Request: Delicate delivery. Take extra care.\nScene: daylight, one object, direct view, off center.",
+        "scores": {
+          "smolvla": 20.141031,
+          "diffusion": 17.332592
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 28
+      }
+    },
+    {
+      "name": "narrow-express",
+      "index": 0,
+      "legacy": true,
+      "decision": {
+        "selected": "diffusion",
+        "route_ms": 3811.309688000051,
+        "scan": "view-01.npz",
+        "evidence": {
+          "brightness": 126.4,
+          "contrast": 35.0,
+          "instances": 1,
+          "view": "front_rgb",
+          "lateral_mm": -11.5
+        },
+        "content": "Request: Express delivery. Minimize delay.\nScene: daylight, one object, direct view, centered.",
+        "scores": {
+          "smolvla": 17.984005,
+          "diffusion": 20.909883
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 26
+      }
+    },
+    {
+      "name": "narrow-delicate",
+      "index": 0,
+      "legacy": true,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 3974.589841000011,
+        "scan": "view-01.npz",
+        "evidence": {
+          "brightness": 126.4,
+          "contrast": 35.0,
+          "instances": 1,
+          "view": "front_rgb",
+          "lateral_mm": -11.5
+        },
+        "content": "Request: Delicate delivery. Take extra care.\nScene: daylight, one object, direct view, centered.",
+        "scores": {
+          "smolvla": 20.749683,
+          "diffusion": 18.04538
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 27
+      }
+    },
+    {
+      "name": "clear-express",
+      "index": 0,
+      "legacy": false,
+      "decision": {
+        "selected": "diffusion",
+        "route_ms": 6972.044224000001,
+        "scan": "view-01.npz",
+        "logits": {
+          "diffusion": 21.255436,
+          "smolvla": 21.417534
+        },
+        "candidates": [
+          "smolvla",
+          "diffusion"
+        ],
+        "answer": "No",
+        "evidence": {
+          "brightness": 144.2,
+          "contrast": 48.3,
+          "instances": 1,
+          "view": "front_rgb",
+          "lateral_mm": -4.3
+        },
+        "content": "bright single direct center. Urgent",
+        "scores": {
+          "smolvla": 20.724386819440056,
+          "diffusion": 21.255436
+        },
+        "prefix_hit": false,
+        "dynamic_tokens": 12
+      }
+    },
+    {
+      "name": "clear-delicate",
+      "index": 0,
+      "legacy": false,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 2097.7781519999326,
+        "scan": "view-01.npz",
+        "logits": {
+          "diffusion": 21.757208,
+          "smolvla": 24.753901
+        },
+        "candidates": [
+          "smolvla",
+          "diffusion"
+        ],
+        "answer": "Yes",
+        "evidence": {
+          "brightness": 144.2,
+          "contrast": 48.3,
+          "instances": 1,
+          "view": "front_rgb",
+          "lateral_mm": -4.3
+        },
+        "content": "bright single direct center. Fragile",
+        "scores": {
+          "smolvla": 24.060753819440055,
+          "diffusion": 21.757208
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 12
+      }
+    },
+    {
+      "name": "traffic-express",
+      "index": 0,
+      "legacy": false,
+      "decision": {
+        "selected": "diffusion",
+        "route_ms": 2304.993027000023,
+        "scan": "view-02.npz",
+        "logits": {
+          "diffusion": 21.255436,
+          "smolvla": 21.417534
+        },
+        "candidates": [
+          "smolvla",
+          "diffusion"
+        ],
+        "answer": "No",
+        "evidence": {
+          "brightness": 145.4,
+          "contrast": 50.0,
+          "instances": 1,
+          "view": "front_rgb",
+          "lateral_mm": 15.8
+        },
+        "content": "bright single direct center. Urgent",
+        "scores": {
+          "smolvla": 20.724386819440056,
+          "diffusion": 21.255436
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 12
+      }
+    },
+    {
+      "name": "traffic-delicate",
+      "index": 0,
+      "legacy": false,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 3081.6593069999954,
+        "scan": "view-02.npz",
+        "logits": {
+          "diffusion": 21.757208,
+          "smolvla": 24.753901
+        },
+        "candidates": [
+          "smolvla",
+          "diffusion"
+        ],
+        "answer": "Yes",
+        "evidence": {
+          "brightness": 145.4,
+          "contrast": 50.0,
+          "instances": 1,
+          "view": "front_rgb",
+          "lateral_mm": 15.8
+        },
+        "content": "bright single direct center. Fragile",
+        "scores": {
+          "smolvla": 24.060753819440055,
+          "diffusion": 21.757208
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 12
+      }
+    },
+    {
+      "name": "bins-express",
+      "index": 0,
+      "legacy": false,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 3420.193010999924,
+        "scan": "view-02.npz",
+        "logits": {
+          "diffusion": 17.910431,
+          "smolvla": 19.629322
+        },
+        "candidates": [
+          "smolvla",
+          "diffusion"
+        ],
+        "answer": "Yes",
+        "evidence": {
+          "brightness": 140.5,
+          "contrast": 56.7,
+          "instances": 2,
+          "view": "review_rgb",
+          "lateral_mm": 21.9
+        },
+        "content": "bright pair review offset. Urgent",
+        "scores": {
+          "smolvla": 18.936174819440055,
+          "diffusion": 17.910431
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 12
+      }
+    },
+    {
+      "name": "bins-delicate",
+      "index": 0,
+      "legacy": false,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 2531.3575480000736,
+        "scan": "view-02.npz",
+        "logits": {
+          "diffusion": 18.985966,
+          "smolvla": 21.157957
+        },
+        "candidates": [
+          "smolvla",
+          "diffusion"
+        ],
+        "answer": "Yes",
+        "evidence": {
+          "brightness": 140.5,
+          "contrast": 56.7,
+          "instances": 2,
+          "view": "review_rgb",
+          "lateral_mm": 21.9
+        },
+        "content": "bright pair review offset. Fragile",
+        "scores": {
+          "smolvla": 20.464809819440056,
+          "diffusion": 18.985966
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 12
+      }
+    },
+    {
+      "name": "market-express",
+      "index": 0,
+      "legacy": false,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 2527.93528899997,
+        "scan": "view-03.npz",
+        "logits": {
+          "diffusion": 18.806446,
+          "smolvla": 20.054012
+        },
+        "candidates": [
+          "smolvla",
+          "diffusion"
+        ],
+        "answer": "Yes",
+        "evidence": {
+          "brightness": 81.2,
+          "contrast": 28.7,
+          "instances": 3,
+          "view": "review_rgb",
+          "lateral_mm": 9.1
+        },
+        "content": "dark crowded review center. Urgent",
+        "scores": {
+          "smolvla": 19.360864819440057,
+          "diffusion": 18.806446
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 12
+      }
+    },
+    {
+      "name": "market-delicate",
+      "index": 0,
+      "legacy": false,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 3151.773167999977,
+        "scan": "view-03.npz",
+        "logits": {
+          "diffusion": 19.376366,
+          "smolvla": 23.850327
+        },
+        "candidates": [
+          "smolvla",
+          "diffusion"
+        ],
+        "answer": "Yes",
+        "evidence": {
+          "brightness": 81.2,
+          "contrast": 28.7,
+          "instances": 3,
+          "view": "review_rgb",
+          "lateral_mm": 9.1
+        },
+        "content": "dark crowded review center. Fragile",
+        "scores": {
+          "smolvla": 23.157179819440056,
+          "diffusion": 19.376366
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 12
+      }
+    },
+    {
+      "name": "shadow-express",
+      "index": 0,
+      "legacy": false,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 2963.4984699999904,
+        "scan": "view-01.npz",
+        "logits": {
+          "diffusion": 19.02536,
+          "smolvla": 20.01487
+        },
+        "candidates": [
+          "smolvla",
+          "diffusion"
+        ],
+        "answer": "Yes",
+        "evidence": {
+          "brightness": 81.2,
+          "contrast": 28.1,
+          "instances": 2,
+          "view": "front_rgb",
+          "lateral_mm": -12.4
+        },
+        "content": "dark pair direct center. Urgent",
+        "scores": {
+          "smolvla": 19.321722819440055,
+          "diffusion": 19.02536
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 12
+      }
+    },
+    {
+      "name": "shadow-delicate",
+      "index": 0,
+      "legacy": false,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 2522.106832000077,
+        "scan": "view-01.npz",
+        "logits": {
+          "diffusion": 21.591896,
+          "smolvla": 25.32428
+        },
+        "candidates": [
+          "smolvla",
+          "diffusion"
+        ],
+        "answer": "Yes",
+        "evidence": {
+          "brightness": 81.2,
+          "contrast": 28.1,
+          "instances": 2,
+          "view": "front_rgb",
+          "lateral_mm": -12.4
+        },
+        "content": "dark pair direct center. Fragile",
+        "scores": {
+          "smolvla": 24.631132819440058,
+          "diffusion": 21.591896
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 12
+      }
+    },
+    {
+      "name": "sunset-express",
+      "index": 0,
+      "legacy": false,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 3002.8852819999656,
+        "scan": "view-02.npz",
+        "logits": {
+          "diffusion": 18.806446,
+          "smolvla": 20.054012
+        },
+        "candidates": [
+          "smolvla",
+          "diffusion"
+        ],
+        "answer": "Yes",
+        "evidence": {
+          "brightness": 100.8,
+          "contrast": 39.7,
+          "instances": 3,
+          "view": "review_rgb",
+          "lateral_mm": 11.0
+        },
+        "content": "dark crowded review center. Urgent",
+        "scores": {
+          "smolvla": 19.360864819440057,
+          "diffusion": 18.806446
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 12
+      }
+    },
+    {
+      "name": "sunset-delicate",
+      "index": 0,
+      "legacy": false,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 3528.499346999979,
+        "scan": "view-02.npz",
+        "logits": {
+          "diffusion": 19.376366,
+          "smolvla": 23.850327
+        },
+        "candidates": [
+          "smolvla",
+          "diffusion"
+        ],
+        "answer": "Yes",
+        "evidence": {
+          "brightness": 100.8,
+          "contrast": 39.7,
+          "instances": 3,
+          "view": "review_rgb",
+          "lateral_mm": 11.0
+        },
+        "content": "dark crowded review center. Fragile",
+        "scores": {
+          "smolvla": 23.157179819440056,
+          "diffusion": 19.376366
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 12
+      }
+    },
+    {
+      "name": "angle-express",
+      "index": 0,
+      "legacy": false,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 2527.5237579999157,
+        "scan": "view-03.npz",
+        "logits": {
+          "diffusion": 17.910431,
+          "smolvla": 19.629322
+        },
+        "candidates": [
+          "smolvla",
+          "diffusion"
+        ],
+        "answer": "Yes",
+        "evidence": {
+          "brightness": 135.2,
+          "contrast": 55.0,
+          "instances": 2,
+          "view": "review_rgb",
+          "lateral_mm": 26.9
+        },
+        "content": "bright pair review offset. Urgent",
+        "scores": {
+          "smolvla": 18.936174819440055,
+          "diffusion": 17.910431
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 12
+      }
+    },
+    {
+      "name": "angle-delicate",
+      "index": 0,
+      "legacy": false,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 1993.860211000083,
+        "scan": "view-03.npz",
+        "logits": {
+          "diffusion": 18.985966,
+          "smolvla": 21.157957
+        },
+        "candidates": [
+          "smolvla",
+          "diffusion"
+        ],
+        "answer": "Yes",
+        "evidence": {
+          "brightness": 135.2,
+          "contrast": 55.0,
+          "instances": 2,
+          "view": "review_rgb",
+          "lateral_mm": 26.9
+        },
+        "content": "bright pair review offset. Fragile",
+        "scores": {
+          "smolvla": 20.464809819440056,
+          "diffusion": 18.985966
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 12
+      }
+    },
+    {
+      "name": "front-express",
+      "index": 0,
+      "legacy": false,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 2127.666975000011,
+        "scan": "view-02.npz",
+        "logits": {
+          "diffusion": 17.910431,
+          "smolvla": 19.629322
+        },
+        "candidates": [
+          "smolvla",
+          "diffusion"
+        ],
+        "answer": "Yes",
+        "evidence": {
+          "brightness": 141.7,
+          "contrast": 57.4,
+          "instances": 2,
+          "view": "review_rgb",
+          "lateral_mm": 21.6
+        },
+        "content": "bright pair review offset. Urgent",
+        "scores": {
+          "smolvla": 18.936174819440055,
+          "diffusion": 17.910431
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 12
+      }
+    },
+    {
+      "name": "front-delicate",
+      "index": 0,
+      "legacy": false,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 3741.4267750000363,
+        "scan": "view-02.npz",
+        "logits": {
+          "diffusion": 18.985966,
+          "smolvla": 21.157957
+        },
+        "candidates": [
+          "smolvla",
+          "diffusion"
+        ],
+        "answer": "Yes",
+        "evidence": {
+          "brightness": 141.7,
+          "contrast": 57.4,
+          "instances": 2,
+          "view": "review_rgb",
+          "lateral_mm": 21.6
+        },
+        "content": "bright pair review offset. Fragile",
+        "scores": {
+          "smolvla": 20.464809819440056,
+          "diffusion": 18.985966
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 12
+      }
+    },
+    {
+      "name": "back-express",
+      "index": 0,
+      "legacy": false,
+      "decision": {
+        "selected": "diffusion",
+        "route_ms": 3102.8297960000373,
+        "scan": "view-02.npz",
+        "logits": {
+          "diffusion": 19.25889,
+          "smolvla": 19.635712
+        },
+        "candidates": [
+          "smolvla",
+          "diffusion"
+        ],
+        "answer": "No",
+        "evidence": {
+          "brightness": 143.1,
+          "contrast": 48.0,
+          "instances": 1,
+          "view": "front_rgb",
+          "lateral_mm": 19.2
+        },
+        "content": "bright single direct offset. Urgent",
+        "scores": {
+          "smolvla": 18.942564819440058,
+          "diffusion": 19.25889
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 12
+      }
+    },
+    {
+      "name": "back-delicate",
+      "index": 0,
+      "legacy": false,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 2712.2372789999645,
+        "scan": "view-02.npz",
+        "logits": {
+          "diffusion": 21.1455,
+          "smolvla": 24.570889
+        },
+        "candidates": [
+          "smolvla",
+          "diffusion"
+        ],
+        "answer": "Yes",
+        "evidence": {
+          "brightness": 143.1,
+          "contrast": 48.0,
+          "instances": 1,
+          "view": "front_rgb",
+          "lateral_mm": 19.2
+        },
+        "content": "bright single direct offset. Fragile",
+        "scores": {
+          "smolvla": 23.877741819440057,
+          "diffusion": 21.1455
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 12
+      }
+    },
+    {
+      "name": "narrow-express",
+      "index": 0,
+      "legacy": false,
+      "decision": {
+        "selected": "diffusion",
+        "route_ms": 2701.301710999928,
+        "scan": "view-01.npz",
+        "logits": {
+          "diffusion": 21.255436,
+          "smolvla": 21.417534
+        },
+        "candidates": [
+          "smolvla",
+          "diffusion"
+        ],
+        "answer": "No",
+        "evidence": {
+          "brightness": 126.4,
+          "contrast": 35.0,
+          "instances": 1,
+          "view": "front_rgb",
+          "lateral_mm": -11.5
+        },
+        "content": "bright single direct center. Urgent",
+        "scores": {
+          "smolvla": 20.724386819440056,
+          "diffusion": 21.255436
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 12
+      }
+    },
+    {
+      "name": "narrow-delicate",
+      "index": 0,
+      "legacy": false,
+      "decision": {
+        "selected": "smolvla",
+        "route_ms": 2730.93721500004,
+        "scan": "view-01.npz",
+        "logits": {
+          "diffusion": 21.757208,
+          "smolvla": 24.753901
+        },
+        "candidates": [
+          "smolvla",
+          "diffusion"
+        ],
+        "answer": "Yes",
+        "evidence": {
+          "brightness": 126.4,
+          "contrast": 35.0,
+          "instances": 1,
+          "view": "front_rgb",
+          "lateral_mm": -11.5
+        },
+        "content": "bright single direct center. Fragile",
+        "scores": {
+          "smolvla": 24.060753819440055,
+          "diffusion": 21.757208
+        },
+        "prefix_hit": true,
+        "dynamic_tokens": 12
+      }
+    }
+  ]
+}

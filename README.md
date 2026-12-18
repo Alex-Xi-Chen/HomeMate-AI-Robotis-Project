@@ -1,6 +1,29 @@
 # HomeMate · 家庭服务机器人
 
-## Llama 3.2-3B 根据任务和场景选择抓取技能
+## 台面后沿取杯与 Llama 调度优化
+
+**原来在台面后沿停机的两次任务，现在都能把白杯送到客厅桌上。** 机器人先根据激光测距前移 47.27 mm，停稳后用第二视角重新测量杯心。下探和抬升时改走腕部直线路径，保留模型预测的关键姿态和原有安全检查。
+
+[下载 66 秒中文演示 MP4](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-Adaptive.mp4) · [完整中文对比和复现步骤](docs/adaptive/README.md) · [调度与控制代码](homemate/adaptive/) · [56 次仿真记录](docs/adaptive/trials.csv) · [轨迹间隙图](docs/adaptive/paths.png) · [验证记录](docs/adaptive/tests.txt)
+
+[![点击下载完整视频，查看底盘靠近、白杯抓取、运送与放置](docs/media/HomeMate-Adaptive-preview.gif)](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-Adaptive.mp4)
+
+| 同一批任务与输入 | 优化前 | 优化后 |
+| --- | ---: | ---: |
+| 任务成功率，含 4 次正确拒抓 | 22/24，91.67% | **24/24，100%** |
+| 白杯抓取成功率，含伸臂前拦截 | 18/20，90% | **20/20，100%** |
+| 交换候选顺序后改变选择 | 2/20 | **0/20** |
+| Llama 选技能中位耗时，复用固定前缀 | 2,011.09 ms | **1,113.54 ms** |
+| 每次重算完整提示的选技能中位耗时 | 6,831.95 ms | **3,525.33 ms** |
+| 选择与动作预测合计中位耗时，复用固定前缀 | 2,900.57 ms | **2,089.05 ms** |
+
+**同输入单线程复测，选技能耗时降低 44.6%，连同动作预测降低 28.0%。** Llama 3.2-3B 改为判断取杯是否需要额外小心。技能列表不进入提示，系统按固定含义和人工设定的耗时权重选择 SmolVLA 或 Diffusion Policy。两次后沿任务前后选用的技能相同，成功率的改善来自重新定位和路径调整。[顺序与模型偏好](docs/adaptive/README.md#候选顺序和模型偏好) · [单线程与并行耗时](docs/adaptive/README.md#推理速度)
+
+两版都在 MuJoCo、ROS 2、MoveIt 2 和 STM32H743 软件在环环境中重跑。共同送达的 18 项平均仿真用时均为 75.61 秒。独立测速不含感知、导航、安全检查和运动，使用不同进程数的并行仿真未观察到同样的加速。另测四种后沿布局的 8 次配送全部成功，单列统计。样本有限，尚未实机验证。
+
+**Built with Llama** · [模型来源与许可](docs/imitation/README.md#来源与许可)
+
+## 上一版对照实验 · Llama 自动选择与两种固定策略
 
 **同一只白杯，加急配送时选 Diffusion Policy，轻拿轻放时选 SmolVLA。** 这是边桌单杯场景的实测选择。厨房有推车、遮挡和多个物体时，机器人先停车绕行，再换视角复核。即使要求加急，这次主管也选择了 SmolVLA。两种技能都只负责抓取，机械臂指令由独立安全检查把关。
 
@@ -187,7 +210,7 @@ HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二�
 | 环节 | 技术 | 在项目中解决的问题 |
 | --- | --- | --- |
 | 家庭交互 | Python、Pygame、MockLLM，可选 Claude、OpenAI、LangGraph | 二维公寓中处理对话、情绪反馈、设备操作和多步任务 |
-| 智能技能调度 | [Llama 受限二选一](homemate/dispatch/manager.py)、RGB-D 观测摘要 | 根据配送偏好、光照、物体数量、相机视角与横向位置选择学习策略。运动指令另经安全检查 |
+| 智能技能调度 | [Llama 语义判断](homemate/adaptive/manager.py)、RGB-D 摘要、[可达性复核](homemate/adaptive/docking.py) | 结合请求与观测评分，按技能标识选择抓取模型。必要时先低速靠近、停车复拍，再检查抓取轨迹 |
 | 主管与动作学习 | Llama 3.2-3B Q4_K_M、SmolVLA、Diffusion Policy | 主管在合法工具中选点，两类策略根据当前 RGB-D 几何信息、图像和关节反馈预测抓取姿态与开度 |
 | 多智能体协作 | LangGraph、SQLite、ROS 2 Action 和服务、Nav2 NavFn | 共享观察和取物历史，复核疑似目标，给每次动作签发单次许可 |
 | 三维任务决策 | 受约束的 ReAct、Qwen2.5-0.5B-Instruct INT8、ONNX Runtime | 按观察选择台面、等待、绕行、复看或抓取。限制重试次数，出现驱动故障时停止 |
@@ -383,13 +406,15 @@ python docs/matlab/verify.py
 
 ### 智能技能调度快速入口
 
-在 Python 3.12 和 NumPy 环境下运行 `python -m homemate.dispatch.report` 可离线复算三组结果。重新仿真请先按[环境和模型安装说明](docs/imitation/README.md#安装环境和基础权重)完成准备。下面两个例子分别在厨房混放和边桌单杯布局中选技能。将 `--mode auto` 换成 `--mode smolvla` 或 `--mode diffusion` 可运行固定策略。
+在仓库根目录用 Python 3.12 和 NumPy 运行 `python -m homemate.adaptive.report` 可离线复算前后对比。重新仿真请先按[环境和模型安装说明](docs/imitation/README.md#安装环境和基础权重)完成准备。下面的示例执行两次后沿配送和一次混放加急任务。复跑请更换输出目录。固定策略可用 `--mode smolvla` 或 `--mode diffusion`。
 
 ```bash
 PY="$PWD/runs/moveit/bin/python"
-"$PY" -m homemate.dispatch --mode auto --layout market --request express --out runs/demo-market
-"$PY" -m homemate.dispatch --mode auto --layout clear --request delicate --out runs/demo-clear
+"$PY" -m homemate.adaptive --mode auto --layout back --request all --out runs/demo-rear
+"$PY" -m homemate.adaptive --mode auto --layout market --request express --out runs/demo-mixed
 ```
+
+[完整复现实验](docs/adaptive/README.md#复现实验)包括旧版重跑、后沿路径对照、交换候选顺序、两种缓存条件测速和视频生成。保留 `python -m homemate.dispatch.report` 复算[上一版三组实验](docs/dispatch/README.md)。
 
 ### 主管与抓取策略快速入口
 

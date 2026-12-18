@@ -1,0 +1,503 @@
+{
+  "archive": "73bd23812d48993e661b3358e94fae00c872cbeea74b34dfc4a0defe9b2036ca",
+  "threads": 1,
+  "warmups": 1,
+  "prefix_tokens": {
+    "before": 76,
+    "matched": 34
+  },
+  "samples": [
+    {
+      "name": "clear-express",
+      "group": "before",
+      "prefix_hit": false,
+      "route_ms": 6541.218195000056,
+      "selected": "diffusion",
+      "scores": {
+        "diffusion": 21.398643,
+        "smolvla": 19.495218
+      },
+      "dynamic_tokens": 26
+    },
+    {
+      "name": "clear-express",
+      "group": "matched",
+      "prefix_hit": false,
+      "route_ms": 3390.4860899999676,
+      "selected": "diffusion",
+      "scores": {
+        "diffusion": 21.255436,
+        "smolvla": 20.724386819440056
+      },
+      "dynamic_tokens": 12
+    },
+    {
+      "name": "clear-delicate",
+      "group": "matched",
+      "prefix_hit": false,
+      "route_ms": 3412.8275860000485,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 21.757208,
+        "smolvla": 24.060753819440055
+      },
+      "dynamic_tokens": 12
+    },
+    {
+      "name": "clear-delicate",
+      "group": "before",
+      "prefix_hit": false,
+      "route_ms": 7218.681226000172,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 18.967649,
+        "smolvla": 21.549479
+      },
+      "dynamic_tokens": 27
+    },
+    {
+      "name": "traffic-express",
+      "group": "before",
+      "prefix_hit": false,
+      "route_ms": 7901.501155000005,
+      "selected": "diffusion",
+      "scores": {
+        "diffusion": 21.398643,
+        "smolvla": 19.495218
+      },
+      "dynamic_tokens": 26
+    },
+    {
+      "name": "traffic-express",
+      "group": "matched",
+      "prefix_hit": false,
+      "route_ms": 4112.5382279999485,
+      "selected": "diffusion",
+      "scores": {
+        "diffusion": 21.255436,
+        "smolvla": 20.724386819440056
+      },
+      "dynamic_tokens": 12
+    },
+    {
+      "name": "traffic-delicate",
+      "group": "matched",
+      "prefix_hit": false,
+      "route_ms": 4437.473281999928,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 21.757208,
+        "smolvla": 24.060753819440055
+      },
+      "dynamic_tokens": 12
+    },
+    {
+      "name": "traffic-delicate",
+      "group": "before",
+      "prefix_hit": false,
+      "route_ms": 8291.268761999845,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 18.967649,
+        "smolvla": 21.549479
+      },
+      "dynamic_tokens": 27
+    },
+    {
+      "name": "bins-express",
+      "group": "before",
+      "prefix_hit": false,
+      "route_ms": 7896.858827000187,
+      "selected": "diffusion",
+      "scores": {
+        "diffusion": 19.806133,
+        "smolvla": 19.538757
+      },
+      "dynamic_tokens": 27
+    },
+    {
+      "name": "bins-express",
+      "group": "matched",
+      "prefix_hit": false,
+      "route_ms": 3515.8153249999486,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 17.910431,
+        "smolvla": 18.936174819440055
+      },
+      "dynamic_tokens": 12
+    },
+    {
+      "name": "bins-delicate",
+      "group": "matched",
+      "prefix_hit": false,
+      "route_ms": 3483.7438269998984,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 18.985966,
+        "smolvla": 20.464809819440056
+      },
+      "dynamic_tokens": 12
+    },
+    {
+      "name": "bins-delicate",
+      "group": "before",
+      "prefix_hit": false,
+      "route_ms": 6698.259267999902,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 16.995094,
+        "smolvla": 20.861828
+      },
+      "dynamic_tokens": 28
+    },
+    {
+      "name": "market-express",
+      "group": "before",
+      "prefix_hit": false,
+      "route_ms": 9357.626664000009,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 19.620794,
+        "smolvla": 19.74497
+      },
+      "dynamic_tokens": 26
+    },
+    {
+      "name": "market-express",
+      "group": "matched",
+      "prefix_hit": false,
+      "route_ms": 3334.914243999947,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 18.806446,
+        "smolvla": 19.360864819440057
+      },
+      "dynamic_tokens": 12
+    },
+    {
+      "name": "market-delicate",
+      "group": "matched",
+      "prefix_hit": false,
+      "route_ms": 3385.126186999969,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 19.376366,
+        "smolvla": 23.157179819440056
+      },
+      "dynamic_tokens": 12
+    },
+    {
+      "name": "market-delicate",
+      "group": "before",
+      "prefix_hit": false,
+      "route_ms": 6727.601425000103,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 16.989113,
+        "smolvla": 20.815723
+      },
+      "dynamic_tokens": 27
+    },
+    {
+      "name": "shadow-express",
+      "group": "before",
+      "prefix_hit": false,
+      "route_ms": 6515.769116000001,
+      "selected": "diffusion",
+      "scores": {
+        "diffusion": 20.627029,
+        "smolvla": 19.589134
+      },
+      "dynamic_tokens": 26
+    },
+    {
+      "name": "shadow-express",
+      "group": "matched",
+      "prefix_hit": false,
+      "route_ms": 3423.8609030001044,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 19.02536,
+        "smolvla": 19.321722819440055
+      },
+      "dynamic_tokens": 12
+    },
+    {
+      "name": "shadow-delicate",
+      "group": "matched",
+      "prefix_hit": false,
+      "route_ms": 3560.9530120000272,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 21.591896,
+        "smolvla": 24.631132819440058
+      },
+      "dynamic_tokens": 12
+    },
+    {
+      "name": "shadow-delicate",
+      "group": "before",
+      "prefix_hit": false,
+      "route_ms": 6866.518055000142,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 17.764717,
+        "smolvla": 21.241116
+      },
+      "dynamic_tokens": 27
+    },
+    {
+      "name": "sunset-express",
+      "group": "before",
+      "prefix_hit": false,
+      "route_ms": 7316.096959000106,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 19.620794,
+        "smolvla": 19.74497
+      },
+      "dynamic_tokens": 26
+    },
+    {
+      "name": "sunset-express",
+      "group": "matched",
+      "prefix_hit": false,
+      "route_ms": 3553.380423999897,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 18.806446,
+        "smolvla": 19.360864819440057
+      },
+      "dynamic_tokens": 12
+    },
+    {
+      "name": "sunset-delicate",
+      "group": "matched",
+      "prefix_hit": false,
+      "route_ms": 3414.3057689998386,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 19.376366,
+        "smolvla": 23.157179819440056
+      },
+      "dynamic_tokens": 12
+    },
+    {
+      "name": "sunset-delicate",
+      "group": "before",
+      "prefix_hit": false,
+      "route_ms": 6498.645332000024,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 16.989113,
+        "smolvla": 20.815723
+      },
+      "dynamic_tokens": 27
+    },
+    {
+      "name": "angle-express",
+      "group": "before",
+      "prefix_hit": false,
+      "route_ms": 6511.4101599999685,
+      "selected": "diffusion",
+      "scores": {
+        "diffusion": 19.806133,
+        "smolvla": 19.538757
+      },
+      "dynamic_tokens": 27
+    },
+    {
+      "name": "angle-express",
+      "group": "matched",
+      "prefix_hit": false,
+      "route_ms": 3590.5417429999034,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 17.910431,
+        "smolvla": 18.936174819440055
+      },
+      "dynamic_tokens": 12
+    },
+    {
+      "name": "angle-delicate",
+      "group": "matched",
+      "prefix_hit": false,
+      "route_ms": 3827.1013060000314,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 18.985966,
+        "smolvla": 20.464809819440056
+      },
+      "dynamic_tokens": 12
+    },
+    {
+      "name": "angle-delicate",
+      "group": "before",
+      "prefix_hit": false,
+      "route_ms": 6797.375656999975,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 16.995094,
+        "smolvla": 20.861828
+      },
+      "dynamic_tokens": 28
+    },
+    {
+      "name": "front-express",
+      "group": "before",
+      "prefix_hit": false,
+      "route_ms": 6722.177112999816,
+      "selected": "diffusion",
+      "scores": {
+        "diffusion": 19.806133,
+        "smolvla": 19.538757
+      },
+      "dynamic_tokens": 27
+    },
+    {
+      "name": "front-express",
+      "group": "matched",
+      "prefix_hit": false,
+      "route_ms": 3604.296052999871,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 17.910431,
+        "smolvla": 18.936174819440055
+      },
+      "dynamic_tokens": 12
+    },
+    {
+      "name": "front-delicate",
+      "group": "matched",
+      "prefix_hit": false,
+      "route_ms": 3422.8831840000566,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 18.985966,
+        "smolvla": 20.464809819440056
+      },
+      "dynamic_tokens": 12
+    },
+    {
+      "name": "front-delicate",
+      "group": "before",
+      "prefix_hit": false,
+      "route_ms": 6961.640291000094,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 16.995094,
+        "smolvla": 20.861828
+      },
+      "dynamic_tokens": 28
+    },
+    {
+      "name": "back-express",
+      "group": "before",
+      "prefix_hit": false,
+      "route_ms": 6649.443253999834,
+      "selected": "diffusion",
+      "scores": {
+        "diffusion": 20.859688,
+        "smolvla": 19.79084
+      },
+      "dynamic_tokens": 27
+    },
+    {
+      "name": "back-express",
+      "group": "matched",
+      "prefix_hit": false,
+      "route_ms": 4062.782028000129,
+      "selected": "diffusion",
+      "scores": {
+        "diffusion": 19.25889,
+        "smolvla": 18.942564819440058
+      },
+      "dynamic_tokens": 12
+    },
+    {
+      "name": "back-delicate",
+      "group": "matched",
+      "prefix_hit": false,
+      "route_ms": 3527.0385849999,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 21.1455,
+        "smolvla": 23.877741819440057
+      },
+      "dynamic_tokens": 12
+    },
+    {
+      "name": "back-delicate",
+      "group": "before",
+      "prefix_hit": false,
+      "route_ms": 6989.081748999979,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 17.680119,
+        "smolvla": 21.226845
+      },
+      "dynamic_tokens": 28
+    },
+    {
+      "name": "narrow-express",
+      "group": "before",
+      "prefix_hit": false,
+      "route_ms": 6688.68151300012,
+      "selected": "diffusion",
+      "scores": {
+        "diffusion": 21.398643,
+        "smolvla": 19.495218
+      },
+      "dynamic_tokens": 26
+    },
+    {
+      "name": "narrow-express",
+      "group": "matched",
+      "prefix_hit": false,
+      "route_ms": 3872.0923049997964,
+      "selected": "diffusion",
+      "scores": {
+        "diffusion": 21.255436,
+        "smolvla": 20.724386819440056
+      },
+      "dynamic_tokens": 12
+    },
+    {
+      "name": "narrow-delicate",
+      "group": "matched",
+      "prefix_hit": false,
+      "route_ms": 3523.615485000164,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 21.757208,
+        "smolvla": 24.060753819440055
+      },
+      "dynamic_tokens": 12
+    },
+    {
+      "name": "narrow-delicate",
+      "group": "before",
+      "prefix_hit": false,
+      "route_ms": 7089.083886000026,
+      "selected": "smolvla",
+      "scores": {
+        "diffusion": 18.967649,
+        "smolvla": 21.549479
+      },
+      "dynamic_tokens": 27
+    }
+  ],
+  "summary_ms": {
+    "before": {
+      "median": 6831.9469,
+      "mean": 7111.9469,
+      "p95": 8344.5867
+    },
+    "matched": {
+      "median": 3525.327,
+      "mean": 3622.7888,
+      "p95": 4128.785
+    }
+  }
+}

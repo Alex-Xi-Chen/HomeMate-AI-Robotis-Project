@@ -18,6 +18,7 @@ class Round(TypedDict, total=False):
     remembered: str | None
     anchor: list[float] | None
     frames: int
+    check_reach: bool
     tool: str
     scores: dict
     context: str
@@ -80,6 +81,29 @@ def manipulation(state):
     return {}
 
 
+MAX_PICK_REACH_M = 0.55
+
+
+def forward_reach(frame):
+    """Project the observed cup into the forward axis of the parked base."""
+    x, y, yaw = frame["odom"]
+    u, v = frame["pose"]["xy"]
+    reach = math.cos(yaw) * (u - x) + math.sin(yaw) * (v - y)
+    if not math.isfinite(reach) or reach <= 0:
+        raise ValueError("invalid_pick_range")
+    return reach
+
+
+def too_far(state):
+    f = state["frame"]
+    return bool(
+        state.get("check_reach")
+        and f
+        and f["ok"]
+        and forward_reach(f) > MAX_PICK_REACH_M
+    )
+
+
 def review_need(frame):
     if not frame:
         return None
@@ -116,7 +140,7 @@ def reflection(state):
     frame = state["frame"]
     if not frame:
         return {}
-    need = review_need(frame)
+    need = "outside_pick_range" if too_far(state) else review_need(frame)
     if frame["view"] == "front_rgb":
         if need and state["frames"] < MAX_FRAMES:
             return recommend(
@@ -134,7 +158,11 @@ def reflection(state):
         return recommend(state, "reflection", "primary_checked")
     if not frame["ok"]:
         return recommend(state, "reflection", "second_view_rejected")
-    reason = review_failure(frame, state.get("anchor"))
+    reason = (
+        "still_out_of_range"
+        if too_far(state)
+        else review_failure(frame, state.get("anchor"))
+    )
     if reason:
         return recommend(
             state, "reflection", reason, {"decline": "Reject inconsistent second view."}
@@ -168,14 +196,14 @@ def legal_extensions(state, mode):
     actions = state["legal"].copy()
     f = state["frame"]
     if mode == "D" and f:
-        if f["view"] == "front_rgb" and review_need(f):
+        if f["view"] == "front_rgb" and (review_need(f) or too_far(state)):
             actions.pop("grasp", None)
             if state["frames"] < MAX_FRAMES:
                 actions["change_view"] = "review"
         if (
             f["view"] == "review_rgb"
             and f["ok"]
-            and review_failure(f, state.get("anchor"))
+            and (review_failure(f, state.get("anchor")) or too_far(state))
         ):
             actions.pop("grasp", None)
         if f["ok"]:

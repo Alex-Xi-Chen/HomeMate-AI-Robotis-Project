@@ -44,7 +44,7 @@ def check_choice(mode, goal, rgb, frame, choice):
     )
 
 
-def row_for(z, mode, name, case, intent, seen):
+def row_for(z, mode, name, case, intent, seen, *, verify_decision=check_choice):
     goal = GOALS[intent]
     row = evaluate(z, "llama-" + mode, name, case, seen, goal=goal)
     r = json.loads(z.read(name + "/result.json"))
@@ -88,7 +88,7 @@ def row_for(z, mode, name, case, intent, seen):
             if f["scan"] == call["scan"]
         )
         rgb = decode(z, f"{name}-{i}")[0]
-        check_choice(mode, goal, rgb, frame, choice)
+        verify_decision(mode, goal, rgb, frame, choice)
         require(
             np.asarray(call["prediction"]).shape == (4, 7) and "planner_ms" not in call,
             "policy output",

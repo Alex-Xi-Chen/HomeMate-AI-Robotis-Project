@@ -37,6 +37,8 @@ class TimedPlanner:
 
 
 class Comparison(TeamEpisode):
+    radial = False
+
     def __init__(self, *args, picker, **kwargs):
         super().__init__(*args, **kwargs)
         self.picker = picker
@@ -64,7 +66,9 @@ class Comparison(TeamEpisode):
                     compute_ms=1000 * (time.perf_counter() - start),
                     prediction=prediction.tolist(),
                 )
-                self.arm.pick_motion = Motion(self.arm, frame, prediction, log)
+                self.arm.pick_motion = Motion(
+                    self.arm, frame, prediction, log, radial=self.radial
+                )
             result = super().execute(tool, task)
             log["outcome"] = result["event"]
             return result

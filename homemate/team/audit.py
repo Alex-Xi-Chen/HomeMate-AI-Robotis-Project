@@ -182,6 +182,7 @@ def replay(r, rows, facts, model=None, native=False, *, predicted_gaps=None):
             "frame": last,
             "remembered": t["hint"],
             "frames": frames,
+            "check_reach": t.get("check_reach", False),
             "anchor": anchor,
             "recent": recent.get(task.at, [])[:6],
         }
@@ -272,12 +273,16 @@ def replay(r, rows, facts, model=None, native=False, *, predicted_gaps=None):
                 and abs(e["end_s"] - obs["stamp"]) < 1e-6,
                 "sensor evidence",
             )
-        if tool == "grasp" and not (predicted_gaps is not None and obs["event"] == "halt"):
+        if tool == "grasp" and not (
+            predicted_gaps is not None and obs["event"] == "halt"
+        ):
             p = r["grasps"][picks]
             picks += 1
             offset = 0.072 if picks <= r["fixture"]["misses"] else 0
             pose = last["pose"]
-            gap = pose["gap_mm"] if predicted_gaps is None else predicted_gaps[picks - 1]
+            gap = (
+                pose["gap_mm"] if predicted_gaps is None else predicted_gaps[picks - 1]
+            )
             require(
                 obs["event"] == p["event"]
                 and p["gap_mm"] == gap
@@ -334,7 +339,13 @@ def replay(r, rows, facts, model=None, native=False, *, predicted_gaps=None):
 
 
 def verify(
-    z, mode, scenarios, detector=None, model=None, *, policy="Qwen2.5-0.5B-Instruct/ONNX-int8"
+    z,
+    mode,
+    scenarios,
+    detector=None,
+    model=None,
+    *,
+    policy="Qwen2.5-0.5B-Instruct/ONNX-int8",
 ):
     memory = mode in ("C", "D")
     journal = json.loads(z.read("world.json")) if memory else None
