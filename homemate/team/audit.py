@@ -126,7 +126,7 @@ def motion(r, rows, plans):
     )
 
 
-def replay(r, rows, facts, model=None, native=False):
+def replay(r, rows, facts, model=None, native=False, *, predicted_gaps=None):
     """Rebuild the decision graph independently using only pre-action observations."""
     t = r["team"]
     mode = t["mode"]
@@ -272,14 +272,16 @@ def replay(r, rows, facts, model=None, native=False):
                 and abs(e["end_s"] - obs["stamp"]) < 1e-6,
                 "sensor evidence",
             )
-        if tool == "grasp":
+        if tool == "grasp" and not (predicted_gaps is not None and obs["event"] == "halt"):
             p = r["grasps"][picks]
             picks += 1
             offset = 0.072 if picks <= r["fixture"]["misses"] else 0
             pose = last["pose"]
+            gap = pose["gap_mm"] if predicted_gaps is None else predicted_gaps[picks - 1]
             require(
                 obs["event"] == p["event"]
-                and p["gap_mm"] == pose["gap_mm"]
+                and p["gap_mm"] == gap
+                and abs(gap - pose["gap_mm"]) <= 1.5
                 and p["yaw_rad"] == pose["yaw_rad"]
                 and p["injected_offset_m"] == offset
                 and math.dist(
@@ -331,7 +333,9 @@ def replay(r, rows, facts, model=None, native=False):
     return source
 
 
-def verify(z, mode, scenarios, detector=None, model=None):
+def verify(
+    z, mode, scenarios, detector=None, model=None, *, policy="Qwen2.5-0.5B-Instruct/ONNX-int8"
+):
     memory = mode in ("C", "D")
     journal = json.loads(z.read("world.json")) if memory else None
     history = []
@@ -345,7 +349,7 @@ def verify(z, mode, scenarios, detector=None, model=None):
             and r["scenario"] == name
             and r["fixture"] == asdict(case)
             and r["goal"] == DEFAULT_GOAL
-            and r["policy"] == "Qwen2.5-0.5B-Instruct/ONNX-int8",
+            and r["policy"] == policy,
             "protocol mismatch",
         )
         prior = next((x for x in reversed(history[-2:]) if x), None) if memory else None

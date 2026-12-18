@@ -18,6 +18,7 @@ class Arm(Servo):
         self.missed_at = None
         self.gap_mm = 84.0
         self.pick_yaw = 0.0
+        self.pick_motion = None
 
     def grip(self, close):
         self.phase("close" if close else "release")
@@ -35,6 +36,8 @@ class Arm(Servo):
     def try_pick(self, xy, support, *, bias=0.0, pose=None):
         pose = pose or {}
         self.gap_mm = pose.get("gap_mm", 84.0)
+        if self.pick_motion is not None:
+            self.gap_mm = self.pick_motion.gap
         self.pick_yaw = pose.get("yaw_rad") or 0.0
         height = pose["xyz"][2] if "xyz" in pose else TABLE_Z + CUP_H
         if not (
@@ -48,7 +51,15 @@ class Arm(Servo):
         # comes from the physical contacts, never from the perturbation flag.
         commanded = (xy[0] + bias, xy[1])
         try:
-            self.acquire(commanded, support, yaw=self.pick_yaw, height=height)
+            if self.pick_motion is None:
+                self.acquire(commanded, support, yaw=self.pick_yaw, height=height)
+            else:
+                if bias:
+                    raise ManipulationError("unsupported_learned_bias")
+                self.acquire(
+                    commanded, support, yaw=self.pick_yaw, height=height,
+                    motion=self.pick_motion,
+                )
         except ManipulationError as exc:
             if str(exc) != "grip_lost" or self.holding or not self.has_object:
                 raise

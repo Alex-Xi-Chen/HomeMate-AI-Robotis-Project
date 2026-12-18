@@ -51,7 +51,7 @@ class Qwen:
 
     name = "Qwen2.5-0.5B-Instruct/ONNX-int8"
 
-    def __init__(self, directory=DEFAULT_DIR):
+    def __init__(self, directory=DEFAULT_DIR, *, threads=3):
         import onnxruntime as ort
         from tokenizers import Tokenizer
 
@@ -59,7 +59,7 @@ class Qwen:
         ort.disable_telemetry_events()
         self.tokenizer = Tokenizer.from_file(str(directory / "tokenizer.json"))
         options = ort.SessionOptions()
-        options.intra_op_num_threads = 3
+        options.intra_op_num_threads = threads
         self.session = ort.InferenceSession(
             str(directory / "model_int8.onnx"),
             options,

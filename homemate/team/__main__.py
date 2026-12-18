@@ -19,7 +19,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--mode", choices=MODES, default="D")
     ap.add_argument("--scenario", choices=[*cases(), "all"], default="recovery")
-    ap.add_argument("--policy", choices=("qwen", "rules"), default="qwen")
+    ap.add_argument("--policy", choices=("llama", "qwen", "rules"), default="qwen")
     ap.add_argument("--out", type=Path, default=Path("runs/team"))
     ap.add_argument("--goal", default=DEFAULT_GOAL)
     args = ap.parse_args()
@@ -35,7 +35,12 @@ def main():
 
     navfn()
 
-    policy = Qwen() if args.policy == "qwen" else Rules()
+    if args.policy == "llama":
+        from ..imitation.supervisor import LlamaSupervisor
+
+        policy = LlamaSupervisor()
+    else:
+        policy = Qwen() if args.policy == "qwen" else Rules()
     sensors = Sensors()
     planner = Planner()
     try:
@@ -85,6 +90,8 @@ def main():
             )
     finally:
         planner.close()
+        if args.policy == "llama":
+            policy.close()
 
 
 if __name__ == "__main__":

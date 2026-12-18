@@ -1,5 +1,27 @@
 # HomeMate · 家庭服务机器人
 
+## 让六轴机械臂从示教中学会取杯
+
+**HomeMate 现在可以用 Llama 3.2-3B-Instruct 选择搜索地点，用 SmolVLA 或 Diffusion Policy 生成抓取动作。** 原来的 Qwen 和 MoveIt 2 都能独立切换。机器人靠双指摩擦力抬起白杯，在客厅桌上放稳后松爪。实验运行在 MuJoCo、ROS 2 和 STM32H743 软件在环环境中，尚未接入实机。
+
+[下载 60 秒中文演示 MP4](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-Imitation.mp4) · [抬升截图](docs/imitation/lift.png) · [技术选型与对照报告](docs/imitation/README.md) · [源码](homemate/imitation/) · [示教数据](docs/imitation/expert.zip) · [训练权重](docs/imitation/weights/) · [逐次结果](docs/imitation/trials.csv) · [复现实验](docs/imitation/README.md#复现实验)
+
+[![同一厨房场景中三种方法抓取白杯的同步回放](docs/media/HomeMate-Imitation-preview.gif)](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-Imitation.mp4)
+
+**六组都完成了 12/12 个任务，抓取成功率均为 10/10。** 每组包括 10 次白杯送达和 2 次无目标拒抓。下面的配送均时只计算 10 次正确送达，使用仿真时钟。模型推理时仿真暂停。
+
+| 抓取方法 | Qwen 主管配送均时 | Llama 主管配送均时 | 单次抓取计算中位耗时 |
+| --- | ---: | ---: | ---: |
+| MoveIt 2 | 93.37 秒 | 78.50 秒 | 29.30 ms，逆解和规划 |
+| SmolVLA | 92.36 秒 | 77.52 秒 | 816.57 ms，预测四个姿态 |
+| Diffusion Policy | 92.38 秒 | 77.51 秒 | 4.85 ms，预测四个姿态 |
+
+**为什么 Llama 配送更快，选点却更慢？** 单次 CPU 选点的中位耗时为 Llama 5.43 秒、Qwen 0.51 秒。Llama 先去边桌，Qwen 先去厨房。白杯有 6 次在边桌、4 次在厨房，先搜边桌节省了行程。两种模型都只在同一个英文开局做二选一。抓取耗时不含执行和学习策略的额外轨迹检查。详见[搜索顺序](docs/imitation/README.md#搜索顺序的代价)及[同输入测速](docs/imitation/README.md#推理速度)。
+
+**训练数据**来自 80 个布局的 MoveIt 2 示教，61 条用于训练，15 条用于验证，4 次感知拒绝保留审计。SmolVLA 冻结预训练骨干与动作专家，训练新输出头。轻量 Diffusion Policy 从头训练。各训练 1,800 步，验证集关节角平均绝对误差分别为 0.539 和 0.535 毫弧度。两者共用 RGB-D 几何测量、碰撞检查和放置流程。[训练曲线](docs/imitation/validation.png) · [图像错配检查](docs/imitation/sensitivity.json) · [验证记录](docs/imitation/tests.txt)
+
+**Built with Llama** · [上游模型与使用许可](docs/imitation/README.md#来源与许可)
+
 ## 六个智能体如何协作送一只白杯
 
 **“请找到白色咖啡杯，送到客厅桌上。”** 一台机器人由导航、感知、操作、反思、主管和安全六个软件智能体协作控制。它会在遇到推车时绕行，抓空后重新定位，遇到像杯子的密封罐时换个角度再判断。下面的结果来自 **MuJoCo、ROS 2、MoveIt 2 和 STM32H743 软件在环**，还没有实机测试。
@@ -145,6 +167,7 @@ HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二�
 | 环节 | 技术 | 在项目中解决的问题 |
 | --- | --- | --- |
 | 家庭交互 | Python、Pygame、MockLLM，可选 Claude、OpenAI、LangGraph | 二维公寓中处理对话、情绪反馈、设备操作和多步任务 |
+| 主管与动作学习 | Llama 3.2-3B Q4_K_M、SmolVLA、Diffusion Policy | 主管在合法工具中选点，两类策略根据当前 RGB-D 几何信息、图像和关节反馈预测抓取姿态与开度 |
 | 多智能体协作 | LangGraph、SQLite、ROS 2 Action 和服务、Nav2 NavFn | 共享观察和取物历史，复核疑似目标，给每次动作签发单次许可 |
 | 三维任务决策 | 受约束的 ReAct、Qwen2.5-0.5B-Instruct INT8、ONNX Runtime | 按观察选择台面、等待、绕行、复看或抓取。限制重试次数，出现驱动故障时停止 |
 | 任务与导航 | 共享技能接口、代价地图、A* | 将目标设备转为可停靠的网格位置，保留路线拐点 |
@@ -336,6 +359,17 @@ python docs/matlab/verify.py
 ```
 
 [分环境测试记录](docs/results/README.md#二维交互与自动化测试)覆盖早期的 191 项测试，离线评测通过 20 个场景、109 条判据。[自主任务测试](docs/autonomy/README.md#验证与边界)和[三维感知回归](docs/rgbd/tests.txt)单独列出。下面的三维实验和二维应用可分别安装。使用相机识别的三维实验首次运行 `fetch` 时，需联网下载并校验约 156 MB 的量化 CLIP 模型与分词器。
+
+### 主管与抓取策略快速入口
+
+用 Python 3.12 和 NumPy 运行 `python -m homemate.imitation.report` 即可复核已发布数据。完成[依赖和权重准备](docs/imitation/README.md#安装环境和基础权重)后，在仓库根目录运行下列示例。各入口使用独立目录，复跑时更换 `--out`。
+
+```bash
+PY="$PWD/runs/moveit/bin/python"
+"$PY" -m homemate.imitation --scenario kitchen --out runs/llama-demo
+"$PY" -m homemate.imitation --head llama --arm diffusion --scenario mixed --out runs/diffusion-demo
+"$PY" -m homemate.imitation --head qwen --arm moveit --scenario cart --out runs/moveit-demo
+```
 
 ### 多智能体快速入口
 

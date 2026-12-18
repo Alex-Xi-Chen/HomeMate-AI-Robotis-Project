@@ -6,6 +6,27 @@ HomeMate 包含三类应用。二维应用处理对话，固定路线基线评�
 
 ## 自主配送
 
+### Llama 主管与学习型抓取
+
+[模仿学习入口](../homemate/imitation/__main__.py)复用六个角色，默认 Llama 3.2-3B-Instruct 与 SmolVLA，分别用 `--head` 和 `--arm` 切换主管与抓取方法。原 `homemate.team` 保留 Qwen 默认配置，可传 `--policy llama`。历史基线的抓取与新实验的规划对照都走 MoveIt 2。
+
+```mermaid
+flowchart TD
+    A[合法工具和观测] --> B[Llama 或 Qwen]
+    B --> C[安全许可]
+    C --> D[导航与 RGB-D 复核]
+    D --> E[最新图像、杯子几何量和实测关节]
+    E --> F[SmolVLA 或 Diffusion Policy]
+    E --> G[MoveIt 2 逆解和规划]
+    F --> H[四个姿态、开度和轨迹检查]
+    H --> I[ROS 2 六轴轨迹与 H743 夹爪反馈]
+    G --> I
+    I --> J[双侧接触和抬升检查]
+    J --> K[运送、放置、稳定性验收]
+```
+
+[示教采集](../homemate/imitation/collect.py)从机器人停靠后开始。两种学习策略只接管抓取，预测失败或轨迹检查未通过时停止。夹爪间距以模型输出为目标，双指实际接触、持续承重与桌面支撑力由 MuJoCo 核验。六组任务的输入、控制与响应分别归档。[控制边界与技术选型](imitation/README.md#技术选型) · [推理计时范围](imitation/README.md#推理速度)
+
 ### 单机器人多智能体协作
 
 `python -m homemate.team` 默认运行 D 组。一次 ReAct 决策调用一次 LangGraph，领域角色依据上一动作的观测和当前合法工具提出建议。主管处理多选，安全角色独立核验许可。除仿真执行器外的角色均不直接写入底盘或机械臂。详见[角色与接口](team/README.md#六个智能体怎样协作)和[分组对照](team/README.md#四组对照)。

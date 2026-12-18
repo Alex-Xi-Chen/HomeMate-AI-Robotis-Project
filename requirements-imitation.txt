@@ -1,0 +1,13 @@
+# Python 3.12, Linux x86_64. Install CPU torch, the llama.cpp wheel and the
+# dependency-free LeRobot module as described in docs/imitation/README.md.
+-r requirements-team.txt
+torchvision==0.23.0
+transformers==4.57.1
+huggingface-hub==0.35.3
+tokenizers==0.22.1
+safetensors==0.6.2
+einops==0.8.1
+num2words==0.5.14
+regex==2025.11.3
+diskcache==5.6.3
+llama-cpp-python==0.3.38

@@ -1,0 +1,73 @@
+HomeMate 主管与抓取对照验证记录
+
+本轮运行环境
+Linux x86-64，Intel Xeon Platinum 8573C，4 核配额，32 GB 内存，无 GPU。
+Python 3.12.16，ROS 2 Jazzy，MoveIt 2.12.4，Nav2 NavFn 1.3.13，MuJoCo 3.17.0。
+PyTorch 2.8.0+cpu，torchvision 0.23.0+cpu，Transformers 4.57.1，LeRobot 0.4.4，
+llama-cpp-python 0.3.38，ONNX Runtime 1.32.0，Open3D CPU 0.20.0，LangGraph 1.0.10。
+相机、物体、机械臂、轮子和夹爪均在仿真中。控制板使用 STM32H743 C 固件软件在环。
+
+示教、独立重训与图像敏感性
+python -m homemate.imitation.data
+训练组 61/64、验证组 15/16 夹稳。4 次未通过感知，保留原始数据但不参与优化。
+固定 expert.zip、训练和采样种子，在独立目录运行以下三步。
+python -m homemate.imitation.smol
+python -m homemate.imitation.train smolvla
+python -m homemate.imitation.train diffusion
+两组各 1800 步。比较训练曲线、选模步数、数据划分、验证集逐项预测和全体权重张量。
+SmolVLA       curve True   predicted True   splits True   selected True   max tensor difference 0.0
+Diffusion     curve True   predicted True   splits True   selected True   max tensor difference 0.0
+此复测不包括重采示教，未验证跨平台位级复现。
+python -m homemate.imitation.probe
+分别重新计算配对、错配图像的验证误差，并检查原配对预测与所选检查点一致。结果见 sensitivity.json。
+
+独立复核与重新推理
+python -m homemate.imitation.report
+python -m homemate.imitation.recheck
+主实验共 72 个任务，459 次获准动作，60 次抓稳并正确送达，12 次无目标正确拒抓。
+138 次 RGB-D 观测，177 次路线，3 次重规划，0 次推车接触。540 段关节轨迹，
+111756 个底盘和夹爪采样。检查控制器 ACK、时钟、CRC、状态、停机、双指接触和落桌稳定性。
+按同一主管配对检查每个场景的相机输入摘要，所有对应观测一致。示教与测试无完全相同的输入。
+新预测均由相应模型生成。根据原始动作复算五次轨迹并比对保存的节点和夹爪反馈。
+重建全部 80 帧示教观测和全部 138 帧测试观测，复算 Open3D 投影、感知和 NavFn。
+两位主管各有 36 次调用，每个模型均只有一个不同的英文提示，按模型和输入缓存复算结果。
+各组核对的图像、可达性和学习动作块数如下。
+qwen-moveit       24 images   30 routes    0 chunks
+qwen-smolvla      24 images   30 routes   10 chunks
+qwen-diffusion    24 images   30 routes   10 chunks
+llama-moveit      22 images   29 routes    0 chunks
+llama-smolvla     22 images   29 routes   10 chunks
+llama-diffusion   22 images   29 routes   10 chunks
+
+额外恢复试验只使用原多智能体入口和 MoveIt 2，不并入主结果。
+python -m homemate.team --mode D --policy llama --scenario recovery --out runs/imitation/legacy-smoke
+RESULT D recovery delivered 120.75 s
+首抓偏移 72 mm，抓空一次，重定位后抓稳。绕行一次。recovery.zip 保留各帧与 SQLite 日志导出。
+
+速度与演示
+python -m homemate.imitation.profile
+预热后模型单线程顺次计时。Qwen 与 Llama 的选择各重复 10 次。三个抓取方案各重复 20 次，
+原始计时、P50、P95 和参考包摘要见 profile.json。单独计时不包含模型初始化或物理执行。
+演示来自三个 Llama 组合在 kitchen 的逐步 qpos，渲染前后核对三条轨迹 SHA-256。
+ffprobe 确认 H.264 High、yuv420p、1280 × 720、20 fps、1200 帧、60 秒。已用 FFmpeg 全片解码。
+ffmpeg -v error -xerror -i docs/media/HomeMate-Imitation.mp4 -f null -
+
+回归与补测
+第一次并行运行仓库旧测试时，test_ssg_delivery_with_ros_and_adaptive_gripper 遇到
+OMPL GOAL_STATE_INVALID。原用例不变，单独重跑 1 passed in 20.36s。未修改规划器来绕过该失败。
+随后包含前 15 个本轮测试的完整回归通过。
+runs/moveit/bin/python -m pytest -q -rs --tb=short tests hardware/HM-H743/validation
+240 passed, 5 skipped, 2 warnings in 118.55s
+四个 cadquery 模块因依赖不同跳过收集，另一个测试需要 stable_baselines3。
+两条警告来自 ROS 2 所用的 lark 引用已弃用的 sre_parse 与 sre_constants。
+runs/cad/bin/python -m pytest -q tests/test_cad.py tests/test_cad_revb.py tests/test_fea.py tests/test_shoulder.py
+25 passed in 75.48s
+.venv/bin/python -m pytest -q tests/test_embodied.py::test_training_environment_and_export
+1 passed in 5.89s
+
+加入计时样本防篡改测试后复核新旧智能体接口。
+runs/moveit/bin/python -m pytest -q -rs --tb=short tests/test_imitation.py tests/test_team.py
+30 passed in 14.84s
+其中本轮 16 项，多智能体 14 项。包括示教划分、范围检查、角速度及加速度、夹爪指令传递、
+轨迹替换、实测开度篡改、模型缺失、主管控制符、确定性采样、配对汇总和速度原始样本。
+重复执行不重复计数，含分环境补测共 267 个不同的测试通过。
