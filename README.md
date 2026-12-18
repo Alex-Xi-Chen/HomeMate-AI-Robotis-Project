@@ -1,5 +1,29 @@
 # HomeMate · 家庭服务机器人
 
+## 交叉注意力能提高抓取成功率吗？
+
+**这次消融实验没有检出独立提升。** 在同一批 80 个白杯布局上，控制运动规划的随机性后，两组模型均抓稳 **71 只白杯，成功率 88.75%**。抓稳率差值为 0.00 个百分点，保守 95% 区间为 −5.33 到 +5.33 个百分点。测试采用 MuJoCo、ROS 2、MoveIt 2 和 STM32H743 软件在环，尚无实机数据。
+
+[下载 66.8 秒中文演示](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-Ablation.mp4) · [场景截图](docs/ablation/scenes.png) · [完整源码](homemate/ablation/) · [技术选型与训练](docs/ablation/README.md#技术选型和训练) · [对比分析](docs/ablation/README.md) · [复现实验](docs/ablation/README.md#复现步骤)
+
+[![自注意力与交叉注意力分别执行有遮挡的白杯抓取，点击下载完整视频](docs/media/HomeMate-Ablation-preview.gif)](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-Ablation.mp4)
+
+新模型把 PointNet++ 的局部点群投影到 CLIP 的 7 × 7 图像网格，按空间距离调整注意力权重。对照组在图像和点云内分别做自注意力，实验组让两种特征双向读取。**两组均使用图像和点云**，每个融合头有 193,572 个参数。用 1,320 对图像和点云分组训练、验证和测试，每组从三个随机种子重新训练，留出集均正确 239/240。
+
+| 配对实验 | 无交叉注意力 | 有交叉注意力 | 观察到的差异 |
+| --- | ---: | ---: | --- |
+| 各自规划运动，白杯抓稳 | 70/80，87.50% | 71/80，88.75% | +1.25 个百分点，p = 1.00 |
+| 相同指令共用轨迹，白杯抓稳 | 71/80，88.75% | 71/80，88.75% | 0.00 个百分点 |
+| 主试验无目标误抓 | 0/40 | 0/40 | 两组均未误抓 |
+| 额外挑战，短把白杯抓稳 | 19/20 | 19/20 | 两组各拒抓 1 次 |
+| 额外挑战，带侧扣密封罐误抓 | 1/20 | 1/20 | 同一只罐子被误抓 |
+
+主试验覆盖常规台面、前景遮挡、复杂光照、多物体混放和三重干扰。第一轮唯一的差异来自[收臂时失去夹持](docs/ablation/mug-clean-11.png)，两组当时给出了相同的抓取位姿和开度。受控复测的 9 次失败包括 5 次[颜色检查未通过](docs/ablation/lighting.png)、3 次位姿不合格和 1 次碰撞检查停止。另做的 40 个[相似物体布局](docs/ablation/challenge.png)独立统计。
+
+[分场景对照图](docs/ablation/comparison.png) · [训练曲线](docs/ablation/training.png) · [六份权重](homemate/ablation/weights/) · [独立规划 CSV](docs/ablation/trials.csv) · [受控复测 CSV](docs/ablation/locked-trials.csv) · [额外挑战 CSV](docs/ablation/challenge-trials.csv) · [验证结果](docs/ablation/tests.txt)
+
+## 完整配送演示
+
 **“请找到白色咖啡杯，送到客厅桌上。”** HomeMate 在边桌只看到了苹果。它绕过挡路的推车，在厨房台面上分出苹果和白杯，测量杯径与杯把方向。第一次抓空后，机器人松爪撤回，重新拍摄并调整夹爪，第二次夹起白杯，送到客厅。
 
 [下载 74.5 秒演示](https://raw.githubusercontent.com/Alex-Xi-Chen/HomeMate-AI-Robotis-Project/main/docs/media/HomeMate-CrossAttention.mp4) · [逐步截图](docs/cross/README.md#配送演示) · [技术选型](docs/cross/README.md#技术选型与数据流) · [源码](homemate/cross/) · [训练结果](docs/cross/README.md#训练结果) · [升级前后对照](docs/cross/README.md#抓取与推理速度对照) · [快速运行](#快速运行)
@@ -10,11 +34,11 @@
 
 ## CLIP + PointNet++ + Cross-Attention Transformer
 
-HomeMate 现在让 **49 个 CLIP 图像块和 10 个 PointNet++ 局部点群双向交换信息**。模型结合局部与全局特征，区分白杯、彩色杯、圆罐和苹果。只有一个候选通过类别、颜色和位姿检查时，机器人才能按测得的杯径和杯把方向调整夹爪与手腕。
+首版融合模型让 **49 个 CLIP 图像块和 10 个 PointNet++ 局部点群双向交换信息**。模型结合局部与全局特征，区分白杯、彩色杯、圆罐和苹果。只有一个候选通过类别、颜色和位姿检查时，机器人才能按测得的杯径和杯把方向调整夹爪与手腕。
 
 ![车载相机、点云对图像块的注意力和图像对点群的注意力](docs/cross/frames/06-inspect.png)
 
-**升级前后复测**　两个版本使用完全相同的 55 组输入，分别独立执行物理仿真。31 组放有目标白杯，其余 24 组包含非目标或空桌。感知耗时含点云反投影，每版计时 330 次。
+**首版与分数融合的历史复测**　两个版本使用完全相同的 55 组输入，分别独立执行物理仿真。31 组放有目标白杯，其余 24 组包含非目标或空桌。感知耗时含点云反投影，每版计时 330 次。
 
 | 方案 | 白杯抓稳 | 非目标误发指令 | 实际误抓 | 感知中位数 | P95 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -108,6 +132,7 @@ HomeMate 源于多伦多大学 MIE1077 课程项目（2026）。项目包含二�
 | 策略训练 | Gymnasium、Stable-Baselines3、PyTorch、NumPy | 训练 65,536 步，导出轻量策略，用 CPU 在五个动作中选择 |
 | RGB-D 与点云 | MuJoCo、Open3D、ROS 2 PointCloud2、PyTorch PointNet++ MSG / SSG | 按实例识别形状，拟合杯子中心、轴向和杯把，按实测直径设置开口 |
 | 特征级融合 | CLIP ViT-B/32、PointNet++ MSG、双向四头交叉注意力 | 融合二维语义与三维形状特征，再检查颜色、杯把朝向与候选数量 |
+| 空间对齐与消融 | 相机投影、空间距离偏置、等参数自注意力对照、配对检验 | 分开评估抓取决定与运动轨迹对最终抓稳率的影响 |
 | 分数融合基线 | CLIP、PointNet++、颜色与几何约束 | 合并杯子类别得分，提供逐场景对照 |
 | 单目视觉基线 | CLIP ViT-B/32、量化 ONNX、ONNX Runtime | 车载 RGB 图像与杯子、苹果、空台面三类文本匹配，杯子须排名第一且相对得分至少 80% |
 | 机械臂规划 | ROS 2 Jazzy、MoveIt 2、KDL、OMPL RRTConnect | 求六关节逆解、检查碰撞、规划带时间戳的关节轨迹 |
@@ -307,7 +332,17 @@ export MUJOCO_GL=egl OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 "$PY" -m homemate.cross --scenario recovery
 ```
 
-六场景批量验收使用 `--scenario all`，记录写入 `runs/cross/delivery/`。运行 `"$PY" -m homemate.cross.recheck` 可从发布的 RGB-D 数据重新推理。前两版可通过 `python -m homemate.rgbd` 和 `python -m homemate.autonomy` 调用。详见[训练与复现](docs/cross/README.md#复现实验)和[测试记录](docs/cross/tests.txt)。
+在相同环境中，运行新模型的配送任务和两轮消融结果校验可用以下命令。两种模型默认采用仓库内对应的三份权重。
+
+```bash
+"$PY" -m homemate.ablation --mode cross --agent rules --scenario recovery --out runs/ablation/smoke/cross
+"$PY" -m homemate.ablation --mode self --agent rules --scenario recovery --out runs/ablation/smoke/self
+"$PY" -m homemate.ablation.audit
+"$PY" -m homemate.ablation.locked check
+"$PY" -m homemate.ablation.challenge_report
+```
+
+首版六场景批量验收使用 `--scenario all`，记录写入 `runs/cross/delivery/`。运行 `"$PY" -m homemate.cross.recheck` 可从发布的 RGB-D 数据重新推理。前两版可通过 `python -m homemate.rgbd` 和 `python -m homemate.autonomy` 调用。详见[训练与复现](docs/cross/README.md#复现实验)和[测试记录](docs/cross/tests.txt)。
 
 ### 方案二 · 在 CPU 上体验三维导航与视觉
 

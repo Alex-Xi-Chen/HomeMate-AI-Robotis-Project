@@ -83,7 +83,7 @@ def save_frame(out, name, state, rgb, depth, xyz, colors):
     return digest
 
 
-def trial(detector, planner, case, name, out):
+def trial(detector, planner, case, name, out, *, trace=None):
     from ..autonomy.arm import Arm
     from ..embodied.ros2 import ros2_simulation
     from .transport import RGBDTopics
@@ -101,6 +101,8 @@ def trial(detector, planner, case, name, out):
             return
         gap = arm.jaw.feedback()
         reading = arm.telemetry()
+        if trace is not None:
+            trace.append(sim.data.qpos.copy())
         forces = reading.get("contact_n", {})
         series.append(
             [

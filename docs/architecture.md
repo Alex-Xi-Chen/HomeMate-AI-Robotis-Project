@@ -8,6 +8,8 @@ HomeMate 包含三类应用。二维应用处理对话，固定路线基线评�
 
 `python -m homemate.cross` 启动[交叉注意力配送](cross/README.md)。`python -m homemate.rgbd` 保留[原版分数融合](rgbd/README.md)。MuJoCo 在同一姿态采集 RGB 与米制深度，Open3D 反投影到相机光学坐标系。ROS 2 传输同步的 `camera/image_raw`、`camera/depth/image_raw`、`camera/camera_info`、`camera/points`。订阅端校验时间戳、内参与点云布局，用里程计和标定外参转到台面附近，体素降采样并分离实例。
 
+[空间对齐与消融](ablation/README.md)沿用 CLIP 和 PointNet++，用里程计、相机内参和图像裁剪参数将局部点群中心投影到 7 × 7 图像块网格。两组融合头均用距离偏置。分别在各自模态内做自注意力或交换两路键和值，最后取三个随机种子模型的平均类别概率。接口见 [AlignedDetector](../homemate/ablation/perception.py)，两组共享颜色、位姿与唯一候选检查。
+
 [三维感知](../homemate/rgbd/perception.py)分别保留实例的米制坐标和供分类的 256 点样本。[新版](../homemate/cross/features.py)从 CLIP 读取 49 个图像块与全局图像向量，从 PointNet++ 读取 10 个点群与全局形状向量。[双向交叉注意力](../homemate/cross/model.py)将两组序列投影至 64 维，分别作为另一组的键和值。两路更新后的特征用于四分类。原版使用两个分类器杯子得分的几何平均。两者均保留白色、杯把及可达范围检查。[位姿估计](../homemate/rgbd/pose.py)给出中心与旋转矩阵，腕部跟随偏航角，夹爪控制器使用受行程限制的开口。抓空后丢弃旧位姿。
 
 `python -m homemate.autonomy` 保留[单目自主配送基线](autonomy/README.md)。三条路径共用决策和执行代码。[任务状态](../homemate/autonomy/react.py)限制可用动作，[本地 Qwen](../homemate/autonomy/qwen.py)在多个选项间选择。每个工具返回观察值后重新评估下一步。主机编译 [H743 控制核心](../hardware/HM-H743/firmware/)，在 MuJoCo 步进期间读取编码器并更新轮速和夹爪。主回路不打开串口。

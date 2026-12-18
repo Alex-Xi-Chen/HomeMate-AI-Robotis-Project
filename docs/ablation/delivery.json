@@ -1,0 +1,24 @@
+{
+  "self": {
+    "scenario": "recovery",
+    "passed": true,
+    "failed": [],
+    "status": "delivered",
+    "sim_s": 120.95,
+    "grasps": 2,
+    "replans": 1,
+    "segments": 13,
+    "h743_ticks": 24178
+  },
+  "cross": {
+    "scenario": "recovery",
+    "passed": true,
+    "failed": [],
+    "status": "delivered",
+    "sim_s": 120.85,
+    "grasps": 2,
+    "replans": 1,
+    "segments": 13,
+    "h743_ticks": 24158
+  }
+}

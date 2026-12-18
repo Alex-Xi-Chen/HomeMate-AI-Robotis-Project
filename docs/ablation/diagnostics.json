@@ -1,0 +1,180 @@
+{
+  "different_commands": [],
+  "different_outcomes": [
+    "mug-clean-11"
+  ],
+  "self": {
+    "instances": 228,
+    "different_commands_by_seed_or_omission": {
+      "377": [],
+      "811": [],
+      "1613": [],
+      "omit_score": []
+    },
+    "multi_high_score_positives": [
+      "mug-occlusion-10",
+      "mug-clutter-00",
+      "mug-clutter-01",
+      "mug-clutter-02",
+      "mug-clutter-03",
+      "mug-clutter-04",
+      "mug-clutter-05",
+      "mug-clutter-06",
+      "mug-clutter-07",
+      "mug-clutter-08",
+      "mug-clutter-09",
+      "mug-clutter-10",
+      "mug-clutter-11",
+      "mug-clutter-12",
+      "mug-clutter-13",
+      "mug-clutter-14",
+      "mug-clutter-15",
+      "mug-combined-00",
+      "mug-combined-01",
+      "mug-combined-02",
+      "mug-combined-03",
+      "mug-combined-04",
+      "mug-combined-05",
+      "mug-combined-06",
+      "mug-combined-07",
+      "mug-combined-09",
+      "mug-combined-10",
+      "mug-combined-11",
+      "mug-combined-12",
+      "mug-combined-13",
+      "mug-combined-14",
+      "mug-combined-15"
+    ],
+    "eligible_positive_candidates": 72,
+    "eligible_negative_candidates": 0,
+    "min_eligible_positive_score": 0.9727343122164408,
+    "max_negative_score_before_gates": 0.29437830050786334,
+    "positive_failures": {
+      "mug-clean-11": [
+        "motion",
+        "grip_lost"
+      ],
+      "mug-lighting-00": [
+        "color",
+        "rejected"
+      ],
+      "mug-lighting-04": [
+        "color",
+        "rejected"
+      ],
+      "mug-lighting-08": [
+        "color",
+        "rejected"
+      ],
+      "mug-lighting-12": [
+        "color",
+        "rejected"
+      ],
+      "mug-clutter-01": [
+        "geometry",
+        "rejected"
+      ],
+      "mug-combined-06": [
+        "geometry",
+        "rejected"
+      ],
+      "mug-combined-08": [
+        "color",
+        "rejected"
+      ],
+      "mug-combined-09": [
+        "geometry",
+        "rejected"
+      ],
+      "mug-combined-10": [
+        "motion",
+        "arm_collision"
+      ]
+    }
+  },
+  "cross": {
+    "instances": 228,
+    "different_commands_by_seed_or_omission": {
+      "377": [],
+      "811": [],
+      "1613": [],
+      "omit_score": []
+    },
+    "multi_high_score_positives": [
+      "mug-occlusion-10",
+      "mug-clutter-00",
+      "mug-clutter-01",
+      "mug-clutter-02",
+      "mug-clutter-03",
+      "mug-clutter-04",
+      "mug-clutter-05",
+      "mug-clutter-06",
+      "mug-clutter-07",
+      "mug-clutter-08",
+      "mug-clutter-09",
+      "mug-clutter-10",
+      "mug-clutter-11",
+      "mug-clutter-12",
+      "mug-clutter-13",
+      "mug-clutter-14",
+      "mug-clutter-15",
+      "mug-combined-00",
+      "mug-combined-01",
+      "mug-combined-02",
+      "mug-combined-03",
+      "mug-combined-04",
+      "mug-combined-05",
+      "mug-combined-06",
+      "mug-combined-07",
+      "mug-combined-09",
+      "mug-combined-10",
+      "mug-combined-11",
+      "mug-combined-12",
+      "mug-combined-13",
+      "mug-combined-14",
+      "mug-combined-15"
+    ],
+    "eligible_positive_candidates": 72,
+    "eligible_negative_candidates": 0,
+    "min_eligible_positive_score": 0.9697029193242391,
+    "max_negative_score_before_gates": 0.2716608792543411,
+    "positive_failures": {
+      "mug-lighting-00": [
+        "color",
+        "rejected"
+      ],
+      "mug-lighting-04": [
+        "color",
+        "rejected"
+      ],
+      "mug-lighting-08": [
+        "color",
+        "rejected"
+      ],
+      "mug-lighting-12": [
+        "color",
+        "rejected"
+      ],
+      "mug-clutter-01": [
+        "geometry",
+        "rejected"
+      ],
+      "mug-combined-06": [
+        "geometry",
+        "rejected"
+      ],
+      "mug-combined-08": [
+        "color",
+        "rejected"
+      ],
+      "mug-combined-09": [
+        "geometry",
+        "rejected"
+      ],
+      "mug-combined-10": [
+        "motion",
+        "arm_collision"
+      ]
+    }
+  }
+}

@@ -20,27 +20,11 @@ def attention_summary(maps):
     return {k: v[0, :, 1:, :].mean(dim=(0, 1)).tolist() for k, v in maps.items()}
 
 
-class CrossDetector:
-    mode = "cross"
+class InstanceDetector:
+    """Shared motion gates for learned instance classifiers."""
 
-    def __init__(self, weights=None):
-        self.encoders = Encoders()
-        self.head = load_model(weights)
-        self.checkpoint = sha(weights or DEFAULT)
-
-    @torch.inference_mode()
-    def classify(self, rgb, points):
-        return self.forward_features(self.encoders(rgb, points))
-
-    @torch.inference_mode()
-    def forward_features(self, features):
-        tensors = [torch.from_numpy(a).unsqueeze(0) for a in features]
-        logits, maps = self.head(tensors)
-        if not torch.isfinite(logits).all():
-            raise ValueError("Invalid fusion output")
-        return dict(
-            zip(CLASSES, logits[0].softmax(-1).tolist(), strict=True)
-        ), attention_summary(maps)
+    def score_instance(self, rgb, item, count, odom):
+        raise NotImplementedError
 
     def detect(self, rgb, xyz, colors, odom, station):
         start = time.perf_counter()
@@ -50,9 +34,8 @@ class CrossDetector:
             c = item.rgb.astype(np.int16)
             white = float(((np.ptp(c, axis=1) < 40) & (c.min(1) > 92)).mean())
             pose = estimate(item.xyz, station)
-            pixels = rgb if len(objects) == 1 else crop(rgb, item.bbox)
-            probs, maps = self.classify(pixels, item.sample())
-            score = probs["white_mug"]
+            prediction = self.score_instance(rgb, item, len(objects), odom)
+            score = prediction["probabilities"]["white_mug"]
             accepted = bool(
                 pose
                 and pose["yaw_rad"] is not None
@@ -65,8 +48,7 @@ class CrossDetector:
                     "points": len(item.xyz),
                     "white_fraction": white,
                     "pose": pose,
-                    "probabilities": probs,
-                    "attention": maps,
+                    **prediction,
                     "score": score,
                     "accepted": accepted,
                 }
@@ -96,3 +78,31 @@ class CrossDetector:
             "scores": {"mug": top["score"] if top else 0.0},
             "latency_ms": (time.perf_counter() - start) * 1000,
         }
+
+
+class CrossDetector(InstanceDetector):
+    mode = "cross"
+
+    def __init__(self, weights=None):
+        self.encoders = Encoders()
+        self.head = load_model(weights)
+        self.checkpoint = sha(weights or DEFAULT)
+
+    @torch.inference_mode()
+    def classify(self, rgb, points):
+        return self.forward_features(self.encoders(rgb, points))
+
+    @torch.inference_mode()
+    def forward_features(self, features):
+        tensors = [torch.from_numpy(a).unsqueeze(0) for a in features]
+        logits, maps = self.head(tensors)
+        if not torch.isfinite(logits).all():
+            raise ValueError("Invalid fusion output")
+        return dict(
+            zip(CLASSES, logits[0].softmax(-1).tolist(), strict=True)
+        ), attention_summary(maps)
+
+    def score_instance(self, rgb, item, count, odom):
+        pixels = rgb if count == 1 else crop(rgb, item.bbox)
+        probs, maps = self.classify(pixels, item.sample())
+        return {"probabilities": probs, "attention": maps}

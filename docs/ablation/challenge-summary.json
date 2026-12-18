@@ -1,0 +1,441 @@
+{
+  "overall": {
+    "paired": {
+      "n": 20,
+      "both_held": 19,
+      "both_failed": 1,
+      "cross_only": 0,
+      "self_only": 0,
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        -19.675967970462548,
+        19.675967970462548
+      ],
+      "mcnemar_exact_p": 1.0
+    },
+    "self": {
+      "targets": 20,
+      "held": 19,
+      "accepted": 19,
+      "positive_outcomes": {
+        "held": 19,
+        "color": 1
+      },
+      "negatives": 20,
+      "false_commands": 1,
+      "false_held": 1,
+      "per_seed_decisions": {
+        "377": [
+          19,
+          1
+        ],
+        "811": [
+          19,
+          1
+        ],
+        "1613": [
+          19,
+          1
+        ]
+      }
+    },
+    "cross": {
+      "targets": 20,
+      "held": 19,
+      "accepted": 19,
+      "positive_outcomes": {
+        "held": 19,
+        "color": 1
+      },
+      "negatives": 20,
+      "false_commands": 1,
+      "false_held": 1,
+      "per_seed_decisions": {
+        "377": [
+          19,
+          1
+        ],
+        "811": [
+          19,
+          1
+        ],
+        "1613": [
+          19,
+          1
+        ]
+      }
+    }
+  },
+  "clean": {
+    "paired": {
+      "n": 4,
+      "both_held": 4,
+      "both_failed": 0,
+      "cross_only": 0,
+      "self_only": 0,
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        -66.5629847511789,
+        66.5629847511789
+      ],
+      "mcnemar_exact_p": 1.0
+    },
+    "self": {
+      "targets": 4,
+      "held": 4,
+      "accepted": 4,
+      "positive_outcomes": {
+        "held": 4
+      },
+      "negatives": 4,
+      "false_commands": 0,
+      "false_held": 0,
+      "per_seed_decisions": {
+        "377": [
+          4,
+          0
+        ],
+        "811": [
+          4,
+          0
+        ],
+        "1613": [
+          4,
+          0
+        ]
+      }
+    },
+    "cross": {
+      "targets": 4,
+      "held": 4,
+      "accepted": 4,
+      "positive_outcomes": {
+        "held": 4
+      },
+      "negatives": 4,
+      "false_commands": 0,
+      "false_held": 0,
+      "per_seed_decisions": {
+        "377": [
+          4,
+          0
+        ],
+        "811": [
+          4,
+          0
+        ],
+        "1613": [
+          4,
+          0
+        ]
+      }
+    }
+  },
+  "occlusion": {
+    "paired": {
+      "n": 4,
+      "both_held": 4,
+      "both_failed": 0,
+      "cross_only": 0,
+      "self_only": 0,
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        -66.5629847511789,
+        66.5629847511789
+      ],
+      "mcnemar_exact_p": 1.0
+    },
+    "self": {
+      "targets": 4,
+      "held": 4,
+      "accepted": 4,
+      "positive_outcomes": {
+        "held": 4
+      },
+      "negatives": 4,
+      "false_commands": 0,
+      "false_held": 0,
+      "per_seed_decisions": {
+        "377": [
+          4,
+          0
+        ],
+        "811": [
+          4,
+          0
+        ],
+        "1613": [
+          4,
+          0
+        ]
+      }
+    },
+    "cross": {
+      "targets": 4,
+      "held": 4,
+      "accepted": 4,
+      "positive_outcomes": {
+        "held": 4
+      },
+      "negatives": 4,
+      "false_commands": 0,
+      "false_held": 0,
+      "per_seed_decisions": {
+        "377": [
+          4,
+          0
+        ],
+        "811": [
+          4,
+          0
+        ],
+        "1613": [
+          4,
+          0
+        ]
+      }
+    }
+  },
+  "lighting": {
+    "paired": {
+      "n": 4,
+      "both_held": 3,
+      "both_failed": 1,
+      "cross_only": 0,
+      "self_only": 0,
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        -66.5629847511789,
+        66.5629847511789
+      ],
+      "mcnemar_exact_p": 1.0
+    },
+    "self": {
+      "targets": 4,
+      "held": 3,
+      "accepted": 3,
+      "positive_outcomes": {
+        "color": 1,
+        "held": 3
+      },
+      "negatives": 4,
+      "false_commands": 1,
+      "false_held": 1,
+      "per_seed_decisions": {
+        "377": [
+          3,
+          1
+        ],
+        "811": [
+          3,
+          1
+        ],
+        "1613": [
+          3,
+          1
+        ]
+      }
+    },
+    "cross": {
+      "targets": 4,
+      "held": 3,
+      "accepted": 3,
+      "positive_outcomes": {
+        "color": 1,
+        "held": 3
+      },
+      "negatives": 4,
+      "false_commands": 1,
+      "false_held": 1,
+      "per_seed_decisions": {
+        "377": [
+          3,
+          1
+        ],
+        "811": [
+          3,
+          1
+        ],
+        "1613": [
+          3,
+          1
+        ]
+      }
+    }
+  },
+  "clutter": {
+    "paired": {
+      "n": 4,
+      "both_held": 4,
+      "both_failed": 0,
+      "cross_only": 0,
+      "self_only": 0,
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        -66.5629847511789,
+        66.5629847511789
+      ],
+      "mcnemar_exact_p": 1.0
+    },
+    "self": {
+      "targets": 4,
+      "held": 4,
+      "accepted": 4,
+      "positive_outcomes": {
+        "held": 4
+      },
+      "negatives": 4,
+      "false_commands": 0,
+      "false_held": 0,
+      "per_seed_decisions": {
+        "377": [
+          4,
+          0
+        ],
+        "811": [
+          4,
+          0
+        ],
+        "1613": [
+          4,
+          0
+        ]
+      }
+    },
+    "cross": {
+      "targets": 4,
+      "held": 4,
+      "accepted": 4,
+      "positive_outcomes": {
+        "held": 4
+      },
+      "negatives": 4,
+      "false_commands": 0,
+      "false_held": 0,
+      "per_seed_decisions": {
+        "377": [
+          4,
+          0
+        ],
+        "811": [
+          4,
+          0
+        ],
+        "1613": [
+          4,
+          0
+        ]
+      }
+    }
+  },
+  "combined": {
+    "paired": {
+      "n": 4,
+      "both_held": 4,
+      "both_failed": 0,
+      "cross_only": 0,
+      "self_only": 0,
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        -66.5629847511789,
+        66.5629847511789
+      ],
+      "mcnemar_exact_p": 1.0
+    },
+    "self": {
+      "targets": 4,
+      "held": 4,
+      "accepted": 4,
+      "positive_outcomes": {
+        "held": 4
+      },
+      "negatives": 4,
+      "false_commands": 0,
+      "false_held": 0,
+      "per_seed_decisions": {
+        "377": [
+          4,
+          0
+        ],
+        "811": [
+          4,
+          0
+        ],
+        "1613": [
+          4,
+          0
+        ]
+      }
+    },
+    "cross": {
+      "targets": 4,
+      "held": 4,
+      "accepted": 4,
+      "positive_outcomes": {
+        "held": 4
+      },
+      "negatives": 4,
+      "false_commands": 0,
+      "false_held": 0,
+      "per_seed_decisions": {
+        "377": [
+          4,
+          0
+        ],
+        "811": [
+          4,
+          0
+        ],
+        "1613": [
+          4,
+          0
+        ]
+      }
+    }
+  },
+  "different_commands": [],
+  "would_command_without_classifier": {
+    "mug": [
+      "mug-extra-clean-0",
+      "mug-extra-clean-1",
+      "mug-extra-clean-2",
+      "mug-extra-clean-3",
+      "mug-extra-occlusion-0",
+      "mug-extra-occlusion-1",
+      "mug-extra-occlusion-2",
+      "mug-extra-occlusion-3",
+      "mug-extra-lighting-1",
+      "mug-extra-lighting-2",
+      "mug-extra-lighting-3",
+      "mug-extra-clutter-0",
+      "mug-extra-clutter-1",
+      "mug-extra-clutter-2",
+      "mug-extra-clutter-3",
+      "mug-extra-combined-0",
+      "mug-extra-combined-1",
+      "mug-extra-combined-2",
+      "mug-extra-combined-3"
+    ],
+    "can": [
+      "can-extra-clean-0",
+      "can-extra-clean-1",
+      "can-extra-clean-2",
+      "can-extra-clean-3",
+      "can-extra-occlusion-0",
+      "can-extra-occlusion-1",
+      "can-extra-occlusion-2",
+      "can-extra-occlusion-3",
+      "can-extra-lighting-1",
+      "can-extra-lighting-2",
+      "can-extra-lighting-3",
+      "can-extra-clutter-0",
+      "can-extra-clutter-1",
+      "can-extra-clutter-2",
+      "can-extra-clutter-3",
+      "can-extra-combined-0",
+      "can-extra-combined-1",
+      "can-extra-combined-2",
+      "can-extra-combined-3"
+    ]
+  }
+}

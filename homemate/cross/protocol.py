@@ -34,13 +34,18 @@ def valid_observation(obs):
             a, b = c["clip"]["mug"], c["pointnet"]["mug"]
             score = math.sqrt(a * b)
             confidence = min(a, b) >= 0.60
-        elif obs["mode"] == "cross":
+        elif obs["mode"] in ("cross", "self"):
             dist = c["probabilities"]
             if set(dist) != set(CLASSES) or not distribution(dist.values(), 4):
                 return False
             weights = c["attention"]
-            if not distribution(weights["cloud_to_image"], 50) or not distribution(
-                weights["image_to_cloud"], 11
+            image_key, cloud_key = (
+                ("cloud_to_image", "image_to_cloud")
+                if obs["mode"] == "cross"
+                else ("image_to_image", "cloud_to_cloud")
+            )
+            if not distribution(weights.get(image_key, ()), 50) or not distribution(
+                weights.get(cloud_key, ()), 11
             ):
                 return False
             score = dist["white_mug"]

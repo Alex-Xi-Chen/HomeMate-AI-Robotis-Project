@@ -11,18 +11,23 @@ from .react import DEFAULT_GOAL, Rules
 from .scene import SCENARIOS
 
 
-def main(*, rgbd=False, cross=False):
+def main(*, rgbd=False, cross=False, aligned=False):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--scenario", choices=[*SCENARIOS, "all"], default="recovery")
     ap.add_argument("--agent", choices=["qwen", "rules"], default="qwen")
     ap.add_argument("--goal", default=DEFAULT_GOAL)
     default_out = "runs/rgbd/delivery" if rgbd else "runs/autonomy"
+    if aligned:
+        default_out = "runs/ablation/delivery"
     ap.add_argument(
         "--out",
         type=Path,
         default=Path("runs/cross/delivery" if cross else default_out),
     )
-    if cross:
+    if aligned:
+        ap.add_argument("--mode", choices=["self", "cross"], default="cross")
+        ap.add_argument("--weights", type=Path, help="Directory of aligned checkpoints")
+    elif cross:
         ap.add_argument(
             "--weights", type=Path, help="Trained cross-attention NPZ checkpoint"
         )
@@ -53,7 +58,11 @@ def main(*, rgbd=False, cross=False):
         from ..rgbd.fixtures import deliveries
 
         cases = deliveries()
-        if cross:
+        if aligned:
+            from ..ablation.perception import AlignedDetector
+
+            detector = AlignedDetector(args.mode, args.weights)
+        elif cross:
             from ..cross.perception import CrossDetector
 
             detector = CrossDetector(args.weights)

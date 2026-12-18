@@ -51,10 +51,15 @@ class CrossBlock(nn.Module):
             nn.Linear(2 * WIDTH, WIDTH),
         )
 
-    def forward(self, queries, memory):
+    def forward(self, queries, memory, *, bias=None):
         kv = self.norm_kv(memory)
         delta, weights = self.attention(
-            self.norm_q(queries), kv, kv, need_weights=True, average_attn_weights=False
+            self.norm_q(queries),
+            kv,
+            kv,
+            need_weights=True,
+            average_attn_weights=False,
+            attn_mask=bias,
         )
         x = queries + self.dropout(delta)
         return x + self.dropout(self.ffn(x)), weights

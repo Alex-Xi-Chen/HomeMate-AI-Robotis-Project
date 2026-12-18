@@ -38,6 +38,13 @@ class Scenario:
     clutter: bool = False
     handle_scale: float = 1.0
 
+    def decorate(self, root):
+        """Optional worktop fixtures supplied by a scenario subclass."""
+
+    @property
+    def worktop_boxes(self):
+        return ()
+
 
 SCENARIOS = {
     "recovery": Scenario("kitchen", cart=True, misses=1, offset=-0.014),
@@ -77,6 +84,7 @@ def populate(root, case):
         from ..rgbd.fixtures import configure
 
         configure(world, case, STATIONS[case.mug][1])
+    case.decorate(root)
     if case.decoy:
         # The second free rigid object never supplies labels to the verifier.
         holder = ET.Element("worldbody")
@@ -123,8 +131,10 @@ class Twin(ManipulatorBase):
         self.case = case
         self.started = None
         self.cycles = 0
-        self.extra_solids = ("side_top", "side_back") + (
-            ("cart_box",) if case.cart else ()
+        self.extra_solids = (
+            ("side_top", "side_back")
+            + case.worktop_boxes
+            + (("cart_box",) if case.cart else ())
         )
         self.cart_contacts = 0
         self.closest_cart = None

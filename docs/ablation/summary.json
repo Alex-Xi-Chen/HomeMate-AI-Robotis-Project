@@ -1,0 +1,409 @@
+{
+  "overall": {
+    "paired": {
+      "n": 80,
+      "both_held": 70,
+      "both_failed": 9,
+      "cross_only": 1,
+      "self_only": 0,
+      "delta_pp": 1.25,
+      "ci95_pp": [
+        -5.314496169907584,
+        7.713118207747111
+      ],
+      "mcnemar_exact_p": 1.0
+    },
+    "self": {
+      "targets": 80,
+      "held": 70,
+      "accepted": 72,
+      "positive_outcomes": {
+        "held": 70,
+        "motion": 2,
+        "color": 5,
+        "geometry": 3
+      },
+      "negatives": 40,
+      "false_commands": 0,
+      "false_held": 0,
+      "per_seed_decisions": {
+        "377": [
+          72,
+          0
+        ],
+        "811": [
+          72,
+          0
+        ],
+        "1613": [
+          72,
+          0
+        ]
+      }
+    },
+    "cross": {
+      "targets": 80,
+      "held": 71,
+      "accepted": 72,
+      "positive_outcomes": {
+        "held": 71,
+        "color": 5,
+        "geometry": 3,
+        "motion": 1
+      },
+      "negatives": 40,
+      "false_commands": 0,
+      "false_held": 0,
+      "per_seed_decisions": {
+        "377": [
+          72,
+          0
+        ],
+        "811": [
+          72,
+          0
+        ],
+        "1613": [
+          72,
+          0
+        ]
+      }
+    }
+  },
+  "clean": {
+    "paired": {
+      "n": 16,
+      "both_held": 15,
+      "both_failed": 0,
+      "cross_only": 1,
+      "self_only": 0,
+      "delta_pp": 6.25,
+      "ci95_pp": [
+        -23.87882782121346,
+        33.79028704916093
+      ],
+      "mcnemar_exact_p": 1.0
+    },
+    "self": {
+      "targets": 16,
+      "held": 15,
+      "accepted": 16,
+      "positive_outcomes": {
+        "held": 15,
+        "motion": 1
+      },
+      "negatives": 8,
+      "false_commands": 0,
+      "false_held": 0,
+      "per_seed_decisions": {
+        "377": [
+          16,
+          0
+        ],
+        "811": [
+          16,
+          0
+        ],
+        "1613": [
+          16,
+          0
+        ]
+      }
+    },
+    "cross": {
+      "targets": 16,
+      "held": 16,
+      "accepted": 16,
+      "positive_outcomes": {
+        "held": 16
+      },
+      "negatives": 8,
+      "false_commands": 0,
+      "false_held": 0,
+      "per_seed_decisions": {
+        "377": [
+          16,
+          0
+        ],
+        "811": [
+          16,
+          0
+        ],
+        "1613": [
+          16,
+          0
+        ]
+      }
+    }
+  },
+  "occlusion": {
+    "paired": {
+      "n": 16,
+      "both_held": 16,
+      "both_failed": 0,
+      "cross_only": 0,
+      "self_only": 0,
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        -23.957414314634136,
+        23.957414314634136
+      ],
+      "mcnemar_exact_p": 1.0
+    },
+    "self": {
+      "targets": 16,
+      "held": 16,
+      "accepted": 16,
+      "positive_outcomes": {
+        "held": 16
+      },
+      "negatives": 8,
+      "false_commands": 0,
+      "false_held": 0,
+      "per_seed_decisions": {
+        "377": [
+          16,
+          0
+        ],
+        "811": [
+          16,
+          0
+        ],
+        "1613": [
+          16,
+          0
+        ]
+      }
+    },
+    "cross": {
+      "targets": 16,
+      "held": 16,
+      "accepted": 16,
+      "positive_outcomes": {
+        "held": 16
+      },
+      "negatives": 8,
+      "false_commands": 0,
+      "false_held": 0,
+      "per_seed_decisions": {
+        "377": [
+          16,
+          0
+        ],
+        "811": [
+          16,
+          0
+        ],
+        "1613": [
+          16,
+          0
+        ]
+      }
+    }
+  },
+  "lighting": {
+    "paired": {
+      "n": 16,
+      "both_held": 12,
+      "both_failed": 4,
+      "cross_only": 0,
+      "self_only": 0,
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        -23.957414314634136,
+        23.957414314634136
+      ],
+      "mcnemar_exact_p": 1.0
+    },
+    "self": {
+      "targets": 16,
+      "held": 12,
+      "accepted": 12,
+      "positive_outcomes": {
+        "color": 4,
+        "held": 12
+      },
+      "negatives": 8,
+      "false_commands": 0,
+      "false_held": 0,
+      "per_seed_decisions": {
+        "377": [
+          12,
+          0
+        ],
+        "811": [
+          12,
+          0
+        ],
+        "1613": [
+          12,
+          0
+        ]
+      }
+    },
+    "cross": {
+      "targets": 16,
+      "held": 12,
+      "accepted": 12,
+      "positive_outcomes": {
+        "color": 4,
+        "held": 12
+      },
+      "negatives": 8,
+      "false_commands": 0,
+      "false_held": 0,
+      "per_seed_decisions": {
+        "377": [
+          12,
+          0
+        ],
+        "811": [
+          12,
+          0
+        ],
+        "1613": [
+          12,
+          0
+        ]
+      }
+    }
+  },
+  "clutter": {
+    "paired": {
+      "n": 16,
+      "both_held": 15,
+      "both_failed": 1,
+      "cross_only": 0,
+      "self_only": 0,
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        -23.957414314634136,
+        23.957414314634136
+      ],
+      "mcnemar_exact_p": 1.0
+    },
+    "self": {
+      "targets": 16,
+      "held": 15,
+      "accepted": 15,
+      "positive_outcomes": {
+        "held": 15,
+        "geometry": 1
+      },
+      "negatives": 8,
+      "false_commands": 0,
+      "false_held": 0,
+      "per_seed_decisions": {
+        "377": [
+          15,
+          0
+        ],
+        "811": [
+          15,
+          0
+        ],
+        "1613": [
+          15,
+          0
+        ]
+      }
+    },
+    "cross": {
+      "targets": 16,
+      "held": 15,
+      "accepted": 15,
+      "positive_outcomes": {
+        "held": 15,
+        "geometry": 1
+      },
+      "negatives": 8,
+      "false_commands": 0,
+      "false_held": 0,
+      "per_seed_decisions": {
+        "377": [
+          15,
+          0
+        ],
+        "811": [
+          15,
+          0
+        ],
+        "1613": [
+          15,
+          0
+        ]
+      }
+    }
+  },
+  "combined": {
+    "paired": {
+      "n": 16,
+      "both_held": 12,
+      "both_failed": 4,
+      "cross_only": 0,
+      "self_only": 0,
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        -23.957414314634136,
+        23.957414314634136
+      ],
+      "mcnemar_exact_p": 1.0
+    },
+    "self": {
+      "targets": 16,
+      "held": 12,
+      "accepted": 13,
+      "positive_outcomes": {
+        "held": 12,
+        "geometry": 2,
+        "color": 1,
+        "motion": 1
+      },
+      "negatives": 8,
+      "false_commands": 0,
+      "false_held": 0,
+      "per_seed_decisions": {
+        "377": [
+          13,
+          0
+        ],
+        "811": [
+          13,
+          0
+        ],
+        "1613": [
+          13,
+          0
+        ]
+      }
+    },
+    "cross": {
+      "targets": 16,
+      "held": 12,
+      "accepted": 13,
+      "positive_outcomes": {
+        "held": 12,
+        "geometry": 2,
+        "color": 1,
+        "motion": 1
+      },
+      "negatives": 8,
+      "false_commands": 0,
+      "false_held": 0,
+      "per_seed_decisions": {
+        "377": [
+          13,
+          0
+        ],
+        "811": [
+          13,
+          0
+        ],
+        "1613": [
+          13,
+          0
+        ]
+      }
+    }
+  }
+}

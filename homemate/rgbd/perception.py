@@ -14,11 +14,16 @@ from .pose import estimate
 MODES = ("mono", "depth", "pointnet", "fusion")
 
 
-def crop(rgb, bbox):
+def crop_bounds(bbox):
     x0, y0, x1, y1 = bbox
     half = min(224, max(65, round(0.80 * max(x1 - x0, y1 - y0))))
     x, y = np.clip([(x0 + x1) // 2, (y0 + y1) // 2], half, 448 - half)
-    return rgb[y - half : y + half, x - half : x + half]
+    return int(x - half), int(y - half), 2 * half
+
+
+def crop(rgb, bbox):
+    left, top, size = crop_bounds(bbox)
+    return rgb[top : top + size, left : left + size]
 
 
 class Detector:

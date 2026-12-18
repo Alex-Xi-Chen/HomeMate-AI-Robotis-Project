@@ -127,7 +127,7 @@ def validate(folder, expected=None):
         )
         check(
             all(
-                v["mode"] in ("fusion", "cross")
+                v["mode"] in ("fusion", "cross", "self")
                 and v["cloud_points"] > 0
                 and (folder / v["scan"]).is_file()
                 for v in views

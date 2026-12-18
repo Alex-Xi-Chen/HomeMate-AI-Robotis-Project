@@ -22,3 +22,6 @@ homemate/rgbd/weights/*.npz binary
 docs/cross/*.zip binary linguist-generated=true
 docs/cross/*.npz binary linguist-generated=true
 homemate/cross/*.npz binary
+docs/ablation/*.zip binary linguist-generated=true
+docs/ablation/*.npz binary linguist-generated=true
+homemate/ablation/weights/*.npz binary

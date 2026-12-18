@@ -1,0 +1,43 @@
+HomeMate 交叉注意力消融实验验收记录
+
+主环境使用 Linux x86-64、Python 3.12、ROS 2 Jazzy、MoveIt 2.12.4、MuJoCo 3.17.0、
+Open3D CPU 0.20.0、PyTorch 2.8.0+cpu、ONNX 1.19.1 和 ONNX Runtime 1.32.0。
+所有抓取数据均为软件在环记录，未连接实机。
+
+一、整库回归
+runs/moveit/bin/python -m pytest -q -rs --tb=short
+211 passed, 5 skipped, 2 warnings in 102.99s
+主环境缺少 cadquery，跳过四个 CAD 与有限元模块的收集。
+另有一个训练环境测试因缺少 stable_baselines3 跳过。
+两条弃用警告来自 ROS 2 所用的 lark 引用 sre_parse 与 sre_constants。
+
+二、补跑主环境跳过的项目
+runs/cad/bin/python -m pytest -q tests/test_cad.py tests/test_cad_revb.py tests/test_fea.py tests/test_shoulder.py
+25 passed in 88.23s
+.venv/bin/python -m pytest -q tests/test_embodied.py::test_training_environment_and_export
+1 passed in 9.36s
+
+三、独立校验
+python -m homemate.ablation.audit
+检查训练分组、同种子初始参数和批次顺序校验值、六个权重文件与逐条留出集预测。
+从 120 组 RGB-D 无损还原输入哈希。核对 240 次独立规划记录、轨迹采样、决策、接触保持、
+ROS 2 计数、H743 安全停止状态、CSV 与 JSON 汇总。
+
+python -m homemate.ablation.locked check
+核对另外 240 条受控记录。120 对指令完全一致，72 对有动作。关节状态序列校验值、
+MoveIt 2 分段轨迹和逐步接触记录均一致。两组均抓稳 71/80，非目标误抓 0/40。
+
+python -m homemate.ablation.challenge_report
+核对探索性测试的 80 条记录。两组均抓稳短把白杯 19/20，误抓带侧扣密封罐 1/20。
+
+python -m homemate.ablation.delivery
+两版规则策略配送均通过。每版各一次重规划，两次抓取尝试，13 段关节轨迹。
+
+runs/moveit/bin/python -m homemate.ablation.recheck
+重新提取 240 对测试样本的特征，核对六个模型的 1,440 条预测。
+重新运行两种感知模型的 320 次推理，核对 560 条动作记录和 604 个实例的概率及注意力摘要。
+
+四、演示文件
+ffmpeg -v error -xerror -i docs/media/HomeMate-Ablation.mp4 -f null -
+ffmpeg -v error -xerror -i docs/media/HomeMate-Ablation-preview.gif -f null -
+两者均完整解码。视频为 1280 × 720，20 fps，1,336 帧，66.8 秒，H.264 / yuv420p，无声。

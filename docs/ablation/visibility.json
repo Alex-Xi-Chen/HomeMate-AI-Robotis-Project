@@ -1,0 +1,162 @@
+{
+  "mug-occlusion-00": {
+    "without_screen_px": 39477,
+    "with_screen_px": 20350,
+    "fraction_hidden": 0.484509967829369
+  },
+  "mug-occlusion-01": {
+    "without_screen_px": 43837,
+    "with_screen_px": 32503,
+    "fraction_hidden": 0.2585487145561968
+  },
+  "mug-occlusion-02": {
+    "without_screen_px": 41609,
+    "with_screen_px": 34144,
+    "fraction_hidden": 0.17940830108870676
+  },
+  "mug-occlusion-03": {
+    "without_screen_px": 38915,
+    "with_screen_px": 28859,
+    "fraction_hidden": 0.2584093537196454
+  },
+  "mug-occlusion-04": {
+    "without_screen_px": 45035,
+    "with_screen_px": 28525,
+    "fraction_hidden": 0.36660375263683803
+  },
+  "mug-occlusion-05": {
+    "without_screen_px": 37401,
+    "with_screen_px": 30840,
+    "fraction_hidden": 0.17542311702895644
+  },
+  "mug-occlusion-06": {
+    "without_screen_px": 39115,
+    "with_screen_px": 19059,
+    "fraction_hidden": 0.5127444714303976
+  },
+  "mug-occlusion-07": {
+    "without_screen_px": 45892,
+    "with_screen_px": 34107,
+    "fraction_hidden": 0.2567985705569598
+  },
+  "mug-occlusion-08": {
+    "without_screen_px": 41880,
+    "with_screen_px": 35488,
+    "fraction_hidden": 0.15262655205348616
+  },
+  "mug-occlusion-09": {
+    "without_screen_px": 41475,
+    "with_screen_px": 22734,
+    "fraction_hidden": 0.4518625678119349
+  },
+  "mug-occlusion-10": {
+    "without_screen_px": 44769,
+    "with_screen_px": 21567,
+    "fraction_hidden": 0.5182604034041413
+  },
+  "mug-occlusion-11": {
+    "without_screen_px": 42911,
+    "with_screen_px": 20832,
+    "fraction_hidden": 0.5145300738738319
+  },
+  "mug-occlusion-12": {
+    "without_screen_px": 45499,
+    "with_screen_px": 35661,
+    "fraction_hidden": 0.21622453240730566
+  },
+  "mug-occlusion-13": {
+    "without_screen_px": 43267,
+    "with_screen_px": 26423,
+    "fraction_hidden": 0.3893036263202903
+  },
+  "mug-occlusion-14": {
+    "without_screen_px": 42562,
+    "with_screen_px": 32835,
+    "fraction_hidden": 0.22853719280109017
+  },
+  "mug-occlusion-15": {
+    "without_screen_px": 39586,
+    "with_screen_px": 19354,
+    "fraction_hidden": 0.511089779214874
+  },
+  "mug-combined-00": {
+    "without_screen_px": 40060,
+    "with_screen_px": 31759,
+    "fraction_hidden": 0.20721417873190215
+  },
+  "mug-combined-01": {
+    "without_screen_px": 37817,
+    "with_screen_px": 17117,
+    "fraction_hidden": 0.5473728746331015
+  },
+  "mug-combined-02": {
+    "without_screen_px": 44484,
+    "with_screen_px": 30670,
+    "fraction_hidden": 0.3105386206276414
+  },
+  "mug-combined-03": {
+    "without_screen_px": 45485,
+    "with_screen_px": 28106,
+    "fraction_hidden": 0.38208200505661205
+  },
+  "mug-combined-04": {
+    "without_screen_px": 42368,
+    "with_screen_px": 34466,
+    "fraction_hidden": 0.18650868580060423
+  },
+  "mug-combined-05": {
+    "without_screen_px": 46310,
+    "with_screen_px": 29830,
+    "fraction_hidden": 0.3558626646512632
+  },
+  "mug-combined-06": {
+    "without_screen_px": 41254,
+    "with_screen_px": 31189,
+    "fraction_hidden": 0.24397634168807872
+  },
+  "mug-combined-07": {
+    "without_screen_px": 41782,
+    "with_screen_px": 32242,
+    "fraction_hidden": 0.22832798812885932
+  },
+  "mug-combined-08": {
+    "without_screen_px": 43158,
+    "with_screen_px": 35433,
+    "fraction_hidden": 0.17899346586959544
+  },
+  "mug-combined-09": {
+    "without_screen_px": 40513,
+    "with_screen_px": 28399,
+    "fraction_hidden": 0.2990151309456224
+  },
+  "mug-combined-10": {
+    "without_screen_px": 43183,
+    "with_screen_px": 22438,
+    "fraction_hidden": 0.4803973785980594
+  },
+  "mug-combined-11": {
+    "without_screen_px": 43940,
+    "with_screen_px": 34257,
+    "fraction_hidden": 0.220368684569868
+  },
+  "mug-combined-12": {
+    "without_screen_px": 37808,
+    "with_screen_px": 23254,
+    "fraction_hidden": 0.38494498518831993
+  },
+  "mug-combined-13": {
+    "without_screen_px": 38817,
+    "with_screen_px": 18855,
+    "fraction_hidden": 0.5142592163227452
+  },
+  "mug-combined-14": {
+    "without_screen_px": 41169,
+    "with_screen_px": 26822,
+    "fraction_hidden": 0.34849036896694113
+  },
+  "mug-combined-15": {
+    "without_screen_px": 39186,
+    "with_screen_px": 29081,
+    "fraction_hidden": 0.2578727096411984
+  }
+}

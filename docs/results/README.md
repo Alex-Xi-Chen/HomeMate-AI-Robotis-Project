@@ -2,10 +2,11 @@
 
 [项目首页](../../README.md) · [系统架构](../architecture.md) · [复现机械臂实验](../manipulation/README.md) · [底盘对照](#底盘对照) · [机械设计](../cad/revb/README.md) · [六轴闭环控制](../matlab/README.md)
 
-下面的画面与数据来自软件仿真。希望先看抓取效果时，可以直接看动图或逐帧截图。配送部分的六个 MP4 文件都采用 H.264 编码，分辨率为 1280 × 720。若 GitHub 只显示文件名，点击 **Download raw file** 保存后用本地播放器打开。
+下面的画面与数据来自软件仿真。希望先看抓取效果时，可以直接看动图或逐帧截图。下表的七个 MP4 文件都采用 H.264 编码，分辨率为 1280 × 720。若 GitHub 只显示文件名，点击 **Download raw file** 保存后用本地播放器打开。
 
 | 视频 | 时长 | 主要内容 |
 | --- | --- | --- |
+| [交叉注意力消融](../media/HomeMate-Ablation.mp4?raw=true) | 66.8 秒 | [遮挡、复杂光照、混放抓取，独立规划和受控复测，以及相似密封罐误抓](../ablation/README.md) |
 | [双向交叉注意力](../media/HomeMate-CrossAttention.mp4?raw=true) | 74.5 秒 | [图像与局部点群权重、抓取恢复、55 组场景配对复测](../cross/README.md) |
 | [RGB-D 与自适应抓取](../media/HomeMate-RGBD.mp4?raw=true) | 69 秒 | [分离苹果和白杯、估计杯径及杯把方向、调整开口和重试](../rgbd/README.md) |
 | [自主找物与重规划](../media/HomeMate-autonomy.mp4?raw=true) | 66.05 秒 | [排除苹果、绕过推车、抓空后重新定位和抓取、放置白杯](../autonomy/README.md) |
@@ -13,7 +14,9 @@
 | [轻量版具身实验](../media/HomeMate-embodied.mp4?raw=true) | 32.7 秒 | PPO 导航、相机输入、CLIP 判断与库存交接 |
 | [三维底盘控制](../media/HomeMate-3D-control.mp4?raw=true) | 18.7 秒 | 差速底盘行驶和反馈控制 |
 
-[交叉注意力复测](../cross/README.md#抓取与推理速度对照)包含 110 次仿真判定与执行记录，目标抓稳数从 28/31 增至 30/31。两版均拒绝了 24 个非目标。
+[交叉注意力消融](../ablation/README.md)使用等参数、三种子重训对照，共核对 560 条试验记录。控制规划轨迹后两种模型均抓稳 71/80。额外 20 个带侧扣的密封罐中，二者均误抓 1 个。
+
+[首版交叉注意力复测](../cross/README.md#抓取与推理速度对照)包含 110 次仿真判定与执行记录，目标抓稳数从 28/31 增至 30/31。两版均拒绝了 24 个非目标。
 
 [四种方案配对试验](../rgbd/README.md#四种方案的对照实验)提供 92 条记录，含点云、视觉决定、夹指力与桌面支撑力。[训练结果](../rgbd/README.md#训练结果)和[六场景配送验收](../rgbd/suite.json)分别衡量点云分类与任务完成情况。
 
